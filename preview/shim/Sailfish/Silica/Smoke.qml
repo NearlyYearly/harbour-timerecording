@@ -77,6 +77,18 @@ Item {
             function() { later(run, 1500) },
             function() { shot("01-day-empty", run) },
             function() {
+                // A day with a note, no lines and Undo: the placeholder must sit below the header.
+                var tomorrow = Format.addDays(d(), 1)
+                backend.mutate("set_day_note", [tomorrow, 1, ""], function() {
+                    pageStack.currentPage.goTo(tomorrow)
+                    later(function() {
+                        shot("01b-day-note-no-lines", function() {
+                            backend.mutate("undo", [], function() { pageStack.currentPage.goTo(d()); later(run, 600) })
+                        })
+                    }, 800)
+                })
+            },
+            function() {
                 // Yesterday: one long line, checked out -> split by the automatic break.
                 var y = Format.addDays(d(), -1)
                 backend.mutate("add_task", ["Meetings", "#2196f3"])
