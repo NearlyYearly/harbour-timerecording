@@ -22,11 +22,6 @@ Item {
         if (s.waiting) waitTimer.restart()
     }
 
-    function nameEvent() {
-        if (name.status === DBusInterface.Available) handle("taken")
-        else if (name.status === DBusInterface.Unavailable) handle("free")
-    }
-
     Backend {
         id: backend
         autoBackup: false
@@ -58,13 +53,19 @@ Item {
         }
     }
 
+    // Asks whether the name is free: at start, and every 15 s while the stand-in does not hold it.
+    BusOwner {
+        id: owner
+        polling: !root.state.holding
+        onAnswered: root.handle(owned ? "taken" : "free")
+    }
+
+    // The app's name, called after a tap so that D-Bus starts the app.
     DBusInterface {
         id: name
         service: Bus.service
         path: Bus.path
         iface: Bus.iface
-        watchServiceStatus: true
-        onStatusChanged: root.nameEvent()
     }
 
     Timer {
@@ -89,9 +90,8 @@ Item {
         interval: 60000
         onTriggered: {
             root.handle("timeout")
-            root.nameEvent()
+            owner.check()
         }
     }
 
-    Component.onCompleted: nameEvent()
 }

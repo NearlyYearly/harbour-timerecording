@@ -12,23 +12,25 @@ Item {
     property bool ready: false
     property bool asked: false
 
-    function check() {
-        if (ready) return
-        if (name.status === DBusInterface.Unavailable) {
-            ready = true
-        } else if (name.status === DBusInterface.Available && !asked) {
-            asked = true
-            name.call("release", [])
+    BusOwner {
+        polling: !handover.ready
+        interval: 300
+        onAnswered: {
+            if (handover.ready) return
+            if (!owned) {
+                handover.ready = true
+            } else if (!handover.asked) {
+                handover.asked = true
+                standin.call("release", [])
+            }
         }
     }
 
     DBusInterface {
-        id: name
+        id: standin
         service: Bus.service
         path: Bus.path
         iface: Bus.iface
-        watchServiceStatus: true
-        onStatusChanged: handover.check()
     }
 
     // No answer (a stand-in that hangs): register anyway, the app works without the name.
@@ -37,6 +39,4 @@ Item {
         interval: 5000
         onTriggered: handover.ready = true
     }
-
-    Component.onCompleted: check()
 }

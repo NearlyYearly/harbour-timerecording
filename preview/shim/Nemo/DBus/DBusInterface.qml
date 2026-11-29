@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import QtQuick 2.6
 
-// Preview stand-in: there is no bus, so every watched name is free and calls only log.
+// Preview stand-in: there is no bus, so every name is free (NameHasOwner answers false) and
+// other calls only log.
 QtObject {
     enum Status { Unknown, Unavailable, Available }
 
@@ -14,6 +15,10 @@ QtObject {
     property int status: watchServiceStatus ? 1 : 0
 
     function call(method, args, callback, errorCallback) {
+        if (method === "NameHasOwner") {
+            if (callback) Qt.callLater(callback, false)
+            return
+        }
         console.log("DBUS call " + service + " " + method)
     }
 }
