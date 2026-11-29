@@ -69,11 +69,12 @@ From `usr/lib64/qt5/qml/Sailfish/Silica/plugins.qmltypes`:
   own **`<OrganizationName>.<ApplicationName>`** → `org.timerecord.harbour-timerecord`.
 - `sailjail` also knows an `ExecDBus` desktop key, but `desktop-file-validate` rejects it
   (non-standard key without `X-`), so we do not use it (D-015).
-- Opening a link: `Qt.openUrlExternally` goes through `xdg-open`, and sailjail starts the app
-  with `--private-bin=<app>`, so `xdg-open` may be missing inside the sandbox. sailfish-rag
-  reports it did nothing in a sailjailed app on 5.2.0.22 (inferred, not confirmed; no
-  supported route known). Not tried here yet; the About page offers *Copy link* as well
-  (D-035).
+- Opening a link: on the owner's Jolla Phone (2026), 5.2.0.22, `Qt.openUrlExternally` from the
+  About page opened the browser, and *Copy link* (`Clipboard.text`) worked (owner report,
+  2026-11-29, app started as usual; whether it ran under sailjail was not checked separately).
+  sailfish-rag infers the opposite for a sailjailed app on 5.2.0.22 (Rustrx: no browser, as
+  `xdg-open` is not in a `--private-bin` sandbox); what differs between the two apps is not
+  known. The About page keeps *Copy link* as a fallback (D-035).
 
 ## Background work & notifications
 

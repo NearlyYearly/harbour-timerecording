@@ -4,7 +4,7 @@ import Sailfish.Silica 1.0
 
 // About: name, version (from Python, equal to the spec's), license and the source code link.
 // A tap hands the link to the browser; the app itself opens no connection. Holding it copies
-// the link, as Qt.openUrlExternally may do nothing in the sandbox (D-035, PLATFORM.md).
+// the link, a fallback should a release's sandbox not open URLs (D-035, PLATFORM.md).
 Page {
     id: page
 

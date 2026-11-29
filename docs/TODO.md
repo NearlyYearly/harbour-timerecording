@@ -118,7 +118,7 @@ New tasks go in the phase they belong to.
 - [x] Import `timerec.db.gz` from `~/Documents`; balance and vacation match Android
 - [ ] Updating from 0.6.0 keeps the vacation numbers (schema v4 migration)
 - [ ] Colours follow a light and a dark ambience (D-016)
-- [ ] About: tapping the source link opens the browser from the sandbox; *Copy link* works (D-035)
+- [x] About: tapping the source link opens the browser from the sandbox; *Copy link* works (D-035)
 
 ## P6 — Polish
 

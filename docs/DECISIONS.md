@@ -422,6 +422,8 @@ Template:
   opening URLs from the sandbox may do nothing (PLATFORM.md, Sandboxing).
 - **Consequences:** One more place to bump per release, guarded by the test. Whether the tap
   opens the browser on the phone is still to be seen (device checklist).
+- **Update 2026-11-29:** On the owner's phone (5.2.0.22) the tap opened the browser and *Copy
+  link* worked (PLATFORM.md, Sandboxing). *Copy link* stays as a fallback.
 
 ## Open questions
 
