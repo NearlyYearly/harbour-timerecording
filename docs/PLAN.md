@@ -48,9 +48,9 @@ Sailfish OS. They need to:
 
 - Vacation page (month page pulley), a history of years, own days and carryover per year (D-026).
 
-### v0.8 — SPX export — done, used on the phone
+### v0.8 — CSV export — done, used on the phone
 
-- One or several months as a CSV for the ESS Monatsjournal filler, with business trips and
+- One or several months as a CSV, one row per interval, with business trips and
   on-call standby (D-028, D-029).
 
 ### v0.9 — Platform alignment — done, test build used on the phone
@@ -65,7 +65,7 @@ Sailfish OS. They need to:
 
 - German translation (UI strings use `qsTrId`; `translations/` is wired up, D-031).
 - Reminders with the app closed via `Nemo.Alarms` / `timed` (D-014).
-- Timesheet export (CSV/HTML) per week/month (the SPX CSV per month exists, D-028).
+- Timesheet export (CSV/HTML) per week/month (the CSV export per month exists, D-028).
 - Harbour submission (the validator refuses the `Notifications` permission, the D-Bus service
   file and the license location; no C++ launcher needed, D-005).
 - Signed releases on OpenRepos, then Chum.

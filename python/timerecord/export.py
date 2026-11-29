@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""CSV export for SPX (the ESS Monatsjournal filler): one row per interval.
+"""CSV export: one row per interval, for importing into a monthly time sheet.
 
     datum;typ;von;bis
     2026-10-15;Normalarbeitszeit;07:30;11:30
@@ -7,7 +7,7 @@
 
 Work lines are cut around breaks, so intervals never overlap. Breaks are the break lines,
 the automatic breaks and, when gaps count as breaks, the gaps between work lines. A line
-past midnight keeps its clock time; SPX reads bis <= von as the next day (D-028).
+past midnight keeps its clock time; bis <= von means the next day (D-028).
 
 Day notes: a business trip day gets fixed times, an on-call day a standby row up to the
 next day (D-029). Both are found by day type or note text.
@@ -57,14 +57,14 @@ def _at(date, hhmm):
 
 def _trip_rows(date, values):
     """The fixed day of a business trip: work, break, work."""
-    work, pause = values["export.spx_work_type"], values["export.spx_break_type"]
-    times = [_at(date, values[k]) for k in ("export.spx_trip_start", "export.spx_trip_break_start",
-                                            "export.spx_trip_break_end", "export.spx_trip_end")]
+    work, pause = values["export.csv_work_type"], values["export.csv_break_type"]
+    times = [_at(date, values[k]) for k in ("export.csv_trip_start", "export.csv_trip_break_start",
+                                            "export.csv_trip_break_end", "export.csv_trip_end")]
     return [(times[0], work, times[1]), (times[1], pause, times[2]), (times[2], work, times[3])]
 
 
 def _line_rows(day, values, task_lines_only=False):
-    task_types = values["export.spx_task_types"]
+    task_types = values["export.csv_task_types"]
     lines = [l for l in day["lines"] if l["check_out"]]
     work = [l for l in lines if l["kind"] == "work"]
     if task_lines_only:
@@ -80,9 +80,9 @@ def _line_rows(day, values, task_lines_only=False):
                    in zip(counted, counted[1:]) if next_start > prev_end]
     pauses = _merge(pauses)
 
-    rows = [(start, values["export.spx_break_type"], end) for start, end in pauses]
+    rows = [(start, values["export.csv_break_type"], end) for start, end in pauses]
     for line in work:
-        typ = task_types.get(str(line["task_id"])) or values["export.spx_work_type"]
+        typ = task_types.get(str(line["task_id"])) or values["export.csv_work_type"]
         for start, end in _subtract(parse(line["check_in"]), parse(line["check_out"]), pauses):
             rows.append((start, typ, end))
     return rows
@@ -92,7 +92,7 @@ def _rows(day, values):
     """[(start, typ, end)] of one day from calc.days, without on-call standby."""
     if day["running"]:
         return []
-    if _note_is(day["note"], values["export.spx_trip_note"]):
+    if _note_is(day["note"], values["export.csv_trip_note"]):
         return _trip_rows(day["date"], values) + _line_rows(day, values, task_lines_only=True)
     return _line_rows(day, values)
 
@@ -100,8 +100,8 @@ def _rows(day, values):
 def _oncall_row(day, rows, next_rows, values):
     """On-call standby: Mon-Fri from the day's last work to the next day's first work,
     Sat/Sun from handover to handover (and handover where a day has no work)."""
-    work = values["export.spx_work_type"]
-    handover = values["export.spx_oncall_handover"]
+    work = values["export.csv_work_type"]
+    handover = values["export.csv_oncall_handover"]
     next_date = (dt.date.fromisoformat(day["date"]) + dt.timedelta(days=1)).isoformat()
     start, end = _at(day["date"], handover), _at(next_date, handover)
     if dt.date.fromisoformat(day["date"]).weekday() < 5:
@@ -109,10 +109,10 @@ def _oncall_row(day, rows, next_rows, values):
         starts = [s for s, typ, _ in next_rows if typ == work]
         start = max(ends) if ends else start
         end = min(starts) if starts else end
-    return start, values["export.spx_oncall_type"], end
+    return start, values["export.csv_oncall_type"], end
 
 
-def spx_rows(conn, start, end, now):
+def csv_rows(conn, start, end, now):
     """[(date, typ, start, end)] for start..end (ISO dates)."""
     values = settings.get_all(conn)
     # One day more: on-call standby ends with the next day's first work.
@@ -122,15 +122,15 @@ def spx_rows(conn, start, end, now):
     out = []
     for i, day in enumerate(day_list[:-1]):
         day_rows = list(rows[i])
-        if not day["running"] and _note_is(day["note"], values["export.spx_oncall_note"]):
+        if not day["running"] and _note_is(day["note"], values["export.csv_oncall_note"]):
             day_rows.append(_oncall_row(day, rows[i], rows[i + 1], values))
         out += [(day["date"], typ, s, e) for s, typ, e in sorted(day_rows) if e > s]
     return out
 
 
-def spx_csv(conn, start, end, now):
+def csv_text(conn, start, end, now):
     out = [HEADER] + ["%s;%s;%s;%s" % (date, typ, s.strftime("%H:%M"), e.strftime("%H:%M"))
-                      for date, typ, s, e in spx_rows(conn, start, end, now)]
+                      for date, typ, s, e in csv_rows(conn, start, end, now)]
     return "\n".join(out) + "\n"
 
 
@@ -144,16 +144,16 @@ def month_range(first, last):
     return start.isoformat(), end.isoformat()
 
 
-def export_spx(conn, directory, first, last, now):
-    """Write the SPX CSV of the months first..last ("YYYY-MM") to `directory`.
+def export_csv(conn, directory, first, last, now):
+    """Write the CSV of the months first..last ("YYYY-MM") to `directory`.
 
     Returns the path and the number of rows.
     """
     start, end = month_range(first, last)
-    text = spx_csv(conn, start, end, now)
+    text = csv_text(conn, start, end, now)
     os.makedirs(directory, exist_ok=True)
     name = first if first == last else "%s-%s" % (first, last)
-    path = os.path.join(directory, "timerecord-spx-%s.csv" % name)
+    path = os.path.join(directory, "timerecord-%s.csv" % name)
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8", newline="") as f:
         f.write(text)

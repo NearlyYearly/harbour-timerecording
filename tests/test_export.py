@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
+import json
+import sqlite3
+
 import pytest
 
-from timerecord import api, export, settings
+from timerecord import api, backup, db, export, settings
 
 
 def add(store, start, end, task_id=1, kind="work"):
@@ -11,14 +14,14 @@ def add(store, start, end, task_id=1, kind="work"):
 
 
 def csv_lines(conn, clock, start="2026-10-15", end="2026-10-15"):
-    return export.spx_csv(conn, start, end, clock()).splitlines()
+    return export.csv_text(conn, start, end, clock()).splitlines()
 
 
 def test_split_day_with_on_call(conn, store, clock):
-    # The example from SPX: a gap between work lines is the break, on call has its own type.
+    # A gap between work lines is the break; on call has its own type.
     store.add_task("On call", "#009688", {"work_factor": 0})
     on_call = conn.execute("SELECT id FROM tasks WHERE name = 'On call'").fetchone()[0]
-    settings.set(conn, "export.spx_task_types", {str(on_call): "Rufbereitschaftseinsatz"})
+    settings.set(conn, "export.csv_task_types", {str(on_call): "Rufbereitschaftseinsatz"})
     clock.set("2026-10-16T08:00")
     add(store, "07:30", "11:30")
     add(store, "12:15", "16:00")
@@ -63,29 +66,29 @@ def test_running_day_and_midnight(conn, store, clock):
     store.add_stamp({"check_in": "2026-10-15T22:00", "check_out": "2026-10-16T02:00", "task_id": 1})
     store.add_stamp({"check_in": "2026-10-16T07:00", "check_out": None, "task_id": 1})
     assert csv_lines(conn, clock, "2026-10-15", "2026-10-16")[1:] == [
-        "2026-10-15;Normalarbeitszeit;22:00;02:00",   # SPX reads bis <= von as the next day
+        "2026-10-15;Normalarbeitszeit;22:00;02:00",   # bis <= von means the next day
     ]
 
 
 def test_type_settings_are_csv_cells(conn):
-    settings.set(conn, "export.spx_break_type", " Pause; lang ")
-    assert settings.get(conn, "export.spx_break_type") == "Pause lang"
+    settings.set(conn, "export.csv_break_type", " Pause; lang ")
+    assert settings.get(conn, "export.csv_break_type") == "Pause lang"
     with pytest.raises(ValueError):
-        settings.set(conn, "export.spx_work_type", " ")
-    settings.set(conn, "export.spx_task_types", {"2": "Ruf", "3": "  "})
-    assert settings.get(conn, "export.spx_task_types") == {"2": "Ruf"}
+        settings.set(conn, "export.csv_work_type", " ")
+    settings.set(conn, "export.csv_task_types", {"2": "Ruf", "3": "  "})
+    assert settings.get(conn, "export.csv_task_types") == {"2": "Ruf"}
 
 
 def test_api_writes_file(tmp_path, clock):
     api._app = api.App(str(tmp_path / "data"), str(tmp_path / "docs"), clock)
     clock.set("2026-10-16T08:00")
     add(api._app.store, "08:00", "12:00")
-    result = api.export_spx("2026-10", "2026-10")
+    result = api.export_csv("2026-10", "2026-10")
     assert result["rows"] == 1
-    assert result["path"] == str(tmp_path / "docs" / "timerecord-spx-2026-10.csv")
+    assert result["path"] == str(tmp_path / "docs" / "timerecord-2026-10.csv")
     with open(result["path"], encoding="utf-8") as f:
         assert f.read() == "datum;typ;von;bis\n2026-10-15;Normalarbeitszeit;08:00;12:00\n"
-    assert api.export_spx("2026-09", "2026-11")["path"].endswith("timerecord-spx-2026-09-2026-11.csv")
+    assert api.export_csv("2026-09", "2026-11")["path"].endswith("timerecord-2026-09-2026-11.csv")
 
 
 def test_month_range():
@@ -108,7 +111,7 @@ def note(conn, store, date, type_name="", text=""):
 def test_business_trip_has_fixed_times(conn, store, clock):
     store.add_task("On call", "#009688", {"work_factor": 0})
     on_call = conn.execute("SELECT id FROM tasks WHERE name = 'On call'").fetchone()[0]
-    settings.set(conn, "export.spx_task_types", {str(on_call): "Rufbereitschaftseinsatz"})
+    settings.set(conn, "export.csv_task_types", {str(on_call): "Rufbereitschaftseinsatz"})
     clock.set("2026-10-16T08:00")
     note(conn, store, "2026-10-15", "Dienstreise")
     add(store, "08:00", "17:00")                  # replaced by the trip times
@@ -147,16 +150,56 @@ def test_on_call_weekend_and_days_without_work(conn, store, clock):
         "2026-10-16;Pause;11:30;12:00",
         "2026-10-16;Normalarbeitszeit;12:00;14:42",
         "2026-10-16;Rufbereitschaft TVL;14:42;07:00",
-        "2026-10-17;Rufbereitschaft TVL;07:00;07:00",   # SPX: bis <= von is the next day
+        "2026-10-17;Rufbereitschaft TVL;07:00;07:00",   # bis <= von is the next day
     ]
 
 
 def test_day_note_settings(conn, clock, store):
-    settings.set(conn, "export.spx_trip_start", "6:15")
-    assert settings.get(conn, "export.spx_trip_start") == "06:15"
+    settings.set(conn, "export.csv_trip_start", "6:15")
+    assert settings.get(conn, "export.csv_trip_start") == "06:15"
     with pytest.raises(ValueError):
-        settings.set(conn, "export.spx_oncall_handover", "")
-    settings.set(conn, "export.spx_trip_note", "")      # empty: no business trip days
+        settings.set(conn, "export.csv_oncall_handover", "")
+    settings.set(conn, "export.csv_trip_note", "")      # empty: no business trip days
     clock.set("2026-10-16T08:00")
     note(conn, store, "2026-10-15", text="Dienstreise")
     assert csv_lines(conn, clock) == ["datum;typ;von;bis"]
+
+
+# Schema v5 named the export settings export.csv_<name> (D-034). Before, they were
+# export.<another tag>_<name>; "old" stands in for that tag here.
+
+def _v4_database(path, key, value):
+    c = sqlite3.connect(path)
+    for step in db.MIGRATIONS[:3]:
+        c.executescript(step)
+    db.MIGRATIONS[3](c)
+    c.execute("PRAGMA user_version = 4")
+    c.execute("INSERT INTO settings VALUES (?, ?)", (key, json.dumps(value)))
+    c.commit()
+    c.close()
+
+
+def test_csv_export_key():
+    assert db.csv_export_key("export.old_trip_break_start") == "export.csv_trip_break_start"
+    assert db.csv_export_key("export.csv_trip_start") == "export.csv_trip_start"
+    assert db.csv_export_key("break.fixed_time") == "break.fixed_time"
+    assert db.csv_export_key("ui.last_task_id") == "ui.last_task_id"
+
+
+def test_migration_renames_export_settings(tmp_path):
+    path = str(tmp_path / "old.sqlite")
+    _v4_database(path, "export.old_task_types", {"2": "On call"})
+    conn = db.connect(path)
+    assert conn.execute("PRAGMA user_version").fetchone()[0] == db.SCHEMA_VERSION
+    assert [r[0] for r in conn.execute("SELECT key FROM settings")] == ["export.csv_task_types"]
+    assert settings.get(conn, "export.csv_task_types") == {"2": "On call"}
+
+
+def test_restore_of_an_older_backup_renames_export_settings(conn, tmp_path):
+    data = backup.dump(conn)
+    data["schema_version"] = 4
+    data["tables"]["settings"] = [{"key": "export.old_trip_start", "value": json.dumps("06:15")}]
+    path = tmp_path / "old.json"
+    path.write_text(json.dumps(data))
+    backup.restore(conn, str(path))
+    assert settings.get(conn, "export.csv_trip_start") == "06:15"

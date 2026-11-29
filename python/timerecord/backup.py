@@ -52,9 +52,11 @@ def restore(conn, path):
         conn.execute("DELETE FROM undo_log")
         for table in db.TABLES:
             for row in data["tables"].get(table, []):
-                if table == "settings" and row["key"] not in settings.DEFAULTS \
-                        and not row["key"].startswith("holiday."):
-                    continue  # setting from another version that no longer exists
+                if table == "settings":
+                    # Export settings of backups before schema v5 get their v5 names (D-034).
+                    row = dict(row, key=db.csv_export_key(row["key"]))
+                    if row["key"] not in settings.DEFAULTS and not row["key"].startswith("holiday."):
+                        continue  # setting from another version that no longer exists
                 names = list(row)
                 conn.execute("INSERT INTO %s (%s) VALUES (%s)" % (
                     table, ", ".join(names), ", ".join("?" * len(names))), [row[n] for n in names])

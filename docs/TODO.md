@@ -87,16 +87,17 @@ New tasks go in the phase they belong to.
 - [x] Past midnight, the day page follows to the new day when unused since the last check-out
 - [x] Push-up menu on the day page: Edit several days, Vacation (preview stand-in + QML test)
 - [x] Menus at most four items, no bottom bar: Undo/Redo inline above the lines, Week/Month/
-      Templates/Edit several days in the push-up, Flexitime/Vacation/SPX export on the month page (D-032)
+      Templates/Edit several days in the push-up, Flexitime/Vacation/CSV export on the month page (D-032)
 - [x] Check in/out at a chosen time (pulley, today only; exact, no rounding)
 - [x] Quick day type page from the pulley; Flexitime in the push-up menu, balance in its header
 - [x] Edit line: time section (date, in | out side by side, duration), details (break, task, comment)
 
-## P4d — SPX export
+## P4d — CSV export
 
-- [x] SPX CSV (`datum;typ;von;bis`) per month or several months, push-up menu (D-028)
-- [x] SPX type for work, breaks and per task in the export page settings
+- [x] CSV (`datum;typ;von;bis`) per month or several months, push-up menu (D-028)
+- [x] Type for work, breaks and per task in the export page settings
 - [x] Day notes: business trip with fixed times, on-call standby up to the next day (D-029)
+- [x] Named *CSV export* everywhere: UI, code, file name, settings keys (schema v5, D-034)
 
 ## P5 — Device test
 

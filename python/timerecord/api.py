@@ -315,10 +315,10 @@ def export_backup():
     return backup.export(a.conn, a.docs_dir, a.now())
 
 
-def export_spx(first_month, last_month):
-    """SPX CSV of the months first..last ("YYYY-MM") in Documents."""
+def export_csv(first_month, last_month):
+    """CSV export of the months first..last ("YYYY-MM") in Documents."""
     a = _a()
-    return export.export_spx(a.conn, a.docs_dir, first_month, last_month, a.now())
+    return export.export_csv(a.conn, a.docs_dir, first_month, last_month, a.now())
 
 
 def list_backups():

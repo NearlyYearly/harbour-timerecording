@@ -73,6 +73,8 @@ MIGRATIONS = [
     lambda conn: (conn.execute(
         "CREATE TABLE vacation_years (year INTEGER PRIMARY KEY, days REAL NOT NULL, "
         "carryover REAL NOT NULL DEFAULT 0)"), holiday_settings_to_years(conn)),
+    # v5: the export settings are named after their format, export.csv_<name> (D-034).
+    lambda conn: export_settings_to_csv(conn),
 ]
 
 SCHEMA_VERSION = len(MIGRATIONS)
@@ -129,6 +131,25 @@ def holiday_settings_to_years(conn):
         conn.execute("INSERT OR REPLACE INTO settings (key, value) VALUES ('vacation.default_days', ?)",
                      (json.dumps(days),))
     conn.execute("DELETE FROM settings WHERE key IN ('holiday.entitlement', 'holiday.carryover')")
+
+
+def csv_export_key(key):
+    """The v5 name of an export setting: export.<tag>_<name> becomes export.csv_<name>.
+
+    Every export.* key before v5 had that form with one other tag; v5 keys and all other
+    settings stay as they are. Also used for the settings of a restored older backup.
+    """
+    if not key.startswith("export.") or key.startswith("export.csv_") or "_" not in key:
+        return key
+    return "export.csv_" + key.split("_", 1)[1]
+
+
+def export_settings_to_csv(conn):
+    """Rename the stored export settings to their v5 names (D-034)."""
+    keys = [row[0] for row in conn.execute("SELECT key FROM settings WHERE key LIKE 'export.%'")]
+    for key in keys:
+        if csv_export_key(key) != key:
+            conn.execute("UPDATE OR REPLACE settings SET key = ? WHERE key = ?", (csv_export_key(key), key))
 
 
 def row_dict(row):

@@ -85,7 +85,7 @@ While checked in, planned breaks assume the day lasts until the target is reache
 *Week* and *Month* (push-up menu) swipe like the day page; tapping a day opens it on the day
 page. The month page shows a calendar grid, the month's totals, the year's vacation and the
 totals per task. Its pulley opens *Flexitime* (the balance counts from the first recorded day,
-plus an opening balance), *Vacation* and *SPX export*.
+plus an opening balance), *Vacation* and *CSV export*.
 
 Vacation: one entry per year with its own days and carryover; add past years, see the days
 taken and planned per year. A year without an entry gets the days of the latest earlier year.
@@ -150,10 +150,10 @@ no target (public holiday) and uses vacation.
   on the desktop (D-025), which is not in the repository.
 - Not checked: backups from other versions of the Android app than the one tried.
 
-## SPX export
+## CSV export
 
-Month page pulley → SPX export: one month, or several, as a CSV for the ESS Monatsjournal
-filler, `~/Documents/timerecord-spx-<YYYY-MM>.csv`:
+Month page pulley → CSV export: one month, or several, as a CSV with one row per interval,
+`~/Documents/timerecord-<YYYY-MM>.csv`:
 
     datum;typ;von;bis
     2026-10-15;Normalarbeitszeit;07:30;11:30
@@ -171,10 +171,11 @@ checked in are left out. Day notes (day type or note text, names and times on th
   next day's first work, Sat/Sun 07:00 to 07:00.
 
 **What was checked, and what was not**
-- On the phone: exporting a month and filling the Monatsjournal with the CSV.
+- On the phone: exporting a month and importing the CSV.
 - Tests: `test_export.py` (work cut around breaks, gaps, running days, business trips, on-call
   standby, the type settings).
-- Not checked on the phone: exporting several months at once.
+- Not checked on the phone: exporting several months at once; the move to the `export.csv_*`
+  settings (schema v5, D-034) when updating from 0.9.0.
 
 ## Backups
 
@@ -253,7 +254,7 @@ OpenRepos/Chum. Harbour (the Jolla Store) refuses it as it is: its validator doe
 ## Layout
 
 - `python/timerecord/` — `db` (schema/migrations), `store` (all changes + undo log),
-  `rules` (breaks, rounding), `calc` (day totals), `backup`, `export` (SPX CSV), `settings` (all tunables), `api` (QML entry points)
+  `rules` (breaks, rounding), `calc` (day totals), `backup`, `export` (CSV export), `settings` (all tunables), `api` (QML entry points)
 - `qml/` — `pages/`, `components/` (`Backend.qml` is the Python bridge), `cover/`
 - `rpm/`, `harbour-timerecord.desktop`, `icons/`, `docker/`, `preview/`
 

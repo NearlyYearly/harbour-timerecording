@@ -55,9 +55,9 @@ Page {
                     onClicked: pageStack.push(Qt.resolvedUrl("VacationPage.qml"))
                 }
                 MenuItem {
-                    //% "SPX export"
-                    text: qsTrId("timerecord-month-spx-export")
-                    onClicked: pageStack.push(Qt.resolvedUrl("SpxExportPage.qml"), { date: Format.isoDate(view.first) })
+                    //% "CSV export"
+                    text: qsTrId("timerecord-month-csv-export")
+                    onClicked: pageStack.push(Qt.resolvedUrl("CsvExportPage.qml"), { date: Format.isoDate(view.first) })
                 }
             }
 

@@ -4,8 +4,8 @@ import Sailfish.Silica 1.0
 import "../components"
 import "../components/Format.js" as Format
 
-// CSV for SPX (datum;typ;von;bis) of one month or several, with the SPX type per task (D-028).
-// Opened from the day page push-up menu.
+// CSV export (datum;typ;von;bis) of one month or several, with a type per task (D-028).
+// Opened from the month page pulley.
 SettingsBase {
     id: page
 
@@ -39,17 +39,17 @@ SettingsBase {
 
     function saveTaskType(taskId, text) {
         var types = {}
-        var current = page.values["export.spx_task_types"]
+        var current = page.values["export.csv_task_types"]
         for (var key in current) types[key] = current[key]
         types[String(taskId)] = text
-        page.save("export.spx_task_types", types)
+        page.save("export.csv_task_types", types)
     }
 
     function exportCsv() {
         var last = page.severalMonths ? page.lastMonth : page.firstMonth
-        backend.run("export_spx", [page.firstMonth, last], function(result) {
+        backend.run("export_csv", [page.firstMonth, last], function(result) {
             //% "Saved %n line(s) to %1"
-            if (page) page.message = qsTrId("timerecord-spx-export-saved-line-s-to", result.rows).arg(result.path)
+            if (page) page.message = qsTrId("timerecord-csv-export-saved-line-s-to", result.rows).arg(result.path)
         })
     }
 
@@ -62,7 +62,7 @@ SettingsBase {
         PullDownMenu {
             MenuItem {
                 //% "Export CSV"
-                text: qsTrId("timerecord-spx-export-export-csv")
+                text: qsTrId("timerecord-csv-export-export-csv")
                 onClicked: page.exportCsv()
             }
         }
@@ -71,8 +71,8 @@ SettingsBase {
             id: column
             width: parent.width
 
-            //% "SPX export"
-            PageHeader { title: qsTrId("timerecord-spx-export-spx-export") }
+            //% "CSV export"
+            PageHeader { title: qsTrId("timerecord-csv-export-csv-export") }
 
             Label {
                 visible: page.message.length > 0
@@ -85,7 +85,7 @@ SettingsBase {
             }
 
             ValueButton {
-                label: page.severalMonths ? /*% "From month" */ qsTrId("timerecord-spx-export-from-month") : /*% "Month" */ qsTrId("timerecord-spx-export-month")
+                label: page.severalMonths ? /*% "From month" */ qsTrId("timerecord-csv-export-from-month") : /*% "Month" */ qsTrId("timerecord-csv-export-month")
                 value: page.monthName(page.firstMonth)
                 onClicked: page.pickMonth(page.firstMonth, function(m) {
                     page.firstMonth = m
@@ -95,7 +95,7 @@ SettingsBase {
 
             TextSwitch {
                 //% "Several months"
-                text: qsTrId("timerecord-spx-export-several-months")
+                text: qsTrId("timerecord-csv-export-several-months")
                 checked: page.severalMonths
                 onClicked: page.severalMonths = checked
             }
@@ -103,7 +103,7 @@ SettingsBase {
             ValueButton {
                 visible: page.severalMonths
                 //% "Through month"
-                label: qsTrId("timerecord-spx-export-through-month")
+                label: qsTrId("timerecord-csv-export-through-month")
                 value: page.monthName(page.lastMonth)
                 onClicked: page.pickMonth(page.lastMonth, function(m) {
                     page.lastMonth = m
@@ -118,18 +118,18 @@ SettingsBase {
                 font.pixelSize: Theme.fontSizeExtraSmall
                 color: Theme.secondaryHighlightColor
                 //% "One line per interval, saved in Documents. Work lines are cut around breaks; days still checked in are left out."
-                text: qsTrId("timerecord-spx-export-one-line-per-interval-saved-in")
+                text: qsTrId("timerecord-csv-export-one-line-per-interval-saved-in")
             }
 
-            //% "SPX types"
-            SectionHeader { text: qsTrId("timerecord-spx-export-spx-types") }
+            //% "CSV types"
+            SectionHeader { text: qsTrId("timerecord-csv-export-csv-types") }
 
             Repeater {
                 model: page.values ? [
                     //% "Work"
-                    { key: "export.spx_work_type", label: qsTrId("timerecord-spx-export-work") },
+                    { key: "export.csv_work_type", label: qsTrId("timerecord-csv-export-work") },
                     //% "Breaks"
-                    { key: "export.spx_break_type", label: qsTrId("timerecord-spx-export-breaks") }
+                    { key: "export.csv_break_type", label: qsTrId("timerecord-csv-export-breaks") }
                 ] : []
                 TextSettingField {
                     label: modelData.label
@@ -144,38 +144,38 @@ SettingsBase {
                 model: page.values ? page.tasks : []
                 TextSettingField {
                     //% "Task: %1"
-                    label: qsTrId("timerecord-spx-export-task").arg(modelData.name)
+                    label: qsTrId("timerecord-csv-export-task").arg(modelData.name)
                     // Silica shows the label only with text, so the empty field names the task.
                     //% "%1: %2"
-                    placeholderText: qsTrId("timerecord-spx-export-text").arg(modelData.name).arg(page.values["export.spx_work_type"])
-                    value: page.values["export.spx_task_types"][String(modelData.id)] || ""
+                    placeholderText: qsTrId("timerecord-csv-export-text").arg(modelData.name).arg(page.values["export.csv_work_type"])
+                    value: page.values["export.csv_task_types"][String(modelData.id)] || ""
                     onCommitted: page.saveTaskType(modelData.id, entered)
                 }
             }
 
             //% "Business trip"
-            SectionHeader { text: qsTrId("timerecord-spx-export-business-trip") }
+            SectionHeader { text: qsTrId("timerecord-csv-export-business-trip") }
 
             TextSettingField {
                 visible: !!page.values
                 //% "Day type or note"
-                label: qsTrId("timerecord-spx-export-day-type-or-note")
+                label: qsTrId("timerecord-csv-export-day-type-or-note")
                 //% "Day type or note (empty = off)"
-                placeholderText: qsTrId("timerecord-spx-export-day-type-or-note-empty-off")
-                value: page.values ? page.values["export.spx_trip_note"] : ""
-                onCommitted: page.save("export.spx_trip_note", entered)
+                placeholderText: qsTrId("timerecord-csv-export-day-type-or-note-empty-off")
+                value: page.values ? page.values["export.csv_trip_note"] : ""
+                onCommitted: page.save("export.csv_trip_note", entered)
             }
 
             Repeater {
-                model: page.values && page.values["export.spx_trip_note"] ? [
+                model: page.values && page.values["export.csv_trip_note"] ? [
                     //% "Work from"
-                    { key: "export.spx_trip_start", label: qsTrId("timerecord-spx-export-work-from") },
+                    { key: "export.csv_trip_start", label: qsTrId("timerecord-csv-export-work-from") },
                     //% "Break from"
-                    { key: "export.spx_trip_break_start", label: qsTrId("timerecord-spx-export-break-from") },
+                    { key: "export.csv_trip_break_start", label: qsTrId("timerecord-csv-export-break-from") },
                     //% "Break until"
-                    { key: "export.spx_trip_break_end", label: qsTrId("timerecord-spx-export-break-until") },
+                    { key: "export.csv_trip_break_end", label: qsTrId("timerecord-csv-export-break-until") },
                     //% "Work until"
-                    { key: "export.spx_trip_end", label: qsTrId("timerecord-spx-export-work-until") }
+                    { key: "export.csv_trip_end", label: qsTrId("timerecord-csv-export-work-until") }
                 ] : []
                 ValueButton {
                     label: modelData.label
@@ -191,37 +191,37 @@ SettingsBase {
                 font.pixelSize: Theme.fontSizeExtraSmall
                 color: Theme.secondaryHighlightColor
                 //% "Replaces the day's work and breaks. Lines of a task with its own type stay."
-                text: qsTrId("timerecord-spx-export-replaces-the-day-s-work-and")
+                text: qsTrId("timerecord-csv-export-replaces-the-day-s-work-and")
             }
 
             //% "On-call standby"
-            SectionHeader { text: qsTrId("timerecord-spx-export-on-call-standby") }
+            SectionHeader { text: qsTrId("timerecord-csv-export-on-call-standby") }
 
             TextSettingField {
                 visible: !!page.values
                 //% "Day type or note"
-                label: qsTrId("timerecord-spx-export-day-type-or-note")
+                label: qsTrId("timerecord-csv-export-day-type-or-note")
                 //% "Day type or note (empty = off)"
-                placeholderText: qsTrId("timerecord-spx-export-day-type-or-note-empty-off")
-                value: page.values ? page.values["export.spx_oncall_note"] : ""
-                onCommitted: page.save("export.spx_oncall_note", entered)
+                placeholderText: qsTrId("timerecord-csv-export-day-type-or-note-empty-off")
+                value: page.values ? page.values["export.csv_oncall_note"] : ""
+                onCommitted: page.save("export.csv_oncall_note", entered)
             }
 
             TextSettingField {
-                visible: !!page.values && !!page.values["export.spx_oncall_note"]
-                //% "SPX type"
-                label: qsTrId("timerecord-spx-export-spx-type")
-                value: page.values ? page.values["export.spx_oncall_type"] : ""
+                visible: !!page.values && !!page.values["export.csv_oncall_note"]
+                //% "CSV type"
+                label: qsTrId("timerecord-csv-export-csv-type")
+                value: page.values ? page.values["export.csv_oncall_type"] : ""
                 required: true
-                onCommitted: page.save("export.spx_oncall_type", entered)
+                onCommitted: page.save("export.csv_oncall_type", entered)
             }
 
             ValueButton {
-                visible: !!page.values && !!page.values["export.spx_oncall_note"]
+                visible: !!page.values && !!page.values["export.csv_oncall_note"]
                 //% "Handover"
-                label: qsTrId("timerecord-spx-export-handover")
-                value: page.values ? page.values["export.spx_oncall_handover"] : ""
-                onClicked: page.pickTime("export.spx_oncall_handover")
+                label: qsTrId("timerecord-csv-export-handover")
+                value: page.values ? page.values["export.csv_oncall_handover"] : ""
+                onClicked: page.pickTime("export.csv_oncall_handover")
             }
 
             Label {
@@ -231,7 +231,7 @@ SettingsBase {
                 font.pixelSize: Theme.fontSizeExtraSmall
                 color: Theme.secondaryHighlightColor
                 //% "Mon–Fri from the day's last work to the next day's first work, Sat and Sun from handover to handover. A day without work starts or ends at handover."
-                text: qsTrId("timerecord-spx-export-mon-fri-from-the-day-s")
+                text: qsTrId("timerecord-csv-export-mon-fri-from-the-day-s")
             }
         }
         VerticalScrollDecorator { }

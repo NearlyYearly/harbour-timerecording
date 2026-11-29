@@ -293,34 +293,36 @@ Template:
 - **Consequences:** No SDK on GitHub, no write token in CI. A release is exactly the RPM that
   was tested on the workstation. CI never talks to a phone; no user data enters the repository.
 
-### D-028 — SPX CSV export
+### D-028 — CSV export
 
-- **Context:** The working time has to go into the ESS Monatsjournal; the SPX userscript
-  fills it from a CSV `datum;typ;von;bis` with one row per interval, monthly.
-- **Decision:** `export.py` writes `~/Documents/timerecord-spx-<YYYY-MM>[-<YYYY-MM>].csv`
+- **Context:** The working time has to go into a monthly time sheet that is filled from a CSV
+  `datum;typ;von;bis` with one row per interval.
+- **Decision:** `export.py` writes `~/Documents/timerecord-<YYYY-MM>[-<YYYY-MM>].csv`
   for one month or a range of months, from the push-up menu. Breaks are break lines,
   automatic breaks and, when gaps count as breaks, gaps between lines that count as work;
   work lines are cut around them, so no rows overlap. A line past midnight keeps its clock
-  times (SPX reads `bis <= von` as the next day). Days still checked in are left out; day
-  types are not exported. The types are settings (D-021): `export.spx_work_type`
-  (`Normalarbeitszeit`), `export.spx_break_type` (`Pause`) and `export.spx_task_types`
+  times (`bis <= von` means the next day). Days still checked in are left out; day
+  types are not exported. The types are settings (D-021): `export.csv_work_type`
+  (`Normalarbeitszeit`), `export.csv_break_type` (`Pause`) and `export.csv_task_types`
   (task id → type, empty = work type), edited on the export page; `;` and line breaks are
   removed from them.
 - **Consequences:** Read-only on the data, no schema change, no new permission (Documents
   is already used for backups).
+- **Update 2026-11-29:** Named *CSV export* throughout, file names and settings keys
+  included; schema v5 moves the stored settings (D-034).
 
-### D-029 — Business trip and on-call standby in the SPX export
+### D-029 — Business trip and on-call standby in the CSV export
 
 - **Context:** Business trip days count with fixed times, and on-call standby has to be in
-  the Monatsjournal as one interval reaching into the next day. Neither is recorded as lines.
-- **Decision:** A day whose day type *or* note text is `export.spx_trip_note`
-  (`Dienstreise`) exports `spx_trip_start`–`spx_trip_break_start` work,
-  break until `spx_trip_break_end`, work until `spx_trip_end` (06:30, 11:30, 12:00, 14:42)
-  instead of its work and breaks; lines of a task with its own SPX type stay. A day matching
-  `export.spx_oncall_note` (`Rufbereitschaft`) gets an `export.spx_oncall_type`
-  (`Rufbereitschaft TVL`, the type the SPX script aligns) row: Mon–Fri from the day's last
+  the time sheet as one interval reaching into the next day. Neither is recorded as lines.
+- **Decision:** A day whose day type *or* note text is `export.csv_trip_note`
+  (`Dienstreise`) exports `csv_trip_start`–`csv_trip_break_start` work,
+  break until `csv_trip_break_end`, work until `csv_trip_end` (06:30, 11:30, 12:00, 14:42)
+  instead of its work and breaks; lines of a task with its own type stay. A day matching
+  `export.csv_oncall_note` (`Rufbereitschaft`) gets an `export.csv_oncall_type`
+  (`Rufbereitschaft TVL`, the type the time sheet expects) row: Mon–Fri from the day's last
   work-type row to the next day's first one (the day after the range is read for that),
-  Sat/Sun from `export.spx_oncall_handover` (07:00) to the same time next day; a weekday
+  Sat/Sun from `export.csv_oncall_handover` (07:00) to the same time next day; a weekday
   without work starts or ends at the handover. Matching the note text too lets one day be
   both (one note per day). An empty name turns the rule off. All are settings (D-021) on
   the export page.
@@ -369,11 +371,11 @@ Template:
 - **Decision:** Day pulley: Settings, Day type & note (the quick day type page, whose pulley
   opens the note by replacing itself, so accepting returns to the day), Add line, Check in at…
   (today) / Go to today. Push-up: Week, Month, Templates, Edit several days. Month page
-  pulley: Flexitime, Vacation, SPX export. Undo (with the step's name) sits at the left of the
+  pulley: Flexitime, Vacation, CSV export. Undo (with the step's name) sits at the left of the
   "Times" row whenever there is a step; Redo beside it while one is available. The bar and its
   `ToolbarButton` go; the button lives on as `HintButton`. The preview page stack gains
   `replace()`.
-- **Consequences:** Vacation, Flexitime and SPX export take two steps (month page first). Undo
+- **Consequences:** Vacation, Flexitime and CSV export take two steps (month page first). Undo
   scrolls with the list, like the rest of the day header. Long step names fade in the button.
 
 ### D-033 — Normal releases; the README says the code is unreviewed
@@ -389,6 +391,23 @@ Template:
 - **Consequences:** GitHub shows releases as ordinary releases; the warning lives in the README
   and the store text. No `review-and-architecture-hints.md` while no review is planned; add one
   if a reviewer turns up.
+
+### D-034 — The export is the CSV export everywhere; schema v5
+- **Date:** 2026-11-29 · **Status:** Accepted
+- **Context:** The export was named after the one tool its file was made for. The author asked
+  for a neutral name, with that tool and the time sheet it fills mentioned nowhere in the app or
+  the repository.
+- **Decision:** It is the *CSV export*: menu, page (`CsvExportPage.qml`), `api.export_csv`,
+  `export.csv_rows` / `csv_text`, settings `export.csv_*`, files
+  `~/Documents/timerecord-<YYYY-MM>[-<YYYY-MM>].csv`. Schema v5 renames the stored export
+  settings (`db.export_settings_to_csv`), and a restored older backup gets the same names
+  (`db.csv_export_key`). Both apply one rule: an `export.*` key that is not `export.csv_*` keeps
+  its name after the first `_`, which every export key before v5 had; so the code does not
+  spell the old name either.
+- **Consequences:** Updating keeps the export settings. As with every schema step, 0.9.0 and
+  older refuse a v5 database or backup, so going back to 0.9.0 needs a backup made with it.
+  Anything that picks up the CSV by name must look for the new file name. The git history and
+  the release notes of 0.9.0 on GitHub keep the old name.
 
 ## Open questions
 

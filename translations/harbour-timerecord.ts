@@ -1078,108 +1078,6 @@
         <source>Time Recording backup (timerec.db.gz)</source>
         <translation type="unfinished"></translation>
     </message>
-    <message id="timerecord-spx-export-saved-line-s-to" numerus="yes">
-        <source>Saved %n line(s) to %1</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-        </translation>
-    </message>
-    <message id="timerecord-spx-export-export-csv">
-        <source>Export CSV</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="timerecord-spx-export-spx-export">
-        <source>SPX export</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="timerecord-spx-export-from-month">
-        <source>From month</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="timerecord-spx-export-month">
-        <source>Month</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="timerecord-spx-export-several-months">
-        <source>Several months</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="timerecord-spx-export-through-month">
-        <source>Through month</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="timerecord-spx-export-one-line-per-interval-saved-in">
-        <source>One line per interval, saved in Documents. Work lines are cut around breaks; days still checked in are left out.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="timerecord-spx-export-spx-types">
-        <source>SPX types</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="timerecord-spx-export-work">
-        <source>Work</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="timerecord-spx-export-breaks">
-        <source>Breaks</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="timerecord-spx-export-task">
-        <source>Task: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="timerecord-spx-export-text">
-        <source>%1: %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="timerecord-spx-export-business-trip">
-        <source>Business trip</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="timerecord-spx-export-day-type-or-note">
-        <source>Day type or note</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="timerecord-spx-export-day-type-or-note-empty-off">
-        <source>Day type or note (empty = off)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="timerecord-spx-export-work-from">
-        <source>Work from</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="timerecord-spx-export-break-from">
-        <source>Break from</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="timerecord-spx-export-break-until">
-        <source>Break until</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="timerecord-spx-export-work-until">
-        <source>Work until</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="timerecord-spx-export-replaces-the-day-s-work-and">
-        <source>Replaces the day&apos;s work and breaks. Lines of a task with its own type stay.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="timerecord-spx-export-on-call-standby">
-        <source>On-call standby</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="timerecord-spx-export-spx-type">
-        <source>SPX type</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="timerecord-spx-export-handover">
-        <source>Handover</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="timerecord-spx-export-mon-fri-from-the-day-s">
-        <source>Mon–Fri from the day&apos;s last work to the next day&apos;s first work, Sat and Sun from handover to handover. A day without work starts or ends at handover.</source>
-        <translation type="unfinished"></translation>
-    </message>
     <message id="timerecord-targets-work-time-targets">
         <source>Work time targets</source>
         <translation type="unfinished"></translation>
@@ -1682,8 +1580,110 @@
         <source>Vacation</source>
         <translation type="unfinished"></translation>
     </message>
-    <message id="timerecord-month-spx-export">
-        <source>SPX export</source>
+    <message id="timerecord-month-csv-export">
+        <source>CSV export</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-saved-line-s-to" numerus="yes">
+        <source>Saved %n line(s) to %1</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message id="timerecord-csv-export-export-csv">
+        <source>Export CSV</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-csv-export">
+        <source>CSV export</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-from-month">
+        <source>From month</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-month">
+        <source>Month</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-several-months">
+        <source>Several months</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-through-month">
+        <source>Through month</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-one-line-per-interval-saved-in">
+        <source>One line per interval, saved in Documents. Work lines are cut around breaks; days still checked in are left out.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-csv-types">
+        <source>CSV types</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-work">
+        <source>Work</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-breaks">
+        <source>Breaks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-task">
+        <source>Task: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-text">
+        <source>%1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-business-trip">
+        <source>Business trip</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-day-type-or-note">
+        <source>Day type or note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-day-type-or-note-empty-off">
+        <source>Day type or note (empty = off)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-work-from">
+        <source>Work from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-break-from">
+        <source>Break from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-break-until">
+        <source>Break until</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-work-until">
+        <source>Work until</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-replaces-the-day-s-work-and">
+        <source>Replaces the day&apos;s work and breaks. Lines of a task with its own type stay.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-on-call-standby">
+        <source>On-call standby</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-csv-type">
+        <source>CSV type</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-handover">
+        <source>Handover</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-mon-fri-from-the-day-s">
+        <source>Mon–Fri from the day&apos;s last work to the next day&apos;s first work, Sat and Sun from handover to handover. A day without work starts or ends at handover.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
