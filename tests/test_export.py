@@ -91,6 +91,27 @@ def test_api_writes_file(tmp_path, clock):
     assert api.export_csv("2026-09", "2026-11")["path"].endswith("timerecord-2026-09-2026-11.csv")
 
 
+def test_week_range():
+    assert export.week_range("2026-10-15") == ("2026-10-12", "2026-10-18", "2026-W42")
+    assert export.week_range("2026-10-12") == ("2026-10-12", "2026-10-18", "2026-W42")
+    assert export.week_range("2026-10-18") == ("2026-10-12", "2026-10-18", "2026-W42")
+    # Across the turn of the year the ISO week names the year it belongs to.
+    assert export.week_range("2027-01-01") == ("2026-12-28", "2027-01-03", "2026-W53")
+    assert export.week_range("2025-12-31") == ("2025-12-29", "2026-01-04", "2026-W01")
+
+
+def test_api_writes_a_week(tmp_path, clock):
+    api._app = api.App(str(tmp_path / "data"), str(tmp_path / "docs"), clock)
+    clock.set("2026-10-20T08:00")
+    add(api._app.store, "08:00", "12:00")                    # Thu 15 Oct
+    api._app.store.add_stamp({"check_in": "2026-10-19T08:00", "check_out": "2026-10-19T09:00",
+                              "task_id": 1, "kind": "work"})  # Mon 19 Oct: the next week
+    result = api.export_csv_week("2026-10-17")
+    assert result["path"] == str(tmp_path / "docs" / "timerecord-2026-W42.csv")
+    with open(result["path"], encoding="utf-8") as f:
+        assert f.read() == "datum;typ;von;bis\n2026-10-15;Normalarbeitszeit;08:00;12:00\n"
+
+
 def test_month_range():
     assert export.month_range("2026-02", "2026-02") == ("2026-02-01", "2026-02-28")
     assert export.month_range("2026-11", "2027-01") == ("2026-11-01", "2027-01-31")

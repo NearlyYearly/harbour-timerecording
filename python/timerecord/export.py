@@ -144,15 +144,32 @@ def month_range(first, last):
     return start.isoformat(), end.isoformat()
 
 
+def week_range(day):
+    """Monday and Sunday of the week of `day` ("YYYY-MM-DD"), and its ISO name "YYYY-Www"."""
+    d = dt.date.fromisoformat(day)
+    start = d - dt.timedelta(days=d.weekday())
+    year, week, _ = d.isocalendar()
+    return start.isoformat(), (start + dt.timedelta(days=6)).isoformat(), "%d-W%02d" % (year, week)
+
+
 def export_csv(conn, directory, first, last, now):
     """Write the CSV of the months first..last ("YYYY-MM") to `directory`.
 
     Returns the path and the number of rows.
     """
     start, end = month_range(first, last)
-    text = csv_text(conn, start, end, now)
-    os.makedirs(directory, exist_ok=True)
     name = first if first == last else "%s-%s" % (first, last)
+    return _write(directory, name, csv_text(conn, start, end, now))
+
+
+def export_csv_week(conn, directory, day, now):
+    """Write the CSV of the week (Monday to Sunday) of `day` to `directory`."""
+    start, end, name = week_range(day)
+    return _write(directory, name, csv_text(conn, start, end, now))
+
+
+def _write(directory, name, text):
+    os.makedirs(directory, exist_ok=True)
     path = os.path.join(directory, "timerecord-%s.csv" % name)
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8", newline="") as f:

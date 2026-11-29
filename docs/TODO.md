@@ -170,8 +170,8 @@ See [`PUBLISH.md`](PUBLISH.md).
 
 ## Backlog
 
-- [ ] Weekly timesheet export: a "this week" preset on the CSV export page; the CSV code and
-      the month range exist, so it is a few lines
+- [x] Weekly timesheet export: Period *Week* on the CSV export page (this week by default,
+      Monday to Sunday), `timerecord-<YYYY>-W<ww>.csv`
 - [ ] Per-task and yearly statistics: a yearly rollup page from the monthly task totals and
       flexitime, which the data already supports
 - [ ] Harbour: `Exec=sailfish-qml harbour-timerecord` without the path, and a way around the

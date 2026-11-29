@@ -17,7 +17,7 @@ Page {
             { title: /*% "Day types" */ qsTrId("timerecord-settings-day-types"), hint: /*% "Vacation, sick, … and how they count" */ qsTrId("timerecord-settings-vacation-sick-and-how-they-count"), page: "NoteTypesPage.qml" },
             { title: /*% "Backup & general" */ qsTrId("timerecord-settings-backup-general"), hint: /*% "Export, restore, double-tap guard, undo" */ qsTrId("timerecord-settings-export-restore-double-tap-guard-undo"), page: "BackupPage.qml" },
             { title: /*% "Import from Android" */ qsTrId("timerecord-settings-import-from-android"), hint: /*% "Time Recording - Timesheet App by DynamicG" */ qsTrId("timerecord-settings-time-recording-timesheet-app-dynamicg"), page: "ImportPage.qml" },
-            { title: /*% "CSV export" */ qsTrId("timerecord-settings-csv-export"), hint: /*% "Months as CSV, types per task, business trip, on call" */ qsTrId("timerecord-settings-months-as-csv-types-per"), page: "CsvExportPage.qml" },
+            { title: /*% "CSV export" */ qsTrId("timerecord-settings-csv-export"), hint: /*% "Weeks or months as CSV, types per task, business trip, on call" */ qsTrId("timerecord-settings-weeks-or-months-as-csv"), page: "CsvExportPage.qml" },
             { title: /*% "About" */ qsTrId("timerecord-settings-about"), hint: /*% "Version, license, source code" */ qsTrId("timerecord-settings-version-license-source-code"), page: "AboutPage.qml" }
         ]
         delegate: BackgroundItem {

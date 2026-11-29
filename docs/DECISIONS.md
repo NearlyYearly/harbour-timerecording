@@ -310,6 +310,9 @@ Template:
   is already used for backups).
 - **Update 2026-11-29:** Named *CSV export* throughout, file names and settings keys
   included; schema v5 moves the stored settings (D-034).
+- **Update 2026-11-29:** A week as well (the owner's backlog item): Period *Week* exports Monday
+  to Sunday of the chosen day's week to `timerecord-<YYYY>-W<ww>.csv`, the ISO week and its
+  year (1 January 2027 is in 2026-W53).
 
 ### D-029 — Business trip and on-call standby in the CSV export
 

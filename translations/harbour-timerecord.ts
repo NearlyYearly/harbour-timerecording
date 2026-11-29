@@ -1738,10 +1738,6 @@
         <source>CSV export</source>
         <translation type="unfinished"></translation>
     </message>
-    <message id="timerecord-settings-months-as-csv-types-per">
-        <source>Months as CSV, types per task, business trip, on call</source>
-        <translation type="unfinished"></translation>
-    </message>
     <message id="timerecord-error-backup-damaged">
         <source>The backup is damaged or was edited; nothing was changed.</source>
         <translation type="unfinished"></translation>
@@ -1826,6 +1822,22 @@
     </message>
     <message id="timerecord-stamp-item-select-several">
         <source>Select several</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-period">
+        <source>Period</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-one-month">
+        <source>One month</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-csv-export-week">
+        <source>Week</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-settings-weeks-or-months-as-csv">
+        <source>Weeks or months as CSV, types per task, business trip, on call</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

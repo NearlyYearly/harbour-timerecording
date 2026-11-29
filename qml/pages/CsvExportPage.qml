@@ -14,12 +14,33 @@ SettingsBase {
     // "YYYY-MM"; the last month only counts when several months are chosen.
     property string firstMonth: date.substr(0, 7)
     property string lastMonth: firstMonth
-    property bool severalMonths: false
+    // 0 one month, 1 several months, 2 a week (Monday to Sunday, the week of weekDay).
+    property int period: 0
+    readonly property bool severalMonths: period === 1
+    // Any day of the week; this week when the page opens.
+    property string weekDay: Format.isoDate(new Date())
     property var tasks: []
     property string message: ""
 
     function monthName(month) {
         return Format.parseDate(month + "-01").toLocaleDateString(Qt.locale(), "MMMM yyyy")
+    }
+
+    function weekStart(day) {
+        var d = Format.parseDate(day)
+        return Format.addDays(day, -((d.getDay() + 6) % 7))
+    }
+
+    function weekName(day) {
+        var start = weekStart(day)
+        return Format.parseDate(start).toLocaleDateString(Qt.locale(), "d MMM") + " – "
+             + Format.parseDate(Format.addDays(start, 6)).toLocaleDateString(Qt.locale(), "d MMM yyyy")
+    }
+
+    // Any day of the week picks the week.
+    function pickWeek() {
+        var picker = pageStack.push("Sailfish.Silica.DatePickerDialog", { date: Format.parseDate(page.weekDay) })
+        picker.accepted.connect(function() { page.weekDay = Format.isoDate(picker.date) })
     }
 
     // Any day of the month picks the month.
@@ -47,11 +68,15 @@ SettingsBase {
     }
 
     function exportCsv() {
-        var last = page.severalMonths ? page.lastMonth : page.firstMonth
-        backend.run("export_csv", [page.firstMonth, last], function(result) {
+        var done = function(result) {
             //% "Saved %n line(s) to %1"
             if (page) page.message = qsTrId("timerecord-csv-export-saved-line-s-to", result.rows).arg(result.path)
-        })
+        }
+        if (page.period === 2) {
+            backend.run("export_csv_week", [page.weekDay], done)
+        } else {
+            backend.run("export_csv", [page.firstMonth, page.severalMonths ? page.lastMonth : page.firstMonth], done)
+        }
     }
 
     Component.onCompleted: backend.run("tasks", [], function(t) { if (page) page.tasks = t })
@@ -85,20 +110,45 @@ SettingsBase {
                 text: page.message
             }
 
+            ComboBox {
+                //% "Period"
+                label: qsTrId("timerecord-csv-export-period")
+                currentIndex: page.period
+                menu: ContextMenu {
+                    MenuItem {
+                        //% "One month"
+                        text: qsTrId("timerecord-csv-export-one-month")
+                        onClicked: page.period = 0
+                    }
+                    MenuItem {
+                        //% "Several months"
+                        text: qsTrId("timerecord-csv-export-several-months")
+                        onClicked: page.period = 1
+                    }
+                    MenuItem {
+                        //% "Week"
+                        text: qsTrId("timerecord-csv-export-week")
+                        onClicked: page.period = 2
+                    }
+                }
+            }
+
             ValueButton {
+                visible: page.period === 2
+                //% "Week"
+                label: qsTrId("timerecord-csv-export-week")
+                value: page.weekName(page.weekDay)
+                onClicked: page.pickWeek()
+            }
+
+            ValueButton {
+                visible: page.period !== 2
                 label: page.severalMonths ? /*% "From month" */ qsTrId("timerecord-csv-export-from-month") : /*% "Month" */ qsTrId("timerecord-csv-export-month")
                 value: page.monthName(page.firstMonth)
                 onClicked: page.pickMonth(page.firstMonth, function(m) {
                     page.firstMonth = m
                     if (page.lastMonth < m) page.lastMonth = m
                 })
-            }
-
-            TextSwitch {
-                //% "Several months"
-                text: qsTrId("timerecord-csv-export-several-months")
-                checked: page.severalMonths
-                onClicked: page.severalMonths = checked
             }
 
             ValueButton {

@@ -309,9 +309,13 @@ Item {
             function() {
                 backend.run("export_csv", [d().substr(0, 7), d().substr(0, 7)], function(r) {
                     console.log("SMOKE csv-export rows=" + r.rows)
-                    later(run, 300)
+                    backend.run("export_csv_week", [d()], function(w) {
+                        console.log("SMOKE csv-export week rows=" + w.rows + " file=" + w.path.split("/").pop())
+                        later(run, 300)
+                    })
                 })
             },
+            page("12h-csv-export-week", "CsvExportPage.qml", function() { return { date: d(), period: 2 } }),
             page("13-day-types", "NoteTypesPage.qml"),
             page("14-day-type", "NoteTypeDialog.qml"),
             page("15-backup", "BackupPage.qml"),

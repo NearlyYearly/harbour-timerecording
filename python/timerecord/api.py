@@ -352,6 +352,12 @@ def export_csv(first_month, last_month):
     return export.export_csv(a.conn, a.docs_dir, first_month, last_month, a.now())
 
 
+def export_csv_week(day):
+    """CSV export of the week (Monday to Sunday) of `day` in Documents."""
+    a = _a()
+    return export.export_csv_week(a.conn, a.docs_dir, day, a.now())
+
+
 def list_backups():
     return [{"path": p, "name": os.path.basename(p),
              "mtime": dt.datetime.fromtimestamp(os.path.getmtime(p)).isoformat(timespec="minutes")}
