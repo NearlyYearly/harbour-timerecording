@@ -25,6 +25,9 @@ BackgroundItem {
             id: label
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
+            // A long word ("Rückgängig") shrinks to the button's width instead of spilling over.
+            fontSizeMode: Text.HorizontalFit
+            minimumPixelSize: Theme.fontSizeExtraSmall
             color: button.highlighted ? Theme.highlightColor : Theme.primaryColor
         }
         Label {
