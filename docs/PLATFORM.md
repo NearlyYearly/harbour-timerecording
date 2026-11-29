@@ -87,6 +87,12 @@ From `usr/lib64/qt5/qml/Sailfish/Silica/plugins.qmltypes`:
   booster, which sailjail lets through; reading it as "any program in /usr/libexec runs under
   the app's profile" was wrong, and the add-on's first build (0.9.1-0.test6) failed on it:
   the unit exited with status 1 every 30 s.
+- sailjail adds `/etc/sailjail/permissions/<desktop name>.profile` to an app's sandbox when it
+  exists (Whisperfish's command line carries `harbour-whisperfish.profile`, Jolla Email's
+  `jolla-email.profile`); that is how a package widens its own sandbox. The whitelists
+  `/usr/share/<name>` and `~/.local/share/<name>` follow the desktop file's name, the
+  `--mkdir`/`--whitelist` of `<OrganizationName>/<ApplicationName>` and `--dbus-user.own`
+  follow `[X-Sailjail]`.
 - Jolla Phone (2026), 5.2.0.22, 2026-11-29: the umask is 0022, and the data folder and
   database are 0700 / 0600 after D-036. The app's bus name is owned by the sandbox's
   `xdg-dbus-proxy`, a child of the app's firejail, not by `sailfish-qml` itself; to see which

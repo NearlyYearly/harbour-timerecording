@@ -505,7 +505,15 @@ Template:
 - **Update 2026-11-29, first build on the phone (0.9.1-0.test6):** sailjail refuses the
   program under `harbour-timerecord.desktop`: it only starts that file's `Exec` command
   (PLATFORM.md, Sandboxing). The stand-in needs an identity of its own in the sandbox, or
-  must run outside it; decision pending.
+  must run outside it. The owner chose its own identity: a hidden desktop file
+  `harbour-timerecord-background.desktop` (Exec = the program; the app's OrganizationName and
+  ApplicationName, so the app's data folder and bus name; Permissions=Notifications), and a
+  sailjail profile `harbour-timerecord-background.profile` that whitelists
+  `/usr/share/harbour-timerecord`. The stand-in skips the automatic backup, so it needs no
+  Documents. Open until the phone shows it: whether Sailfish asks to allow the hidden app's
+  permission when systemd starts it, or waits (sailfish-rag: a systemd start waits for consent
+  that an interactive start would ask for). If it waits for good, the fallback is to run the
+  stand-in outside the sandbox.
 - **Consequences:** Two files per release (the `noarch` app and the `aarch64` add-on); a C++
   build in the SDK. The stand-in stays running, waiting, while the app is open. A windowless
   process reports itself as active (`windowless_app_state`), so it must not rely on

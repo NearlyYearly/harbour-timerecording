@@ -82,11 +82,19 @@ Release in both specs.
 ### The background add-on (D-037)
 
 Install it after the app (`pkcon install-local` both files, or the add-on alone once the app
-is there). Its `%post` starts the stand-in; it also starts with every session. To watch it:
+is there). Its `%post` starts the stand-in; it also starts with every session. It runs under
+its own hidden desktop file, `harbour-timerecord-background.desktop`. What sailjail would run
+(prints only):
+
+```sh
+ssh defaultuser@192.168.2.15 'sailjail -D -v -p harbour-timerecord-background.desktop -- /usr/libexec/harbour-timerecord/harbour-timerecord-background'
+```
+
+To watch it:
 
 ```sh
 ssh defaultuser@192.168.2.15 'systemctl --user status harbour-timerecord-background'
-ssh defaultuser@192.168.2.15 'journalctl --user -f -u harbour-timerecord-background'
+ssh defaultuser@192.168.2.15 'devel-su journalctl -f | grep -i -E "timerecord|sailjail"'   # defaultuser cannot read the journal
 ```
 
 ### One-time: prepare the phone
