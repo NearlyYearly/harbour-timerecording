@@ -122,9 +122,16 @@ delete it, tap it to add it to the shown day.
 
 Reminders (Settings → Reminders): still checked in after *n* hours, target reached, automatic
 break starts, not checked in by a time. They run while the app is open, also in the
-background/on the cover with the display off (Nemo.KeepAlive); closing the app stops them.
-Tapping a notification opens the app (D-Bus name `org.timerecord.harbour-timerecord`,
-started via `dbus/org.timerecord.harbour-timerecord.service` when not running).
+background/on the cover with the display off (Nemo.KeepAlive). Tapping a notification opens
+the app (D-Bus name `org.timerecord.harbour-timerecord`, started via
+`dbus/org.timerecord.harbour-timerecord.service` when not running).
+
+With the app closed, reminders need the optional add-on `harbour-timerecord-background`, a
+second RPM on the release page for 64-bit ARM (aarch64) phones (D-037). It is a small program
+without a window, started with the user session in a sandbox of its own, that sends the same
+reminders from the app's settings and data and steps aside while the app runs. Sailfish asks
+once for its notification permission. Everything else works without it; Settings → Reminders
+says whether it is installed. Removing it brings back reminders only while the app is open.
 
 Cover: state and task, worked vs. target with a progress bar, day ± and flexitime, next break;
 actions check in/out and next task. Checked in, a tap on *next task* only shows the coming task
@@ -133,11 +140,15 @@ actions check in/out and next task. Checked in, a tap on *next task* only shows 
 
 **What was checked, and what was not**
 - On the phone: reminders arriving, also with the display off and the app on the cover;
-  tapping one opened the app; checking in and out from the cover.
-- Tests: `test_reminders.py` (each kind, its time, once per day, switched off); the desktop
-  run shows the cover and words one reminder.
-- Not checked on the phone: tapping a notification while the app is closed (the D-Bus start),
-  the cover's next-task action.
+  tapping one opened the app; checking in and out from the cover; the next-task preview, and
+  a check-out right after a switch. With the add-on (test builds 0.9.1-0.test9 to test12):
+  the permission asked once, a reminder with the app closed, tapping it started the app,
+  the app and the add-on handing over both ways, reminders after a reboot, removing it.
+- Tests: `test_reminders.py` (each kind, its time, once per day, switched off),
+  `tst_handover.qml` (the add-on's handover rules); the desktop run shows the cover, words
+  one reminder and runs the add-on's stand-in once.
+- Not checked on the phone: that removing the add-on leaves no "failed" unit behind (changed
+  after the last test build); the add-on on any other phone.
 
 ## Import from Android
 
@@ -250,6 +261,12 @@ With developer mode (Settings → Developer tools, set a password), from the hos
     ./deploy.sh <phone-ip>      # or by hand:
     scp RPMS/harbour-timerecord-0.10.0-1.noarch.rpm defaultuser@<phone-ip>:
     ssh defaultuser@<phone-ip> devel-su pkcon install-local -y harbour-timerecord-0.10.0-1.noarch.rpm
+
+The optional add-on for reminders with the app closed installs the same way, after the app
+(it needs the app of the same version):
+
+    scp RPMS/harbour-timerecord-background-0.10.0-1.aarch64.rpm defaultuser@<phone-ip>:
+    ssh defaultuser@<phone-ip> devel-su pkcon install-local -y harbour-timerecord-background-0.10.0-1.aarch64.rpm
 
 Data: `~/.local/share/org.timerecord/harbour-timerecord/timerecord.sqlite`.
 Backups (manual and automatic): `~/Documents/timerecord-*.json`.

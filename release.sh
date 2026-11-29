@@ -1,8 +1,9 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Release the spec's version: test and build locally, then tag and upload the RPM as a
-# GitHub Release (D-027). Needs a clean main that is already pushed, a logged-in `gh`, and
-# docs/releases/<version>.md with who tested on what and the known quirks (docs/PUBLISH.md).
+# Release the spec's version: test and build locally, then tag and upload the app's RPM and
+# the optional background add-on's (D-037) as a GitHub Release (D-027). Needs a clean main
+# that is already pushed, a logged-in `gh`, and docs/releases/<version>.md with who tested on
+# what and the known quirks (docs/PUBLISH.md).
 # A normal release, not a pre-release (D-033).
 #
 #   ./release.sh            asks before tagging and uploading
@@ -16,6 +17,7 @@ version=$(sed -n 's/^Version:[[:space:]]*//p' rpm/$NAME.spec)
 release=$(sed -n 's/^Release:[[:space:]]*//p' rpm/$NAME.spec)
 tag=v$version
 rpm=RPMS/$NAME-$version-$release.noarch.rpm
+addon=RPMS/$NAME-background-$version-$release.aarch64.rpm
 notes=docs/releases/$version.md
 target=$(sed -n 's/^TARGET=${TARGET:-\(.*\)}$/\1/p' docker/sdk.sh)
 
@@ -28,7 +30,8 @@ release_notes() {
     echo
     echo "| File | For |"
     echo "|---|---|"
-    echo "| \`$(basename "$rpm")\` | Sailfish OS 5.x phones, any CPU (noarch: QML and Python); built against the $target SDK target |"
+    echo "| \`$(basename "$rpm")\` | The app. Sailfish OS 5.x phones, any CPU (noarch: QML and Python); built against the $target SDK target |"
+    echo "| \`$(basename "$addon")\` | Optional: reminders with the app closed and after a restart. 64-bit ARM (aarch64) phones; needs the app of the same version |"
     echo
     cat "$notes"
     echo
@@ -52,6 +55,7 @@ if git rev-parse -q --verify "refs/tags/$tag" >/dev/null || git ls-remote --exit
     fail "$tag already exists: bump Version in rpm/$NAME.spec and README.md"
 fi
 grep -q "$NAME-$version-$release.noarch.rpm" README.md || fail "README.md does not mention $version"
+grep -q "$NAME-background-$version-$release.aarch64.rpm" README.md || fail "README.md does not mention the add-on's $version"
 gh auth status >/dev/null 2>&1 || fail "gh is not logged in (gh auth login)"
 
 # Docker never reads the terminal, so the answer below is the only input.
@@ -67,12 +71,13 @@ docker compose run --rm smoke </dev/null >"$log" 2>&1 || { cat "$log"; fail "smo
 preview/check-smoke.sh "$log"
 
 echo "== build"
-rm -f "$rpm"
+rm -f "$rpm" "$addon"
 docker compose run --rm build </dev/null
 [ -f "$rpm" ] || fail "$rpm was not built"
+[ -f "$addon" ] || fail "$addon was not built"
 
 echo
-echo "Ready: $rpm"
+echo "Ready: $rpm and $addon"
 echo "This creates the tag $tag on $(git rev-parse --short HEAD), pushes it and publishes a GitHub Release."
 printf "Publish? [y/N] "
 read -r answer || answer=""
@@ -80,4 +85,4 @@ read -r answer || answer=""
 
 git tag -a "$tag" -m "$version"
 git push origin "$tag"
-gh release create "$tag" "$rpm" --verify-tag --title "$version" --notes "$(release_notes)" --generate-notes
+gh release create "$tag" "$rpm" "$addon" --verify-tag --title "$version" --notes "$(release_notes)" --generate-notes

@@ -148,7 +148,7 @@ New tasks go in the phase they belong to.
       program under the app's desktop file; test7: never took a free name; test8: waited forever
 - [x] Phone test: survives a reboot; removing the add-on brings back today's behaviour
 - [ ] Removal leaves no "failed" unit (`reset-failed` in `%preun`, not yet on the phone)
-- [ ] Release: two files in the packages table; README and PUBLISH.md
+- [x] Release: two files in the packages table; README and PUBLISH.md
 
 ## P7 — Publish
 

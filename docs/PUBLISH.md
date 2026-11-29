@@ -6,10 +6,12 @@ D-Bus service file and the license location (`PLATFORM.md`, D-005).
 
 ## Versioning
 
-Bump `Version:` in `rpm/harbour-timerecord.spec` for each release (`MAJOR.MINOR.PATCH`,
-RPM release `-1`), `VERSION` in `python/timerecord/version.py` (shown on the About page;
-`tests/test_version.py` fails when it differs from the spec) and the version in `README.md`. A `%changelog` is still to be added
-(`TODO.md`, P6).
+Bump `Version:` in both specs, `rpm/harbour-timerecord.spec` and
+`rpm/harbour-timerecord-background.spec`, for each release (`MAJOR.MINOR.PATCH`, RPM release
+`-1`), `VERSION` in `python/timerecord/version.py` (shown on the About page) and the file names
+in `README.md`, and add a `%changelog` entry at the top of each spec, from the release notes.
+`tests/test_version.py` fails when the versions differ or a changelog does not start with this
+version.
 
 ## Release notes
 
@@ -25,11 +27,10 @@ Tested: by the author on a Jolla Phone (2026), Sailfish OS <release>, in daily u
 <date>; pytest, QML tests and the desktop smoke run before the build.
 
 ## Known quirks
-- Reminders only run while the app is open: reminders with the app closed need `timed`, whose
-  entries show in the Clock app; not decided yet (D-014, Q3).
+- Reminders with the app closed need the optional add-on, built for aarch64 phones only
+  (D-037).
 - Not in the Jolla Store: its validator does not allow the `Notifications` permission the
   reminders use, nor the D-Bus file that lets a notification start the app (D-005).
-- English only; the catalogue for other languages is in place (D-031).
 
 ## Changes
 - <what changed for the user, one line each>
@@ -38,12 +39,14 @@ Tested: by the author on a Jolla Phone (2026), Sailfish OS <release>, in daily u
 ## Build
 
 `./release.sh` tests and builds locally, then tags `vX.Y.Z` (the spec version) and uploads
-the RPM as a GitHub Release (`BUILD.md`, D-027). By hand:
+both RPMs, the app and the optional background add-on, as a GitHub Release (`BUILD.md`,
+D-027). By hand:
 
 ```sh
 docker compose run --rm test && docker compose run --rm qmltest && docker compose run --rm smoke
 docker compose run --rm build
 # -> RPMS/harbour-timerecord-<version>-1.noarch.rpm
+#    RPMS/harbour-timerecord-background-<version>-1.aarch64.rpm
 ```
 
 Sanity check before uploading (inside the SDK image, which has `rpm`):
@@ -61,7 +64,8 @@ docker run --rm -v "$PWD":/s:ro --entrypoint bash \
 
 OpenRepos accepts unsigned packages, but Storeman warns about untrusted software. To sign,
 create a GPG key and add `%_signature gpg` / `%_gpg_name <key>` to `~/.rpmmacros` in the build
-container, then `rpm --addsign RPMS/harbour-timerecord-*.noarch.rpm` and check with `rpm -K`.
+container, then `rpm --addsign RPMS/harbour-timerecord-*.rpm` (both packages) and check with
+`rpm -K`.
 Publish the public key (`gpg --armor --export <id>`). Name and email for the key are your
 choice; nothing in the build sends them anywhere.
 
@@ -69,7 +73,8 @@ choice; nothing in the build sends them anywhere.
 
 1. Create a project at <https://openrepos.net>.
 2. Package name **harbour-timerecord**; category *Applications* (or *Utilities*).
-3. Upload the `.rpm` (noarch).
+3. Upload the app's `.rpm` (noarch) and the optional add-on's (aarch64), which needs the app
+   of the same version.
 4. Paste the description below, add screenshots and the changelog.
 
 Screenshots: take them on the phone (P6); `preview/shots/` are from the desktop stand-in and
@@ -100,10 +105,14 @@ What it does:
   timerec.db.gz). Not affiliated with DynamicG.
 - Day templates for your usual day.
 - Reminders: still checked in, target reached, break time, not checked in yet.
+- Select several lines and delete them at once; edit several days at once.
+- The year at a glance; CSV export of a week or of months.
 - JSON backups, also automatic.
+- In English and German.
 
 Notes:
-- Reminders work while the app runs (also on the cover); closing the app stops them.
+- Reminders work while the app runs (also on the cover). With the app closed and after a
+  restart, they need the optional add-on harbour-timerecord-background (64-bit ARM phones).
 - An LLM-assisted app: an LLM wrote the code and no human has reviewed it. The author uses
   it every day on their phone. Keep backups. Feedback, issues and pull requests are welcome:
   https://github.com/NearlyYearly/harbour-timerecording
@@ -116,7 +125,7 @@ RPM directly (Settings > Untrusted software, then open it in the File Browser).
 
 ## Checklist
 
-- [ ] version bumped (spec, README) and changelog updated
+- [ ] version bumped (both specs, version.py, README) and both changelogs updated
 - [ ] `docs/releases/<version>.md` written (`Tested:` line, known quirks) and committed
 - [ ] `test`, `qmltest`, `smoke` green; `build` succeeds
 - [x] license decided, `LICENSE` added (D-023)
