@@ -159,9 +159,9 @@ See [`PUBLISH.md`](PUBLISH.md).
 - [x] First CI run on GitHub; first release with `./release.sh` (0.8.3)
 - [ ] OpenRepos project, RPM, description, screenshots
 - [ ] (optional) sign the RPM
-- [ ] Build on GitHub, like readefries/sfos-posthoorn's `build.yml`: both RPMs in the SDK
+- [x] Build on GitHub, like readefries/sfos-posthoorn's `build.yml`: both RPMs in the SDK
       image on every push and pull request, kept with `SHA256SUMS` as the run's artifact
-      (D-041). Ticked once a run on GitHub has passed
+      (D-041; first run 2026-11-29: 0.10.0-0.ci8.g91bac63, 2 min 39 s)
 - [ ] Releases from CI: the uploaded RPMs built on GitHub, with `SHA256SUMS` and a build
       provenance attestation (`gh attestation verify <rpm> -R NearlyYearly/harbour-timerecording`).
       Revisits D-027 (releases built locally); posthoorn's version from Conventional Commits
