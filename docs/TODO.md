@@ -138,6 +138,14 @@ See [`PUBLISH.md`](PUBLISH.md).
 - [x] First CI run on GitHub; first release with `./release.sh` (0.8.3)
 - [ ] OpenRepos project, RPM, description, screenshots
 - [ ] (optional) sign the RPM
+- [ ] Build, verify and review on GitHub, like readefries/sfos-posthoorn's `build.yml`: build
+      the RPMs in the SDK image in Actions on every push and pull request (sb2 needs
+      `--privileged`), keep them as run artifacts so a change can be reviewed and tried with its
+      packages; releases with `SHA256SUMS` and a build provenance attestation
+      (`gh attestation verify <rpm> -R NearlyYearly/harbour-timerecording`). Revisits D-027
+      (builds only local); its version from Conventional Commits (semantic-release) does not
+      fit this repo's commit style or the owner's `Tested:` line (D-033), so decide how
+      versions and notes are set
 
 ## Backlog
 
