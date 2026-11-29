@@ -207,6 +207,11 @@ def delete_stamp(stamp_id):
     return status()
 
 
+def delete_stamps(stamp_ids):
+    _a().store.delete_stamps(_clean(list(stamp_ids)))
+    return status()
+
+
 def undo():
     _a().store.undo()
     return status()

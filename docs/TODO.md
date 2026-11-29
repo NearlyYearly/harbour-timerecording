@@ -126,9 +126,9 @@ New tasks go in the phase they belong to.
       phone: 0.6.0 cannot open today's database; covered by the migration tests
 - [x] Colours follow a light and a dark ambience (D-016; 2026-11-29)
 - [x] About: tapping the source link opens the browser from the sandbox; *Copy link* works (D-035)
-
 ## P6 — Polish
 
+- [x] Select several lines and delete them with one countdown and one undo step (D-039)
 - [ ] German translation (id-based catalogues in place, D-031: add `translations/harbour-timerecord-de.ts`)
 - [ ] UI Definition of Done pass
 - [ ] Screenshots from the phone

@@ -4,10 +4,13 @@ import Sailfish.Silica 1.0
 import "Format.js" as Format
 
 // One time line. Tap to edit, hold for the context menu. Auto breaks are computed, not stored.
+// While several lines are selected (D-039) a tap selects or unselects the line instead.
 ListItem {
     id: item
 
     property var line
+    property bool selecting: false
+    property bool selected: false
     readonly property bool auto: line.kind === "auto_break"
     readonly property bool isBreak: line.kind !== "work"
 
@@ -15,10 +18,21 @@ ListItem {
     signal timeRequested(string which)
     signal deleteRequested()
     signal autoBreakTapped()
+    signal selectRequested()
+    signal toggleRequested()
 
     contentHeight: Theme.itemSizeMedium
-    menu: auto ? null : contextMenu
-    onClicked: auto ? autoBreakTapped() : editRequested()
+    menu: auto || selecting ? null : contextMenu
+    highlighted: down || menuOpen || selected
+    onClicked: {
+        if (selecting) {
+            if (!auto) toggleRequested()
+        } else if (auto) {
+            autoBreakTapped()
+        } else {
+            editRequested()
+        }
+    }
 
     Rectangle {
         id: stripe
@@ -94,6 +108,11 @@ ListItem {
                 //% "Delete"
                 text: qsTrId("timerecord-stamp-item-delete")
                 onClicked: item.deleteRequested()
+            }
+            MenuItem {
+                //% "Select several"
+                text: qsTrId("timerecord-stamp-item-select-several")
+                onClicked: item.selectRequested()
             }
         }
     }

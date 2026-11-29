@@ -36,8 +36,9 @@ Each section below ends with *What was checked, and what was not*. What they sha
 ## Day page
 
 Check in and out with one tap, also from the cover, and switch the task while checked in. Tap
-a line to edit it, hold it to delete it (with a remorse timer). Swipe left and right between
-days.
+a line to edit it, hold it to delete it (with a remorse timer). To delete several, hold a line
+→ *Select several*, tap the others, then pull down → *Delete n lines*: one countdown, one undo
+step. Swipe left and right between days.
 
 Menus: the pulley (top) holds *Settings* and the actions for the shown day: *Day type & note*
 (one tap per type, keeps the note text; its pulley opens the note), add line, and today *Check

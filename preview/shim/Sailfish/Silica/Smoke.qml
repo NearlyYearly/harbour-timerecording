@@ -185,6 +185,33 @@ Item {
                 backend.mutate("undo", [], function() { backend.mutate("undo", [], function() { later(run, 800) }) })
             },
             function() {
+                // Several lines at once (D-039): two selected, the pulley's actions, one
+                // countdown and one undo step for both; undone afterwards.
+                var view = todayView()
+                var stored = function(lines) { return lines.filter(function(l) { return l.kind !== "auto_break" }) }
+                smoke.count = stored(view.day.lines).length
+                view.startSelection(stored(view.day.lines)[0])
+                view.toggle(stored(view.day.lines)[1])
+                later(function() {
+                    var menu = find(view, function(o) { return o.__pushUp === false })
+                    menu.open = true
+                    later(function() {
+                        shot("03d-select-lines", function() {
+                            menu.open = false
+                            console.log("SMOKE select count=" + view.selectedCount)
+                            view.deleteSelected()
+                            later(function() {
+                                backend.run("day", [d()], function(day) {
+                                    console.log("SMOKE select deleted=" + (smoke.count - stored(day.lines).length)
+                                                + " undo=" + backend.status.undo.undo + " selecting=" + view.selecting)
+                                    backend.mutate("undo", [], function() { later(run, 800) })
+                                })
+                            }, 5800)
+                        })
+                    }, 400)
+                }, 300)
+            },
+            function() {
                 backend.run("day", [d()], function(day) {
                     smoke.line = day.lines[0]
                     backend.run("tasks", [false], function(t) { smoke.tasks = t; run() })

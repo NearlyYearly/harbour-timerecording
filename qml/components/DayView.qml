@@ -63,6 +63,52 @@ SilicaListView {
         })
     }
 
+    // Several lines selected to delete them at once (D-039), started from a line's menu.
+    property bool selecting: false
+    property var selected: ({})
+    readonly property int selectedCount: Object.keys(selected).length
+
+    function startSelection(line) {
+        selected = {}
+        selecting = true
+        toggle(line)
+    }
+
+    function toggle(line) {
+        if (!line || line.kind === "auto_break") return
+        var s = {}
+        for (var k in selected) s[k] = true
+        if (s[line.id]) delete s[line.id]
+        else s[line.id] = true
+        selected = s
+    }
+
+    function selectAll() {
+        var s = {}
+        var lines = day ? day.lines : []
+        for (var i = 0; i < lines.length; i++)
+            if (lines[i].kind !== "auto_break") s[lines[i].id] = true
+        selected = s
+    }
+
+    function endSelection() {
+        selecting = false
+        selected = {}
+    }
+
+    // One countdown and one undo step for all of them.
+    function deleteSelected() {
+        // Only lines that are still there (another change may have removed one meanwhile).
+        var ids = (day ? day.lines : []).filter(function(l) { return l.kind !== "auto_break" && !!selected[l.id] })
+                                        .map(function(l) { return l.id })
+        var n = ids.length
+        endSelection()
+        if (n === 0) return
+        //% "Deleting %n line(s)"
+        page.remorse.execute(qsTrId("timerecord-day-view-deleting-lines", n),
+                             function() { backend.mutate("delete_stamps", [ids]) })
+    }
+
     // The popup belongs to the page, so a reload of the rows does not cancel the delete.
     function deleteLine(line) {
         var id = line.id
@@ -84,29 +130,52 @@ SilicaListView {
     model: day ? day.lines : []
 
     PullDownMenu {
+        // While selecting, the pulley holds only the selection's actions.
         MenuItem {
+            visible: view.selecting
+            //% "Cancel"
+            text: qsTrId("timerecord-day-view-cancel-selection")
+            onClicked: view.endSelection()
+        }
+        MenuItem {
+            visible: view.selecting
+            //% "Select all"
+            text: qsTrId("timerecord-day-view-select-all")
+            onClicked: view.selectAll()
+        }
+        MenuItem {
+            visible: view.selecting
+            enabled: view.selectedCount > 0
+            //% "Delete %n line(s)"
+            text: qsTrId("timerecord-day-view-delete-lines", view.selectedCount)
+            onClicked: view.deleteSelected()
+        }
+        MenuItem {
+            visible: !view.selecting
             //% "Settings"
             text: qsTrId("timerecord-day-view-settings")
             onClicked: pageStack.push(Qt.resolvedUrl("../pages/SettingsPage.qml"))
         }
         MenuItem {
+            visible: !view.selecting
             text: view.day && view.day.note && view.day.note.type_name
                   ? /*% "Day type: %1" */ qsTrId("timerecord-day-view-day-type").arg(view.day.note.type_name) : /*% "Day type & note" */ qsTrId("timerecord-day-view-day-type-note")
             onClicked: pageStack.push(Qt.resolvedUrl("../pages/DayTypePage.qml"),
                                       { date: view.date, note: view.day ? view.day.note : null })
         }
         MenuItem {
+            visible: !view.selecting
             //% "Add line"
             text: qsTrId("timerecord-day-view-add-line")
             onClicked: view.editLine(null)
         }
         MenuItem {
-            visible: view.isToday
+            visible: view.isToday && !view.selecting
             text: backend.status.running ? /*% "Check out at…" */ qsTrId("timerecord-day-view-check-out-at") : /*% "Check in at…" */ qsTrId("timerecord-day-view-check-in-at")
             onClicked: view.punchAt()
         }
         MenuItem {
-            visible: !view.isToday
+            visible: !view.isToday && !view.selecting
             //% "Go to today"
             text: qsTrId("timerecord-day-view-go-to-today")
             onClicked: view.page.goTo(backend.status.today)
@@ -115,6 +184,7 @@ SilicaListView {
 
     // Overviews and less frequent pages; the pulley keeps the actions for this day.
     PushUpMenu {
+        visible: !view.selecting
         MenuItem {
             //% "Week"
             text: qsTrId("timerecord-day-view-week")
@@ -152,7 +222,9 @@ SilicaListView {
             PageHeader {
                 id: pageHeader
                 title: Format.parseDate(view.date).toLocaleDateString(Qt.locale(), "ddd d MMM yyyy")
-                description: view.isToday ? /*% "Today" */ qsTrId("timerecord-day-view-today") : /*% "Tap for calendar · swipe for days" */ qsTrId("timerecord-day-view-tap-for-calendar-swipe-for-days")
+                description: view.selecting
+                             ? /*% "%n selected · pull down to delete" */ qsTrId("timerecord-day-view-selected-pull-down", view.selectedCount)
+                             : view.isToday ? /*% "Today" */ qsTrId("timerecord-day-view-today") : /*% "Tap for calendar · swipe for days" */ qsTrId("timerecord-day-view-tap-for-calendar-swipe-for-days")
             }
         }
 
@@ -290,6 +362,10 @@ SilicaListView {
         onEditRequested: view.editLine(modelData)
         onTimeRequested: view.changeTime(modelData, which)
         onDeleteRequested: view.deleteLine(modelData)
+        selecting: view.selecting
+        selected: view.selecting && !!view.selected[modelData.id]
+        onSelectRequested: view.startSelection(modelData)
+        onToggleRequested: view.toggle(modelData)
         onMenuOpenChanged: view.menusOpen += menuOpen ? 1 : -1
         Component.onDestruction: if (menuOpen) view.menusOpen -= 1
         onAutoBreakTapped: pageStack.push(Qt.resolvedUrl("../pages/BreakRulesPage.qml"))

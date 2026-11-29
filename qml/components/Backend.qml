@@ -48,6 +48,8 @@ Python {
             "Day notes": qsTrId("timerecord-undo-day-notes"),
             //% "Delete line"
             "Delete line": qsTrId("timerecord-undo-delete-line"),
+            //% "Delete lines"
+            "Delete lines": qsTrId("timerecord-undo-delete-lines"),
             //% "Delete template"
             "Delete template": qsTrId("timerecord-undo-delete-template"),
             //% "Delete vacation %1"

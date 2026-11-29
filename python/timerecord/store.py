@@ -299,6 +299,13 @@ class Store:
     def delete_stamp(self, stamp_id):
         return self._run("Delete line", lambda: [self._delete("stamps", stamp_id)])
 
+    def delete_stamps(self, stamp_ids):
+        """Delete several lines as one undo step (D-039); an empty list changes nothing."""
+        ids = list(dict.fromkeys(stamp_ids))
+        if not ids:
+            return []
+        return self._run("Delete lines", lambda: [self._delete("stamps", i) for i in ids])
+
     # --- day notes ---------------------------------------------------------------
 
     def _note_changes(self, date, note_type_id, text):

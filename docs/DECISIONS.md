@@ -552,6 +552,20 @@ Template:
   guard now keeps its own `ui.last_punch`, set only by check-in and check-out presses. An undo
   does not clear it: a check-in within the guard time after undoing one is still ignored.
 
+### D-039 — Select several lines and delete them at once
+- **Date:** 2026-11-29 · **Status:** Accepted
+- **Context:** During the device test the owner had to delete many test lines one by one, each
+  with its own five-second countdown, and asked for a way to select several and delete them.
+- **Decision:** A line's long-press menu gains *Select several*, which starts a selection on that
+  day with the line selected (per-item actions behind the long press, as the design guide
+  says). While selecting, a tap selects or unselects a line (computed breaks cannot be
+  selected), selected lines are highlighted, and the header reads "n selected · pull down to
+  delete". The pulley then holds only *Cancel*, *Select all* and *Delete n lines* (at most
+  four); the push-up menu is hidden. Deleting runs one countdown for all and is one undo step,
+  "Delete lines" (`Store.delete_stamps`). Only lines still there when the countdown starts are
+  deleted.
+- **Consequences:** No new menu entry on the day page; the selection lives on that day's page.
+
 ## Open questions
 
 | # | Question | When |

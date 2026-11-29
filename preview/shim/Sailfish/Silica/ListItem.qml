@@ -9,7 +9,8 @@ Item {
     property var menu: null
     property bool menuOpen: false
     property var _menuObject: null
-    readonly property bool highlighted: mouse.pressed || menuOpen
+    property bool highlighted: mouse.pressed || menuOpen
+    readonly property bool down: mouse.pressed
     default property alias content: contentArea.data
 
     signal clicked()

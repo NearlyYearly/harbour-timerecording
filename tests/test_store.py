@@ -114,6 +114,18 @@ def test_undo_redo_add_edit_delete(conn, store):
     assert store.redo() is None
 
 
+def test_delete_several_lines_is_one_undo_step(store, conn, clock):
+    ids = [store.add_stamp({"check_in": "2026-10-01T%02d:00" % h, "check_out": "2026-10-01T%02d:30" % h,
+                            "task_id": 1})[0]["pk"] for h in (8, 9, 10)]
+    assert store.delete_stamps([ids[0], ids[2], ids[0]]) and len(lines(conn)) == 1
+    assert store.undo_state()["undo"] == "Delete lines"
+    store.undo()
+    assert [l["id"] for l in lines(conn)] == ids
+    store.redo()
+    assert [l["id"] for l in lines(conn)] == [ids[1]]
+    assert store.delete_stamps([]) == [] and store.undo_state()["undo"] == "Delete lines"
+
+
 def test_new_action_clears_redo(store):
     store.add_stamp({"check_in": "2026-10-05T08:00", "check_out": "2026-10-05T09:00"})
     store.undo()

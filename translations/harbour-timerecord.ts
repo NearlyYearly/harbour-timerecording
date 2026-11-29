@@ -1794,5 +1794,39 @@
         <source>The cover&apos;s next-task button first shows the task; the switch follows this long after the last tap.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message id="timerecord-undo-delete-lines">
+        <source>Delete lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-day-view-deleting-lines" numerus="yes">
+        <source>Deleting %n line(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message id="timerecord-day-view-cancel-selection">
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-day-view-select-all">
+        <source>Select all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-day-view-delete-lines" numerus="yes">
+        <source>Delete %n line(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message id="timerecord-day-view-selected-pull-down" numerus="yes">
+        <source>%n selected · pull down to delete</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message id="timerecord-stamp-item-select-several">
+        <source>Select several</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 </TS>
