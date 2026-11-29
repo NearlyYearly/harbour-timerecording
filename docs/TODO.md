@@ -118,6 +118,7 @@ New tasks go in the phase they belong to.
 - [x] Import `timerec.db.gz` from `~/Documents`; balance and vacation match Android
 - [ ] Updating from 0.6.0 keeps the vacation numbers (schema v4 migration)
 - [ ] Colours follow a light and a dark ambience (D-016)
+- [ ] About: tapping the source link opens the browser from the sandbox; *Copy link* works (D-035)
 
 ## P6 — Polish
 
@@ -125,6 +126,7 @@ New tasks go in the phase they belong to.
 - [ ] UI Definition of Done pass
 - [ ] Screenshots from the phone
 - [ ] Changelog (`%changelog` in the spec)
+- [x] About page in Settings: version, license, source code link (D-035)
 
 ## P7 — Publish
 

@@ -145,7 +145,8 @@ follows the definition of done in `../AGENTS.md`.
 
 ## Release & publishing
 
-1. Bump `Version:` in `rpm/harbour-timerecord.spec` and the file names in `README.md`.
+1. Bump `Version:` in `rpm/harbour-timerecord.spec`, `python/timerecord/version.py` and the
+   file names in `README.md`.
 2. Install and test a build on the phone (`BUILD.md`).
 3. Write `docs/releases/<ver>.md`: who tested on what, known quirks, changes (`PUBLISH.md`).
 4. `./release.sh`: tests, build, then tag and GitHub release after asking (D-027, D-033).

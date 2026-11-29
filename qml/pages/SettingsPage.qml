@@ -16,7 +16,8 @@ Page {
             { title: /*% "Tasks" */ qsTrId("timerecord-settings-tasks"), hint: /*% "Add, rename, archive" */ qsTrId("timerecord-settings-add-rename-archive"), page: "TasksPage.qml" },
             { title: /*% "Day types" */ qsTrId("timerecord-settings-day-types"), hint: /*% "Vacation, sick, … and how they count" */ qsTrId("timerecord-settings-vacation-sick-and-how-they-count"), page: "NoteTypesPage.qml" },
             { title: /*% "Backup & general" */ qsTrId("timerecord-settings-backup-general"), hint: /*% "Export, restore, double-tap guard, undo" */ qsTrId("timerecord-settings-export-restore-double-tap-guard-undo"), page: "BackupPage.qml" },
-            { title: /*% "Import from Android" */ qsTrId("timerecord-settings-import-from-android"), hint: /*% "Time Recording - Timesheet App by DynamicG" */ qsTrId("timerecord-settings-time-recording-timesheet-app-dynamicg"), page: "ImportPage.qml" }
+            { title: /*% "Import from Android" */ qsTrId("timerecord-settings-import-from-android"), hint: /*% "Time Recording - Timesheet App by DynamicG" */ qsTrId("timerecord-settings-time-recording-timesheet-app-dynamicg"), page: "ImportPage.qml" },
+            { title: /*% "About" */ qsTrId("timerecord-settings-about"), hint: /*% "Version, license, source code" */ qsTrId("timerecord-settings-version-license-source-code"), page: "AboutPage.qml" }
         ]
         delegate: BackgroundItem {
             height: Theme.itemSizeMedium

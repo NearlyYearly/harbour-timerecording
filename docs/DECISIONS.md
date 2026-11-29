@@ -409,6 +409,20 @@ Template:
   Anything that picks up the CSV by name must look for the new file name. The git history and
   the release notes of 0.9.0 on GitHub keep the old name.
 
+### D-035 — About page
+- **Date:** 2026-11-29 · **Status:** Accepted
+- **Context:** The author asked for an About item in Settings with the license, the version and
+  a link to the source on GitHub. The app had no way to know its own version at run time.
+- **Decision:** Settings ends with *About*: name, a one-line description, the version, the
+  license (GPL-3.0-or-later, D-023) with a no-warranty note, and the repository link. The
+  version is `VERSION` in `python/timerecord/version.py`, read through `api.about()`;
+  `tests/test_version.py` fails when it differs from the spec's `Version`. A tap on the link
+  calls `Qt.openUrlExternally`, which hands it to the browser, so the app itself still opens no
+  connection (golden rule 1). Holding it offers *Copy link* (Silica `Clipboard`), because
+  opening URLs from the sandbox may do nothing (PLATFORM.md, Sandboxing).
+- **Consequences:** One more place to bump per release, guarded by the test. Whether the tap
+  opens the browser on the phone is still to be seen (device checklist).
+
 ## Open questions
 
 | # | Question | When |

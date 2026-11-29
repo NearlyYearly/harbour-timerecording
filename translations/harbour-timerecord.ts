@@ -1690,5 +1690,53 @@
         <source>Time Recording - Timesheet App by DynamicG</source>
         <translation type="unfinished"></translation>
     </message>
+    <message id="timerecord-about-about">
+        <source>About</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-about-time-recording">
+        <source>Time Recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-about-time-recording-with-automatic-breaks">
+        <source>Time recording with automatic breaks for Sailfish OS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-about-version">
+        <source>Version</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-about-license">
+        <source>License</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-about-free-software-share-and-change">
+        <source>Free software: you can share and change it under the GNU General Public License, version 3 or later. It comes without any warranty.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-about-source-code">
+        <source>Source code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-about-copy-link">
+        <source>Copy link</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-about-link-copied">
+        <source>Link copied</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-about-tap-to-open-in-the">
+        <source>Tap to open in the browser, hold to copy the link</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-settings-about">
+        <source>About</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-settings-version-license-source-code">
+        <source>Version, license, source code</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 </TS>

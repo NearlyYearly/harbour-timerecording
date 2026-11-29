@@ -7,7 +7,8 @@ D-Bus service file and the license location (`PLATFORM.md`, D-005).
 ## Versioning
 
 Bump `Version:` in `rpm/harbour-timerecord.spec` for each release (`MAJOR.MINOR.PATCH`,
-RPM release `-1`) and update the version in `README.md`. A `%changelog` is still to be added
+RPM release `-1`), `VERSION` in `python/timerecord/version.py` (shown on the About page;
+`tests/test_version.py` fails when it differs from the spec) and the version in `README.md`. A `%changelog` is still to be added
 (`TODO.md`, P6).
 
 ## Release notes

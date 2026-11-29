@@ -35,7 +35,7 @@ From `usr/lib64/qt5/qml/Sailfish/Silica/plugins.qmltypes`:
 - Components used: `Notices` (singleton, `show(text, duration, anchor)`) with `Notice.Short`
   / `Notice.Long` and `Notice.Top`…; `ColorPickerDialog` (`color`, `colors`);
   `DatePickerDialog`, `TimePickerDialog`, `RemorsePopup`, `ListItem.remorseAction`,
-  `DetailItem` (`label`, `value`), …
+  `DetailItem` (`label`, `value`), `Clipboard` (singleton, `text`, read-only `hasText`), …
 
 ## Translations
 
@@ -69,6 +69,11 @@ From `usr/lib64/qt5/qml/Sailfish/Silica/plugins.qmltypes`:
   own **`<OrganizationName>.<ApplicationName>`** → `org.timerecord.harbour-timerecord`.
 - `sailjail` also knows an `ExecDBus` desktop key, but `desktop-file-validate` rejects it
   (non-standard key without `X-`), so we do not use it (D-015).
+- Opening a link: `Qt.openUrlExternally` goes through `xdg-open`, and sailjail starts the app
+  with `--private-bin=<app>`, so `xdg-open` may be missing inside the sandbox. sailfish-rag
+  reports it did nothing in a sailjailed app on 5.2.0.22 (inferred, not confirmed; no
+  supported route known). Not tried here yet; the About page offers *Copy link* as well
+  (D-035).
 
 ## Background work & notifications
 

@@ -4,7 +4,7 @@ import datetime as dt
 import json
 import os
 
-from . import android, backup, calc, db, export, reminders, settings
+from . import android, backup, calc, db, export, reminders, settings, version
 from .store import Store
 
 _app = None
@@ -58,6 +58,11 @@ def init(data_dir, docs_dir):
     except OSError:
         pass
     return status()
+
+
+def about():
+    """What the About page cannot know by itself: the version (D-035)."""
+    return {"version": version.VERSION}
 
 
 def status():

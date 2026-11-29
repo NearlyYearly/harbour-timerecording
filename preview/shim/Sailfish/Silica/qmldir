@@ -35,5 +35,6 @@ DatePickerDialog 1.0 DatePickerDialog.qml
 ColorPickerDialog 1.0 ColorPickerDialog.qml
 Notice 1.0 Notice.qml
 singleton Notices 1.0 Notices.qml
+singleton Clipboard 1.0 Clipboard.qml
 TimePickerDialog 1.0 TimePickerDialog.qml
 Smoke 1.0 Smoke.qml

@@ -125,7 +125,9 @@ sailjail -p harbour-timerecord.desktop -- /usr/bin/sailfish-qml harbour-timereco
   `backend` and any text into local variables first (see `ImportDialog.qml`).
 - Python stays stdlib-only and Python 3.8 compatible.
 - Times are local ISO strings at minute resolution; a line belongs to its check-in day.
-- Versioning: `MAJOR.MINOR.PATCH`, RPM release `-1`; bump the spec and the README together.
+- Versioning: `MAJOR.MINOR.PATCH`, RPM release `-1`; bump the spec,
+  `python/timerecord/version.py` (the About page; a test compares it with the spec) and the
+  README together.
 - License GPL-3.0-or-later (D-023): new source files start with
   `SPDX-License-Identifier: GPL-3.0-or-later` (after a shebang or `.pragma library`).
 - Commit messages: `area: short summary` (at most 50 characters, e.g.

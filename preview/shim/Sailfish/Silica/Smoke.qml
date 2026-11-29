@@ -308,7 +308,23 @@ Item {
             },
             function() { pageStack.push(pages + "TaskDialog.qml", { task: { id: 5, name: "On call", color: "#009688",
                                                                          work_factor: 0, target_off: 1, holiday_days: 0 } })
-                         later(function() { shot("22-task-rules", function() { pageStack.pop(); later(run, 300) }) }) }
+                         later(function() { shot("22-task-rules", function() { pageStack.pop(); later(run, 300) }) }) },
+            function() {
+                // About: the version comes from Python; "Copy link" in the link's menu fills the clipboard.
+                var p = pageStack.push(pages + "AboutPage.qml")
+                later(function() {
+                    var link = find(p, function(o) { return o.openMenu !== undefined && o.menu })
+                    link.openMenu()
+                    later(function() {
+                        shot("23-about", function() {
+                            link._menuObject.items()[0].clicked()
+                            console.log("SMOKE about version=" + p.version + " clipboard=" + Clipboard.text)
+                            pageStack.pop()
+                            later(run, 300)
+                        })
+                    }, 400)
+                })
+            }
         ]
         run()
     }
