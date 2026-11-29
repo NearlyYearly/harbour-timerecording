@@ -16,7 +16,7 @@ Requires:   systemd
 
 %description
 Optional add-on for Time Recording (harbour-timerecord, D-037). A small program without a
-window, started with the user session by a systemd user unit inside the app's sandbox, sends
+window, started with the user session by a systemd user unit in a sandbox of its own, sends
 the app's reminders while the app is closed and after the phone restarts. It steps aside as
 soon as the app starts. Without it, reminders come only while the app is open.
 
@@ -31,6 +31,10 @@ make %{?_smp_mflags}
 rm -rf %{buildroot}
 install -D -m 755 harbour-timerecord-background \
     %{buildroot}%{_prefix}/libexec/harbour-timerecord/harbour-timerecord-background
+install -D -m 644 harbour-timerecord-background.desktop \
+    %{buildroot}%{_datadir}/applications/harbour-timerecord-background.desktop
+install -D -m 644 harbour-timerecord-background.profile \
+    %{buildroot}%{_sysconfdir}/sailjail/permissions/harbour-timerecord-background.profile
 install -D -m 644 harbour-timerecord-background.service \
     %{buildroot}%{_prefix}/lib/systemd/user/harbour-timerecord-background.service
 install -d %{buildroot}%{_prefix}/lib/systemd/user/post-user-session.target.wants
@@ -54,5 +58,7 @@ systemctl-user daemon-reload >/dev/null 2>&1 || :
 %defattr(-,root,root,-)
 %license LICENSE
 %{_prefix}/libexec/harbour-timerecord
+%{_datadir}/applications/harbour-timerecord-background.desktop
+%config %{_sysconfdir}/sailjail/permissions/harbour-timerecord-background.profile
 %{_prefix}/lib/systemd/user/harbour-timerecord-background.service
 %{_prefix}/lib/systemd/user/post-user-session.target.wants/harbour-timerecord-background.service

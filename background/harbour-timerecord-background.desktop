@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Time Recording background
+Comment=Reminders of Time Recording with the app closed (optional add-on)
+Icon=harbour-timerecord
+Exec=/usr/libexec/harbour-timerecord/harbour-timerecord-background
+NoDisplay=true
+
+# The stand-in's own sandbox identity (D-037): sailjail starts only a desktop file's Exec, so
+# the program cannot run under harbour-timerecord.desktop. The same organisation and app name
+# give it the app's data folder and bus name; its profile adds the app's files.
+[X-Sailjail]
+OrganizationName=org.timerecord
+ApplicationName=harbour-timerecord
+Permissions=Notifications

@@ -339,6 +339,14 @@ def test_data_is_private(tmp_path, clock):
         assert stat.S_IMODE((folder / "timerecord.sqlite").stat().st_mode) == 0o600
 
 
+def test_init_can_skip_the_automatic_backup(tmp_path):
+    docs = tmp_path / "docs"
+    api.init(str(tmp_path / "data"), str(docs), False)
+    assert not docs.exists()
+    api.init(str(tmp_path / "data"), str(docs))
+    assert len(list(docs.glob("timerecord-auto-*.json"))) == 1
+
+
 def test_background_addon_is_found_by_its_program(tmp_path, monkeypatch):
     program = tmp_path / "harbour-timerecord-background"
     monkeypatch.setattr(api, "BACKGROUND_PROGRAM", str(program))

@@ -56,13 +56,16 @@ def _a():
     return _app
 
 
-def init(data_dir, docs_dir):
+def init(data_dir, docs_dir, auto_backup=True):
+    """Open the data. The background stand-in (D-037) passes auto_backup=False: backups are
+    the app's job, and the stand-in has no access to Documents."""
     global _app
     _app = App(os.path.expanduser(data_dir), os.path.expanduser(docs_dir))
-    try:
-        backup.auto_backup(_app.conn, _app.docs_dir, _app.now())
-    except OSError:
-        pass
+    if auto_backup:
+        try:
+            backup.auto_backup(_app.conn, _app.docs_dir, _app.now())
+        except OSError:
+            pass
     return status()
 
 

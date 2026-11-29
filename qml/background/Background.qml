@@ -27,7 +27,10 @@ Item {
         else if (name.status === DBusInterface.Unavailable) handle("free")
     }
 
-    Backend { id: backend }
+    Backend {
+        id: backend
+        autoBackup: false
+    }
 
     Reminders {
         active: root.state.holding

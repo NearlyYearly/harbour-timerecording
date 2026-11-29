@@ -8,6 +8,8 @@ Python {
     id: py
 
     property bool ready: false
+    // The background stand-in (D-037) leaves the automatic backups to the app.
+    property bool autoBackup: true
     property var status: ({})
     property string lastError: ""
 
@@ -155,7 +157,7 @@ Python {
         addImportPath(Qt.resolvedUrl("../../python"))
         importModule("timerecord.api", function() {
             py.call("timerecord.api.init",
-                    ["~/.local/share/org.timerecord/harbour-timerecord", "~/Documents"],
+                    ["~/.local/share/org.timerecord/harbour-timerecord", "~/Documents", autoBackup],
                     function(st) {
                         status = st
                         ready = true
