@@ -162,10 +162,10 @@ See [`PUBLISH.md`](PUBLISH.md).
 - [x] Build on GitHub, like readefries/sfos-posthoorn's `build.yml`: both RPMs in the SDK
       image on every push and pull request, kept with `SHA256SUMS` as the run's artifact
       (D-041; first run 2026-11-29: 0.10.0-0.ci8.g91bac63, 2 min 39 s)
-- [ ] Releases from CI: the uploaded RPMs built on GitHub, with `SHA256SUMS` and a build
+- [x] Releases from CI: the uploaded RPMs built on GitHub, with `SHA256SUMS` and a build
       provenance attestation (`gh attestation verify <rpm> -R NearlyYearly/harbour-timerecording`).
       `release.sh` checks and pushes the tag; the version and notes stay the owner's (D-042).
-      Ticked once 0.10.0 is published this way
+      First: 0.10.0, 2026-11-29
 
 ## Backlog
 
