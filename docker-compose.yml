@@ -62,6 +62,18 @@ services:
       QT_LOGGING_RULES: "qt.qml.connections=false"
     entrypoint: ["/usr/lib/qt5/bin/qmltestrunner", "-import", "/src/preview/shim", "-input", "/src/preview/tests"]
 
+  # Syntax check of every app QML and JS file with Qt 5.15's qmllint: the smoke run only
+  # parses the files it loads. ES6 and post-5.6 Qt are tests/test_qml_qt56.py's job.
+  lint:
+    build:
+      context: .
+      dockerfile: docker/preview.Dockerfile
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - .:/src:ro
+    working_dir: /src
+    entrypoint: ["sh", "-c", "files=$$(find qml -name '*.qml' -o -name '*.js' | sort) && /usr/lib/qt5/bin/qmllint $$files && echo \"qmllint ok: $$(echo $$files | wc -w) files\""]
+
   # Render the launcher icons from icons/harbour-timerecord.svg.
   # Update translations/*.ts from the qsTrId calls and //% texts in qml/ (commit the result).
   i18n:

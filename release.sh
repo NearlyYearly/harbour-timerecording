@@ -58,6 +58,7 @@ gh auth status >/dev/null 2>&1 || fail "gh is not logged in (gh auth login)"
 echo "== tests"
 docker compose run --rm test </dev/null
 docker compose run --rm qmltest </dev/null
+docker compose run --rm lint </dev/null
 mkdir -p preview/shots
 log=$(mktemp)
 trap 'rm -f "$log"' EXIT

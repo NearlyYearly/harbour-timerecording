@@ -39,6 +39,7 @@ dependency names (D-001).
 ```sh
 docker compose run --rm test      # pytest: logic, API, token/Qt 5.6/translation rules (Python 3.8)
 docker compose run --rm qmltest   # QML tests for the preview stand-ins (gestures)
+docker compose run --rm lint      # qmllint: every app QML and JS file parses
 docker compose run --rm smoke     # headless run over every page → preview/shots/*.png
 ```
 
@@ -54,7 +55,7 @@ out of date. The preview and the RPM compile it with `lrelease -idbased` (withou
 
 ## GitHub Actions and releases
 
-`.github/workflows/ci.yml` (D-027) runs `test`, `qmltest`, `smoke` + `check-smoke.sh` on every
+`.github/workflows/ci.yml` (D-027) runs `test`, `qmltest`, `lint`, `smoke` + `check-smoke.sh` on every
 push to `main` and every pull request; the screenshots and the smoke log are kept as the run's
 `screenshots` artifact. The RPM is not built on GitHub.
 

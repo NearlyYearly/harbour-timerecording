@@ -77,6 +77,7 @@ owner's daily phone, see *Do not*), and releases are normal releases, not pre-re
 
 - [ ] `docker compose run --rm test` green (logic, API, token rule, Qt 5.6 rule)
 - [ ] `docker compose run --rm qmltest` green if `preview/shim` changed
+- [ ] `docker compose run --rm lint` green (qmllint: every QML and JS file parses)
 - [ ] `docker compose run --rm smoke` prints only `SMOKE …` lines (no QML warnings;
       `preview/check-smoke.sh` checks a saved log, as CI does)
 - [ ] `docker compose run --rm build` produces the RPM
@@ -119,6 +120,7 @@ Everything runs in containers (D-004). Details and phone setup are in
 ```sh
 docker compose run --rm test      # pytest (Python 3.8, like SFOS 5)
 docker compose run --rm qmltest   # QML tests for the preview stand-ins
+docker compose run --rm lint      # qmllint over qml/ (syntax of every file)
 docker compose run --rm smoke     # headless run over every page -> preview/shots/
 docker compose run --rm preview   # run the app on the desktop (Wayland)
 docker compose run --rm icons     # render icons from icons/harbour-timerecord.svg

@@ -23,11 +23,13 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Build the test and preview images
-        run: docker compose build test qmltest smoke
+        run: docker compose build test qmltest smoke lint
       - name: Python tests
         run: docker compose run --rm test
       - name: QML tests (preview stand-ins)
         run: env UID="$(id -u)" GID="$(id -g)" docker compose run --rm qmltest
+      - name: QML syntax (qmllint)
+        run: env UID="$(id -u)" GID="$(id -g)" docker compose run --rm lint
       - name: Smoke run (no QML warnings)
         run: |
           mkdir -p preview/shots
