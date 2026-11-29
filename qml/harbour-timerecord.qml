@@ -4,6 +4,7 @@ import Sailfish.Silica 1.0
 import "components"
 import "pages"
 import "cover"
+import "components/Bus.js" as Bus
 
 ApplicationWindow {
     id: app
@@ -30,11 +31,17 @@ ApplicationWindow {
         return next - now
     }
 
-    DBusActivation {
-        id: dbus
-        onActivated: {
-            app.activate()
-            app.showToday()
+    // The bus name is registered once a background stand-in let go of it (D-037).
+    BusHandover { id: busHandover }
+    Loader {
+        active: busHandover.ready
+        sourceComponent: Component {
+            DBusActivation {
+                onActivated: {
+                    app.activate()
+                    app.showToday()
+                }
+            }
         }
     }
 
@@ -66,7 +73,8 @@ ApplicationWindow {
         onReadyChanged: if (backend.ready) midnight.arm()
     }
 
-    Reminders { action: dbus.notificationAction() }
+    //% "Open"
+    Reminders { action: Bus.action(qsTrId("timerecord-d-bus-activation-open")) }
 
     // Running lines change totals every minute.
     Timer {
