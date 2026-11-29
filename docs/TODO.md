@@ -114,7 +114,8 @@ New tasks go in the phase they belong to.
 - [ ] Forgot to check in: *Check in at…* 07:50, later check out normally
 - [x] Change a break rule and see totals update
 - [x] Reminder arrives with the display off (app on the cover)
-- [ ] Tapping a notification opens the app; with the app closed, it starts it (D-015)
+- [x] Tapping a notification opens the app; with the app closed, it starts it (D-015; with the
+      add-on, 0.9.1-0.test9: the tap started the app through the D-Bus service file)
 - [x] Backup lands in `~/Documents`; restore works
 - [x] Import `timerec.db.gz` from `~/Documents`; balance and vacation match Android
 - [ ] Updating from 0.6.0 keeps the vacation numbers (schema v4 migration)
