@@ -5,8 +5,8 @@ New tasks go in the phase they belong to.
 
 ## Now
 
-- [ ] P5 — the rest of the device checklist; the ticked items come from the author's daily use
-      on a Jolla Phone (2026), Sailfish OS 5.2.0.22, reported 2026-11-26 (README, *What was checked*)
+- [ ] P5 — installing from the File Browser (with the 0.9.1 release); the rest of the device
+      checklist passed on a Jolla Phone (2026), Sailfish OS 5.2.0.22, on 2026-11-29
 
 ## P1 — Core
 
@@ -104,15 +104,16 @@ New tasks go in the phase they belong to.
 
 - [ ] Install via File Browser and via `pkcon` (`BUILD.md`)
 - [x] App starts from the launcher; data dir created under `org.timerecord/` (2026-11-29)
-- [ ] Check in/out from page and cover; double tap is ignored. 2026-11-29: the cover's next task
+- [x] Check in/out from page and cover; double tap is ignored (2026-11-29). The cover's next task
       switched at once with no hint (zero-minute lines): now preview, then switch (D-038); a
-      pause right after a switch was swallowed by the guard (switches counted as presses): fixed.
-      test11: preview and one switch, quick taps ignored; the pause after a switch still to try
+      pause right after a switch was swallowed by the guard (switches counted as presses):
+      fixed in test12, where a check-out 1 s after a switch went through
 - [x] Edit/delete a line, remorse, undo/redo
 - [x] While checked in: hold a line, menu stays open; delete and change check-in/out from it (2026-11-29)
 - [x] Long day: check-out splits at the break; undo restores one line (2026-11-29)
 - [x] Swipe days; week/month navigation; swipe back from a line (2026-11-29)
-- [ ] Edit several days: vacation on a week sets Mon–Fri only; undo removes all of them
+- [x] Edit several days: vacation on a week sets Mon–Fri only; undo removes all of them
+      (2026-11-29: Vacation on Mon 7 – Fri 11 Dec as one step, undone)
 - [x] Bring the app to the front from the launcher/cover: day page shows today (2026-11-29)
 - [x] Forgot to check in: *Check in at…* 07:50, later check out normally (2026-11-29)
 - [x] Change a break rule and see totals update
@@ -121,7 +122,8 @@ New tasks go in the phase they belong to.
       add-on, 0.9.1-0.test9: the tap started the app through the D-Bus service file)
 - [x] Backup lands in `~/Documents`; restore works
 - [x] Import `timerec.db.gz` from `~/Documents`; balance and vacation match Android
-- [ ] Updating from 0.6.0 keeps the vacation numbers (schema v4 migration)
+- [ ] Updating from 0.6.0 keeps the vacation numbers (schema v4 migration). Not on the daily
+      phone: 0.6.0 cannot open today's database; covered by the migration tests
 - [x] Colours follow a light and a dark ambience (D-016; 2026-11-29)
 - [x] About: tapping the source link opens the browser from the sandbox; *Copy link* works (D-035)
 
