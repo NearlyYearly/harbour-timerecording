@@ -472,7 +472,7 @@ Template:
   `ColorPickerDialog`; a light ambience is still to be checked on the phone.
 
 ### D-037 — Reminders with the app closed: an optional background add-on
-- **Date:** 2026-11-29 · **Status:** Proposed; built, waiting for the test on the phone
+- **Date:** 2026-11-29 · **Status:** Accepted; ships with 0.10.0 (tested on the phone, see the updates)
 - **Context:** Reminders only run while the app is open (D-014, Q3). sailfish-rag measured a
   way on the owner's phone model and release (`app_development.json`, `background_standin`,
   confirmed 2026-11-11, Jolla Phone 2026, 5.2.0.22): the app quits as usual and a systemd user
@@ -530,6 +530,12 @@ Template:
   process, and the app held the name on its own; only systemd kept the removed unit as
   "failed" (stopping the sandbox ends firejail with a non-zero code), so `%preun` now also
   runs `reset-failed`.
+- **Update 2026-11-29, 0.10.0-0.test1 on the Jolla Phone (2026), 5.2.0.22:** installed over
+  0.9.1-0.test12 together with the app, as one transaction (the old add-on requires the old
+  app version). After a restart of the phone the stand-in started with the user session in
+  its own sandbox (about 37 MB) and held the bus name while the app was closed. Accepted with
+  this build. Not yet checked on the phone: that removing the add-on leaves no "failed" unit
+  (the `reset-failed` in `%preun`).
 - **Consequences:** Two files per release (the `noarch` app and the `aarch64` add-on); a C++
   build in the SDK. The stand-in stays running, waiting, while the app is open. A windowless
   process reports itself as active (`windowless_app_state`), so it must not rely on
@@ -605,6 +611,6 @@ Template:
 |---|----------|------|
 | Q1 | ~~A sample *Time Recording* backup for the importer~~ — received, see D-025 | P4 |
 | Q2 | ~~License~~ — GPL-3.0-or-later (D-023) | P7 |
-| Q3 | ~~Reminders with the app closed~~ — an optional background add-on (D-037, proposed); `Nemo.Alarms` the fallback | D-037 |
-| Q4 | German translation for v1? | P6 |
+| Q3 | ~~Reminders with the app closed~~ — the optional background add-on (D-037, accepted, in 0.10.0); `Nemo.Alarms` the fallback | D-037 |
+| Q4 | ~~German translation for v1?~~ — in 0.10.0 (D-031; *du*, Einstempeln / Ausstempeln) | P6 |
 | Q5 | ~~Android import: limit the unpacked size of a `.gz`?~~ — a fixed 100 MB guard (D-036) | D-036 |
