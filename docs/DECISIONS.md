@@ -582,6 +582,23 @@ Template:
 - **Consequences:** The balance is computed per month from the tracking start; for a few years
   of data that is fast (five years: 0.04 s for every day, D-036).
 
+### D-041 — RPMs built on GitHub too, as test builds
+- **Date:** 2026-11-29 · **Status:** Accepted; revisits D-027 in part
+- **Context:** The owner asked for the RPM build on GitHub, as in readefries/sfos-posthoorn's
+  `build.yml`, so that every push and pull request has packages to review and try. D-027 kept
+  the SDK off GitHub: the image is about 12 GB, and scratchbox2 cannot start its daemon in a
+  runner's container without `--privileged` (posthoorn's finding).
+- **Decision:** `ci.yml` gets an `rpm` job beside the tests. It frees disk space and runs the
+  same `build` service as locally, with `docker/compose.ci.yml` adding `privileged: true` for
+  the runner only. `docker/sdk.sh` takes `RELEASE` from the environment for both packages
+  without touching the specs; CI sets `0.ci<run>.g<commit>`, a test build that sorts below the
+  release `-1` and shows on the About page (D-035). Both RPMs and a `SHA256SUMS` file are the
+  run's artifact, named `harbour-timerecord-<version>-<release>`. Releases stay as in D-027:
+  built locally, uploaded by `./release.sh`; CI has no write token.
+- **Consequences:** A pull request's packages can be installed as they are. Each run pulls the
+  SDK image (minutes). A release is still not the CI artifact; uploading CI-built packages with
+  a build provenance attestation is a later step (`TODO.md`, P7).
+
 ## Open questions
 
 | # | Question | When |

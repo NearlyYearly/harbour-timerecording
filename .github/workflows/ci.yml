@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Tests on every push and pull request, through the same docker compose services as locally
-# (D-004). Releases are built locally and uploaded with ./release.sh (D-027).
+# Tests and the RPM build on every push and pull request, through the same docker compose
+# services as locally (D-004). The RPMs are a test build of the commit, kept as a run artifact
+# (D-041); releases are built locally and uploaded with ./release.sh (D-027).
 # Actions are pinned by commit; the comment names the release.
 name: CI
 
@@ -45,3 +46,32 @@ jobs:
             smoke.log
           if-no-files-found: ignore
 
+  # Both packages, as a test build of this commit: Release 0.ci<run>.g<commit> sorts below the
+  # release -1, and the About page shows it (D-035, D-041).
+  rpm:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The SDK image is about 12 GB unpacked (D-027); drop toolchains this job does not use.
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - name: Build both RPMs in the Sailfish SDK
+        id: build
+        run: |
+          version=$(sed -n 's/^Version:[[:space:]]*//p' rpm/harbour-timerecord.spec)
+          release="0.ci${GITHUB_RUN_NUMBER}.g${GITHUB_SHA::7}"
+          env UID="$(id -u)" GID="$(id -g)" docker compose -f docker-compose.yml -f docker/compose.ci.yml \
+            run --rm -e RELEASE="$release" build
+          (cd RPMS && sha256sum -- *.rpm > SHA256SUMS && cat SHA256SUMS)
+          echo "name=harbour-timerecord-$version-$release" >> "$GITHUB_OUTPUT"
+      - name: RPMs and checksums
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.build.outputs.name }}
+          path: |
+            RPMS/*.rpm
+            RPMS/SHA256SUMS
+          if-no-files-found: error

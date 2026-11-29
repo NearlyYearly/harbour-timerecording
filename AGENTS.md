@@ -102,9 +102,9 @@ background/                  # the optional add-on's program and systemd unit (a
 tests/                       # pytest, incl. the QML token, Qt 5.6 and translation rules
 translations/                # id-based catalogues (.ts); harbour-timerecord.ts = English
 preview/                     # desktop preview: shim/ (Silica + Nemo stand-ins), tests/, smoke
-.github/workflows/ci.yml     # CI: tests on push/PR (D-027)
+.github/workflows/ci.yml     # CI: tests and both RPMs on push/PR (D-027, D-041)
 dbus/                        # D-Bus service file (notification tap starts the app)
-docker/                      # Dockerfiles and the SDK build script
+docker/                      # Dockerfiles, the SDK build script, its CI override
 rpm/                         # .spec of the app (noarch) and of the background add-on (aarch64)
 icons/                       # launcher icons (rendered from the SVG)
 harbour-timerecord.desktop   # launcher + [X-Sailjail] permissions

@@ -57,7 +57,14 @@ out of date. The preview and the RPM compile it with `lrelease -idbased` (withou
 
 `.github/workflows/ci.yml` (D-027) runs `test`, `qmltest`, `lint`, `smoke` + `check-smoke.sh` on every
 push to `main` and every pull request; the screenshots and the smoke log are kept as the run's
-`screenshots` artifact. The RPM is not built on GitHub.
+`screenshots` artifact. Its `rpm` job builds both packages as a test build of the commit
+(`Release: 0.ci<run>.g<commit>`, D-041) and keeps them with a `SHA256SUMS` file as the artifact
+`harbour-timerecord-<version>-<release>`. On the runner the SDK needs `privileged`, which
+`docker/compose.ci.yml` adds:
+
+```sh
+docker compose -f docker-compose.yml -f docker/compose.ci.yml run --rm -e RELEASE=0.ci1.gabc1234 build
+```
 
 A release is built locally and uploaded:
 
@@ -72,12 +79,16 @@ A release is built locally and uploaded:
 
 ### Test builds
 
-A build to try before a release keeps the spec's Version and gets `Release: 0.testN`
-(set for the build only, not committed), e.g. `harbour-timerecord-0.9.1-0.test5.noarch.rpm`.
-It sorts below the release `0.9.1-1`, which installs over it, and above the previous version.
-The About page shows `0.9.1-0.test5`; a release shows `0.9.1` (D-035). `build` makes both
-packages: the app (`noarch`) and the background add-on (`aarch64`, D-037); set the test
-Release in both specs.
+A build to try before a release keeps the spec's Version and gets `Release: 0.testN`,
+e.g. `harbour-timerecord-0.9.1-0.test5.noarch.rpm`. It sorts below the release `0.9.1-1`,
+which installs over it, and above the previous version. The About page shows `0.9.1-0.test5`;
+a release shows `0.9.1` (D-035). `build` makes both packages: the app (`noarch`) and the
+background add-on (`aarch64`, D-037). The release comes from the environment, so the specs
+stay as they are:
+
+```sh
+docker compose run --rm -e RELEASE=0.test2 build
+```
 
 ### The background add-on (D-037)
 

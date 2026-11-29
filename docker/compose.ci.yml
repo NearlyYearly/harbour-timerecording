@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Only for GitHub's runners (D-041): scratchbox2 cannot start its daemon there under the default
+# container restrictions ("sb2d: Failed to create server socket"). The local build runs without.
+#   docker compose -f docker-compose.yml -f docker/compose.ci.yml run --rm build
+services:
+  build:
+    privileged: true

@@ -26,7 +26,8 @@ Each section below ends with *What was checked, and what was not*. What they sha
 - **Phone:** the author's daily use on a Jolla Phone (2026) with Sailfish OS 5.2.0.22. Each
   section names what the author has used there (reported 2026-11-26).
 - **Tests:** `pytest` on the Python logic under Python 3.8, as on the phone, and rules on the
-  QML (platform tokens, Qt 5.6 syntax, translations). CI runs them on every push to `main`.
+  QML (platform tokens, Qt 5.6 syntax, translations). CI runs them on every push to `main`
+  and every pull request, and builds both RPMs as a test build of the commit.
 - **Desktop preview:** a headless run opens every page, takes screenshots and fails on any QML
   warning. It runs the real QML and Python, but on Qt 5.15 with a stand-in for Silica
   (`preview/shim`), so it shows layout and logic, not how Silica behaves on the phone.
