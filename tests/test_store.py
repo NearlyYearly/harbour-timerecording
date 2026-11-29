@@ -339,10 +339,11 @@ def test_data_is_private(tmp_path, clock):
         assert stat.S_IMODE((folder / "timerecord.sqlite").stat().st_mode) == 0o600
 
 
-def test_background_addon_is_found_by_its_folder(tmp_path, monkeypatch):
-    monkeypatch.setattr(api, "BACKGROUND_DIR", str(tmp_path / "background"))
+def test_background_addon_is_found_by_its_program(tmp_path, monkeypatch):
+    program = tmp_path / "harbour-timerecord-background"
+    monkeypatch.setattr(api, "BACKGROUND_PROGRAM", str(program))
     assert api.background_addon() == {"installed": False}
-    (tmp_path / "background").mkdir()
+    program.write_text("")
     assert api.background_addon() == {"installed": True}
 
 

@@ -72,13 +72,14 @@ def about():
     return {"version": version.label()}
 
 
-# The optional background add-on (harbour-timerecord-background, D-037) installs its QML here.
-BACKGROUND_DIR = "/usr/share/harbour-timerecord/background"
+# The program of the optional background add-on (harbour-timerecord-background, D-037). It is
+# outside /usr/bin, which the sandbox reduces to the app's own program (--private-bin).
+BACKGROUND_PROGRAM = "/usr/libexec/harbour-timerecord/harbour-timerecord-background"
 
 
 def background_addon():
     """Whether the add-on for reminders with the app closed is installed (D-037)."""
-    return {"installed": os.path.isdir(BACKGROUND_DIR)}
+    return {"installed": os.path.isfile(BACKGROUND_PROGRAM)}
 
 
 def status():
