@@ -546,6 +546,11 @@ Template:
   same time. The task line on the cover uses the highlight colours (static text).
 - **Consequences:** One line per switch from the cover; the switch lands a few seconds after
   the last tap. Switching in the app (the task field) is unchanged.
+- **Update 2026-11-29:** With 0.9.1-0.test11 the owner tapped pause right after a switch had
+  landed: the pending switch was cancelled, but the double-tap guard swallowed the check-out,
+  because it took the last press from the lines' raw times, which a switch writes too. The
+  guard now keeps its own `ui.last_punch`, set only by check-in and check-out presses. An undo
+  does not clear it: a check-in within the guard time after undoing one is still ignored.
 
 ## Open questions
 

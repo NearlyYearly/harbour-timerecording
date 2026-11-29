@@ -114,6 +114,18 @@ def test_punch_debounce(conn, store, clock):
     assert store.punch(1) is None
 
 
+def test_a_task_switch_does_not_arm_the_double_tap_guard(conn, store, clock):
+    # The cover: switch task, then pause right away: the check-out is meant (D-038).
+    store.add_task("Meetings", "#123456")
+    clock.set("2026-10-05T08:00:00")
+    store.punch(1)
+    clock.set("2026-10-05T08:00:30")
+    store.switch_task(2)
+    clock.set("2026-10-05T08:00:32")
+    assert store.punch() is not None
+    assert store.running() is None
+
+
 def test_debounce_setting(conn, store, clock):
     settings.set(conn, "punch.debounce_sec", 0)
     store.punch(1)

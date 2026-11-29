@@ -159,10 +159,10 @@ class Store:
                 raise ValueError("another line is already running")
 
     def last_punch(self):
-        row = self.conn.execute(
-            "SELECT MAX(t) FROM (SELECT raw_check_in AS t FROM stamps "
-            "UNION ALL SELECT raw_check_out FROM stamps)").fetchone()
-        return parse(row[0]) if row and row[0] else None
+        """The last check-in or check-out press, for the double-tap guard. Task switches and
+        lines added by hand do not count (a check-out right after a switch is meant)."""
+        value = settings.get(self.conn, "ui.last_punch")
+        return dt.datetime.fromisoformat(value) if value else None
 
     def punch(self, task_id=None):
         """Check in if nothing is running, otherwise check out the running line.
@@ -175,6 +175,7 @@ class Store:
         last = self.last_punch()
         if last is not None and dt.timedelta(0) <= now - last < dt.timedelta(seconds=values["punch.debounce_sec"]):
             return None
+        settings.set(self.conn, "ui.last_punch", fmt_raw(now))
         current = self.running()
         if current is None:
             check_in = rules.round_time(now, values["round.in_step"], values["round.in_dir"])

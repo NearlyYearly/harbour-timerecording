@@ -76,6 +76,9 @@ DEFAULTS = {
     "export.csv_oncall_handover": "07:00",
     # UI.
     "ui.last_task_id": 1,
+    # Exact time of the last check-in or check-out press (ISO, seconds) for the double-tap
+    # guard; task switches do not count, so a check-out right after a switch goes through.
+    "ui.last_punch": "",
     # Reminders already sent today: {"date": "YYYY-MM-DD", "keys": [...]}.
     "ui.reminders_sent": {},
 }
@@ -122,6 +125,11 @@ def set(conn, key, value):
     if key in ("remind.checkin_time", "break.fixed_time") and value \
             or key in CSV_TIMES:
         value = _hhmm(value)
+    if key == "ui.last_punch" and value:
+        try:
+            value = datetime.datetime.fromisoformat(value).replace(microsecond=0).isoformat()
+        except ValueError:
+            raise ValueError("ui.last_punch is not a time: %r" % value)
     if key in ("break.since", "balance.start") and value:
         value = _date(value)
     if key in ("export.csv_work_type", "export.csv_break_type", "export.csv_oncall_type"):
