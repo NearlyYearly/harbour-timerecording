@@ -81,6 +81,12 @@ From `usr/lib64/qt5/qml/Sailfish/Silica/plugins.qmltypes`:
   `sailfish-qml`), and only reduces the bin folders: Jolla Email runs
   `/usr/libexec/mapplauncherd/booster-browser` under `--private-bin=jolla-email`. The app uses
   149 MB resident (`ps rss`).
+- Jolla Phone (2026), 5.2.0.22, 2026-11-29: the umask is 0022, and the data folder and
+  database are 0700 / 0600 after D-036. The app's bus name is owned by the sandbox's
+  `xdg-dbus-proxy`, a child of the app's firejail, not by `sailfish-qml` itself; to see which
+  copy holds it, follow the owner's pid to its firejail. `defaultuser` cannot read the
+  journal, not even with `journalctl --user` (not in `systemd-journal`): logs need `devel-su`.
+  systemd is 238 (`StandardOutput=file:` exists, `append:` does not).
 - `/usr/bin/systemctl-user` (Jolla) runs `systemctl --user` for the seat0 user from root, for
   package scripts; `/usr/lib/systemd/user/post-user-session.target.wants/` holds Jolla's own
   user services started with the session (e.g. `jolla-alarm-ui-notifications.service`).
