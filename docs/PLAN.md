@@ -61,7 +61,7 @@ Sailfish OS. They need to:
   signal; *Check in at…* takes a later time. What was checked on the phone is in the README
   and the device checklist (`TODO.md`, P5).
 
-### v0.10 — Reminders with the app closed, German — test build pending
+### v0.10 — Reminders with the app closed, German — test build used on the phone
 
 - Optional add-on `harbour-timerecord-background` (aarch64): reminders with the app closed and
   after a restart, in a sandbox of its own, handing the bus name over with the app (D-037).

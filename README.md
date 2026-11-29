@@ -53,12 +53,13 @@ A check-in/out within *n* seconds of the previous one is ignored (Settings → B
 
 **What was checked, and what was not**
 - On the phone: checking in and out from the page and the cover, editing and deleting lines,
-  undo and redo; the current menus and the Undo row in the test build 0.8.4-1.test1.
+  undo and redo; the current menus and the Undo row in the test build 0.8.4-1.test1; switching
+  task while checked in, the double-tap guard and coming back to today (2026-11-29); deleting
+  several lines with one countdown and one undo (0.10.0-0.test1).
 - Tests: `test_store.py` (punching with rounding, a chosen time, switching task, undo/redo and
   its depth); QML tests of the stand-in's pulley, push-up menu and swipe gestures; the desktop
   run opens both day menus.
-- Not checked on the phone: switching task while checked in, the double-tap guard, moving on
-  past midnight, coming back to today when the app comes to the front, landscape.
+- Not checked on the phone: moving on past midnight, landscape.
 
 ## Automatic breaks
 
@@ -95,7 +96,8 @@ taken and planned per year. A year without an entry gets the days of the latest 
 Days come from day types and tasks that use vacation.
 
 **What was checked, and what was not**
-- On the phone: the week and month pages, the flexitime balance and the vacation page.
+- On the phone: the week and month pages, the flexitime balance, the vacation page and the year
+  page (0.10.0-0.test1).
 - Tests: `test_breaks_and_views.py` (week summary, month totals, flexitime from the first
   recorded day) and `test_vacation.py` (years, fallback, days taken, undo, the schema
   migration, older backups).
@@ -112,11 +114,11 @@ or add a template, each as one undo step.
 delete it, tap it to add it to the shown day.
 
 **What was checked, and what was not**
-- On the phone: setting day notes or a template on a range of days.
+- On the phone: setting day notes or a template on a range of days; vacation on a preselected
+  week landed on Monday to Friday only, and one undo removed all five (2026-11-29).
 - Tests: `test_store.py` (day notes on several days, also through the API) and
   `test_breaks_and_views.py` (templates saved and applied, on several days as one undo step).
-- Not checked on the phone: undoing such a change in one step; that the preselected week
-  ticks only the working days.
+- Not checked on the phone: applying a template to several days and undoing it.
 
 ## Reminders and cover
 
@@ -189,11 +191,11 @@ checked in are left out. Day notes (day type or note text, names and times on th
   next day's first work, Sat/Sun 07:00 to 07:00.
 
 **What was checked, and what was not**
-- On the phone: exporting a month and importing the CSV.
+- On the phone: exporting a month and importing the CSV; the export settings kept after the
+  update from 0.9.0 (0.9.1-0.test4); exporting a week (0.10.0-0.test1).
 - Tests: `test_export.py` (work cut around breaks, gaps, running days, business trips, on-call
   standby, the type settings).
-- Not checked on the phone: exporting several months at once; the move to the `export.csv_*`
-  settings (schema v5, D-034) when updating from 0.9.0.
+- Not checked on the phone: exporting several months at once.
 
 ## Backups
 
@@ -227,9 +229,10 @@ docker compose run --rm -e SMOKE_LANG=de -e LANG=de_DE.UTF-8 -v "$PWD/preview/sh
 - Tests: `test_translations.py` (every text has an id and an English source, the catalogue is
   current, texts made in Python are translated in QML; every language is complete, finished,
   keeps each text's placeholders and has both plural forms).
+- On the phone: German on several pages and in Settings (0.10.0-0.test1).
 - Desktop preview: every page in German, with texts shortened where they ran over the edge.
-- Not checked: German on the phone, where Silica's own components may wrap or cut texts
-  differently from the preview's stand-ins.
+- Not checked on the phone: every page in German; Silica's own components may wrap or cut a
+  text differently from the preview's stand-ins.
 
 ## Develop
 
