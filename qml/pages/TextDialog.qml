@@ -21,6 +21,7 @@ Dialog {
             placeholderText: dialog.label
             focus: true
             EnterKey.iconSource: "image://theme/icon-m-enter-accept"
+            EnterKey.enabled: dialog.canAccept
             EnterKey.onClicked: dialog.accept()
         }
     }
