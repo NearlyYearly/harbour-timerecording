@@ -78,9 +78,15 @@ From `usr/lib64/qt5/qml/Sailfish/Silica/plugins.qmltypes`:
   --dbus-user.own=org.timerecord.harbour-timerecord --profile=…Documents/Notifications/Base
   -- /usr/bin/sailfish-qml harbour-timerecord`. `--private-bin` comes from the desktop file's
   `Exec` program, not the app's name (Dollfin: `harbour-dollfin`; sailfish-qml apps:
-  `sailfish-qml`), and only reduces the bin folders: Jolla Email runs
-  `/usr/libexec/mapplauncherd/booster-browser` under `--private-bin=jolla-email`. The app uses
-  149 MB resident (`ps rss`).
+  `sailfish-qml`), and only reduces the bin folders. The app uses 149 MB resident (`ps rss`).
+- sailjail itself only starts the desktop file's `Exec` command. `sailjail -D -v -p
+  harbour-timerecord.desktop -- /usr/libexec/harbour-timerecord/harbour-timerecord-background`
+  (Jolla Phone (2026), 5.2.0.22, 2026-11-29): "Exec line does not contain '…'", "Command line
+  does not match template" (`sailjailclient_validate_argv`). Jolla Email's
+  `/usr/libexec/mapplauncherd/booster-browser` under `--private-bin=jolla-email` is a launch
+  booster, which sailjail lets through; reading it as "any program in /usr/libexec runs under
+  the app's profile" was wrong, and the add-on's first build (0.9.1-0.test6) failed on it:
+  the unit exited with status 1 every 30 s.
 - Jolla Phone (2026), 5.2.0.22, 2026-11-29: the umask is 0022, and the data folder and
   database are 0700 / 0600 after D-036. The app's bus name is owned by the sandbox's
   `xdg-dbus-proxy`, a child of the app's firejail, not by `sailfish-qml` itself; to see which

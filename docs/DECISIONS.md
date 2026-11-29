@@ -502,6 +502,10 @@ Template:
   session target, the plugin versions (PLATFORM.md). Still to see with the first build: the
   program running in the sandbox, D-Bus activation of the app from it, the handover, and the
   stand-in's memory.
+- **Update 2026-11-29, first build on the phone (0.9.1-0.test6):** sailjail refuses the
+  program under `harbour-timerecord.desktop`: it only starts that file's `Exec` command
+  (PLATFORM.md, Sandboxing). The stand-in needs an identity of its own in the sandbox, or
+  must run outside it; decision pending.
 - **Consequences:** Two files per release (the `noarch` app and the `aarch64` add-on); a C++
   build in the SDK. The stand-in stays running, waiting, while the app is open. A windowless
   process reports itself as active (`windowless_app_state`), so it must not rely on

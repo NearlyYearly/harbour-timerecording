@@ -138,7 +138,8 @@ New tasks go in the phase they belong to.
 - [x] App: ask the stand-in to release the bus name at start, then take it
 - [x] Packaging: own `aarch64` spec, systemd user unit, start with the session; sdk.sh builds both
 - [ ] Phone test: runs in the sandbox, reminders with the app closed, tap opens the app,
-      handover both ways, memory, survives a reboot, removal brings back today's behaviour
+      handover both ways, memory, survives a reboot, removal brings back today's behaviour.
+      test6: sailjail refuses the program under the app's desktop file (Exec check), redesign
 - [ ] Release: two files in the packages table; README and PUBLISH.md
 
 ## P7 — Publish
