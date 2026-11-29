@@ -104,7 +104,8 @@ New tasks go in the phase they belong to.
 
 - [ ] Install via File Browser and via `pkcon` (`BUILD.md`)
 - [ ] App starts from the launcher; data dir created under `org.timerecord/`
-- [ ] Check in/out from page and cover; double tap is ignored
+- [ ] Check in/out from page and cover; double tap is ignored. 2026-11-29: the cover's next task
+      switched at once with no hint (zero-minute lines): now preview, then switch (D-038)
 - [x] Edit/delete a line, remorse, undo/redo
 - [ ] While checked in: hold a line, menu stays open; delete and change check-in/out from it
 - [ ] Long day: check-out splits at the break; undo restores one line

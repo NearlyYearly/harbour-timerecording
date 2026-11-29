@@ -46,6 +46,9 @@ DEFAULTS = {
     "vacation.default_days": 30.0,
     # Ignore a check-in/out this soon after the previous one (double taps).
     "punch.debounce_sec": 10,
+    # Cover, next task while checked in: taps only preview the task; the switch follows this
+    # many seconds after the last tap, as one line.
+    "cover.switch_delay_sec": 3,
     # Reminders (notifications while the app runs, also in the background/on the cover).
     "remind.enabled": True,
     "remind.interval_sec": 150,          # how often to check: one of REMIND_INTERVALS
@@ -112,6 +115,8 @@ def set(conn, key, value):
         raise ValueError("setting %r expects %s" % (key, expected.__name__))
     if key == "break.rules":
         value = [_rule(r) for r in value]
+    if key == "cover.switch_delay_sec" and not 1 <= value <= 60:
+        raise ValueError("the switch delay must be 1 to 60 seconds")
     if key == "remind.interval_sec" and value not in REMIND_INTERVALS:
         raise ValueError("reminder interval must be one of %s seconds" % (REMIND_INTERVALS,))
     if key in ("remind.checkin_time", "break.fixed_time") and value \

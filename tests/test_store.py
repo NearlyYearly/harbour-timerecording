@@ -223,8 +223,11 @@ def test_settings_validation(conn):
         settings.set(conn, "break.count_gaps", 1)
     settings.set(conn, "target.mon", 420.0)
     assert settings.get(conn, "target.mon") == 420
+    settings.set(conn, "cover.switch_delay_sec", 5)
+    assert settings.get(conn, "cover.switch_delay_sec") == 5
     for key, value in [("break.rules", [1]), ("break.rules", [{"after_min": 360, "break_min": 30, "at": 5}]),
-                       ("remind.interval_sec", 1), ("remind.interval_sec", -30)]:
+                       ("remind.interval_sec", 1), ("remind.interval_sec", -30),
+                       ("cover.switch_delay_sec", 0), ("cover.switch_delay_sec", 61)]:
         with pytest.raises(ValueError):
             settings.set(conn, key, value)
 

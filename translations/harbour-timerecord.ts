@@ -1778,5 +1778,21 @@
         <source>Closing the app stops the reminders. The optional add-on package harbour-timerecord-background keeps them coming when the app is closed and after the phone restarts. It is only needed for that; the app works fully without it. It is a separate RPM next to the app&apos;s on the release page.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message id="timerecord-error-switch-delay">
+        <source>The delay must be 1 to 60 seconds.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-cover-switch-to">
+        <source>→ %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-backup-cover-switch-task-after">
+        <source>Cover: switch task after (seconds)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-backup-cover-next-task-button-first-shows">
+        <source>The cover&apos;s next-task button first shows the task; the switch follows this long after the last tap.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 </TS>

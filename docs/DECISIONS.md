@@ -532,6 +532,21 @@ Template:
   process reports itself as active (`windowless_app_state`), so it must not rely on
   `Qt.application.state`. `timed` / Nemo.Alarms stays the fallback if a check fails.
 
+### D-038 — Cover next task: preview, then switch
+- **Date:** 2026-11-29 · **Status:** Accepted
+- **Context:** In the device test the owner tapped the cover's *next task* action a few times
+  while checked in. Each tap switched at once (closing the running line and starting one with
+  the next task), the cover gave no hint which task came next, and three quick taps left two
+  zero-minute lines. The owner chose to preview first.
+- **Decision:** Checked in, a tap only shows the coming task on the cover (`→ <task>`,
+  highlighted); more taps cycle; `cover.switch_delay_sec` (default 3, 1–60, Settings → Backup
+  & general) after the last tap the app switches once to the task shown, or not at all when
+  the cycle ended on the running task. Checking in or out from the cover cancels a pending
+  switch. Checked out, a tap picks the task for the next check-in at once, highlighted for the
+  same time. The task line on the cover uses the highlight colours (static text).
+- **Consequences:** One line per switch from the cover; the switch lands a few seconds after
+  the last tap. Switching in the app (the task field) is unchanged.
+
 ## Open questions
 
 | # | Question | When |

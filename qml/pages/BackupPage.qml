@@ -81,6 +81,18 @@ SettingsBase {
 
             NumberField {
                 width: parent.width
+                //% "Cover: switch task after (seconds)"
+                label: qsTrId("timerecord-backup-cover-switch-task-after")
+                //% "The cover's next-task button first shows the task; the switch follows this long after the last tap."
+                description: qsTrId("timerecord-backup-cover-next-task-button-first-shows")
+                value: page.values ? page.values["cover.switch_delay_sec"] : 3
+                minimum: 1
+                maximum: 60
+                onCommitted: page.save("cover.switch_delay_sec", value)
+            }
+
+            NumberField {
+                width: parent.width
                 //% "Undo steps"
                 label: qsTrId("timerecord-backup-undo-steps")
                 value: page.values ? page.values["undo.depth"] : 1

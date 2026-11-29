@@ -124,7 +124,9 @@ Tapping a notification opens the app (D-Bus name `org.timerecord.harbour-timerec
 started via `dbus/org.timerecord.harbour-timerecord.service` when not running).
 
 Cover: state and task, worked vs. target with a progress bar, day ± and flexitime, next break;
-actions check in/out and next task (switches task when checked in).
+actions check in/out and next task. Checked in, a tap on *next task* only shows the coming task
+(`→ Leave`); more taps cycle; the switch follows a few seconds after the last tap, as one line
+(Settings → Backup & general). Checked out, it picks the task for the next check-in.
 
 **What was checked, and what was not**
 - On the phone: reminders arriving, also with the display off and the app on the cover;

@@ -102,6 +102,7 @@ def status():
         "next_break": "%s–%s" % (upcoming[0]["check_in"][11:16], upcoming[0]["check_out"][11:16]) if upcoming else "",
         "remind_enabled": settings.get(a.conn, "remind.enabled"),
         "remind_interval_sec": settings.get(a.conn, "remind.interval_sec"),
+        "cover_switch_delay_sec": settings.get(a.conn, "cover.switch_delay_sec"),
         "now": now.isoformat(timespec="minutes"),
         "running": running,
         "today_net_min": day["net_min"],
