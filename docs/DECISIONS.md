@@ -514,6 +514,15 @@ Template:
   permission when systemd starts it, or waits (sailfish-rag: a systemd start waits for consent
   that an interactive start would ask for). If it waits for good, the fallback is to run the
   stand-in outside the sandbox.
+- **Update 2026-11-29, 0.9.1-0.test9 on the Jolla Phone (2026), 5.2.0.22:** Sailfish asked once
+  to allow the hidden app's Notifications permission (it does not wait). The stand-in runs in
+  its own sandbox at about 38 MB (the app: 142–149 MB). With it running, the app takes the name
+  at start, and the stand-in takes it back after the app quits. A "Still checked in?" reminder
+  came with the app closed, and tapping it started the app through D-Bus activation (the
+  service file's invoker, started by `systemd --user`). Two fixes on the way: Nemo.DBus's
+  `watchServiceStatus` never reports a name that is free from the start (test7; now
+  `NameHasOwner`, `BusOwner.qml`), and the wait for the app restarted on every check (test8;
+  now `startWait`). Still to see: after a reboot, and removing the add-on.
 - **Consequences:** Two files per release (the `noarch` app and the `aarch64` add-on); a C++
   build in the SDK. The stand-in stays running, waiting, while the app is open. A windowless
   process reports itself as active (`windowless_app_state`), so it must not rely on
