@@ -72,6 +72,18 @@ From `usr/lib64/qt5/qml/Sailfish/Silica/plugins.qmltypes`:
   own **`<OrganizationName>.<ApplicationName>`** → `org.timerecord.harbour-timerecord`.
 - `sailjail` also knows an `ExecDBus` desktop key, but `desktop-file-validate` rejects it
   (non-standard key without `X-`), so we do not use it (D-015).
+- How sailjail starts an app (owner's phone, 5.2.0.22, `ps` with the app open, 2026-11-29):
+  `firejail --template=OrganizationName:org.timerecord --template=ApplicationName:harbour-timerecord
+  --private-bin=sailfish-qml --whitelist=/usr/share/harbour-timerecord …
+  --dbus-user.own=org.timerecord.harbour-timerecord --profile=…Documents/Notifications/Base
+  -- /usr/bin/sailfish-qml harbour-timerecord`. `--private-bin` comes from the desktop file's
+  `Exec` program, not the app's name (Dollfin: `harbour-dollfin`; sailfish-qml apps:
+  `sailfish-qml`), and only reduces the bin folders: Jolla Email runs
+  `/usr/libexec/mapplauncherd/booster-browser` under `--private-bin=jolla-email`. The app uses
+  149 MB resident (`ps rss`).
+- `/usr/bin/systemctl-user` (Jolla) runs `systemctl --user` for the seat0 user from root, for
+  package scripts; `/usr/lib/systemd/user/post-user-session.target.wants/` holds Jolla's own
+  user services started with the session (e.g. `jolla-alarm-ui-notifications.service`).
 - Opening a link: on the owner's Jolla Phone (2026), 5.2.0.22, `Qt.openUrlExternally` from the
   About page opened the browser, and *Copy link* (`Clipboard.text`) worked (owner report,
   2026-11-29, app started as usual; whether it ran under sailjail was not checked separately).

@@ -469,7 +469,7 @@ Template:
   `ColorPickerDialog`; a light ambience is still to be checked on the phone.
 
 ### D-037 — Reminders with the app closed: an optional background add-on
-- **Date:** 2026-11-29 · **Status:** Proposed; built after the phone checks below
+- **Date:** 2026-11-29 · **Status:** Proposed; built, waiting for the test on the phone
 - **Context:** Reminders only run while the app is open (D-014, Q3). sailfish-rag measured a
   way on the owner's phone model and release (`app_development.json`, `background_standin`,
   confirmed 2026-11-11, Jolla Phone 2026, 5.2.0.22): the app quits as usual and a systemd user
@@ -481,12 +481,15 @@ Template:
   owner chose to keep the app `noarch` and ship that program as an optional add-on.
 - **Decision (design):**
   - Package `harbour-timerecord-background` (aarch64, requires the app of the same version):
-    `/usr/bin/harbour-timerecord`, a small C++ program that sets `QT_QPA_PLATFORM=minimal`
-    and loads `/usr/share/harbour-timerecord/background/Background.qml` in a plain QQmlEngine;
-    that QML (the existing Python reminder logic and `Reminders.qml` texts); and a systemd user
-    unit running it through `sailjail -p harbour-timerecord.desktop`, started with the user
-    session. The program is named like the app because the sandbox shows only the app's own
-    program (`--private-bin`, per sailfish-rag; to be confirmed for a `sailfish-qml` app).
+    `/usr/libexec/harbour-timerecord/harbour-timerecord-background`, a small C++ program that
+    sets `QT_QPA_PLATFORM=minimal` and loads the app's `qml/background/Background.qml` in a
+    plain QQmlEngine, and a systemd user unit running it through
+    `sailjail -p harbour-timerecord.desktop`, started with the user session
+    (`post-user-session.target`) and by the package's `%post` (`systemctl-user`). The QML ships
+    with the app, so the stand-in shares its Python, `Reminders.qml` and catalogue; the app's
+    `%post` restarts a running stand-in. The program sits in `/usr/libexec` because the
+    sandbox's `--private-bin` is the desktop file's `Exec` program (`sailfish-qml`) and only
+    covers the bin folders (PLATFORM.md, Sandboxing).
   - One copy touches the data at a time; the bus name `org.timerecord.harbour-timerecord` is
     the lock. The stand-in owns it while the app is closed. At start the app asks the stand-in
     to release it and then takes it; when the app quits, the stand-in takes it again (it waits
@@ -495,9 +498,10 @@ Template:
   - The app needs no new permission (no StartUnit), so the add-on is self-contained:
     removing it brings back today's behaviour. The Reminders page says whether it is
     installed and what it is for.
-- **Checks on the phone before building:** which programs the app's sandbox allows; that a
-  sandboxed process can start the app by D-Bus activation of its own name; how a package
-  starts a user unit after installing (`systemctl-user`); the memory of an idle stand-in.
+- **Phone checks:** done 2026-11-29: the sandbox's program list, `systemctl-user`, the
+  session target, the plugin versions (PLATFORM.md). Still to see with the first build: the
+  program running in the sandbox, D-Bus activation of the app from it, the handover, and the
+  stand-in's memory.
 - **Consequences:** Two files per release (the `noarch` app and the `aarch64` add-on); a C++
   build in the SDK. The stand-in stays running, waiting, while the app is open. A windowless
   process reports itself as active (`windowless_app_state`), so it must not rely on

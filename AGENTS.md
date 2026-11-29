@@ -97,13 +97,15 @@ python/timerecord/           # logic: db, store (writes + undo), rules, calc, re
                              #        backup, android (import), settings, api (PyOtherSide)
 qml/                         # QML: harbour-timerecord.qml, pages/, components/, cover/
   components/Backend.qml     # the only bridge to Python
+  background/                # the add-on's windowless stand-in (ships with the app, D-037)
+background/                  # the optional add-on's program and systemd unit (aarch64, D-037)
 tests/                       # pytest, incl. the QML token, Qt 5.6 and translation rules
 translations/                # id-based catalogues (.ts); harbour-timerecord.ts = English
 preview/                     # desktop preview: shim/ (Silica + Nemo stand-ins), tests/, smoke
 .github/workflows/ci.yml     # CI: tests on push/PR (D-027)
 dbus/                        # D-Bus service file (notification tap starts the app)
 docker/                      # Dockerfiles and the SDK build script
-rpm/                         # .spec
+rpm/                         # .spec of the app (noarch) and of the background add-on (aarch64)
 icons/                       # launcher icons (rendered from the SVG)
 harbour-timerecord.desktop   # launcher + [X-Sailjail] permissions
 deploy.sh                    # copy + install the RPM on the phone (run by the phone's owner)

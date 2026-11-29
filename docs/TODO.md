@@ -132,12 +132,13 @@ New tasks go in the phase they belong to.
 ## P8 — Reminders with the app closed (optional add-on, D-037)
 
 - [x] Reminders page: what the add-on is for, that it is optional, whether it is installed
-- [ ] Phone checks: programs the sandbox allows, D-Bus activation from the sandbox,
-      `systemctl-user`, memory of an idle stand-in
-- [ ] `/usr/bin/harbour-timerecord`: windowless QQmlEngine (`QT_QPA_PLATFORM=minimal`)
-- [ ] `Background.qml`: reminder loop (Nemo.KeepAlive), notifications, bus-name handover
-- [ ] App: ask the stand-in to release the bus name at start, then take it
-- [ ] Packaging: `aarch64` subpackage in the spec, systemd user unit, start with the session
+- [x] Phone checks: programs the sandbox allows, `systemctl-user`, the session target
+- [x] `harbour-timerecord-background`: windowless QQmlEngine (`QT_QPA_PLATFORM=minimal`)
+- [x] `Background.qml`: reminder loop (Nemo.KeepAlive), notifications, bus-name handover
+- [x] App: ask the stand-in to release the bus name at start, then take it
+- [x] Packaging: own `aarch64` spec, systemd user unit, start with the session; sdk.sh builds both
+- [ ] Phone test: runs in the sandbox, reminders with the app closed, tap opens the app,
+      handover both ways, memory, survives a reboot, removal brings back today's behaviour
 - [ ] Release: two files in the packages table; README and PUBLISH.md
 
 ## P7 — Publish
