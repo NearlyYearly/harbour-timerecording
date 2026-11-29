@@ -296,7 +296,13 @@ SilicaListView {
     }
 
     ViewPlaceholder {
+        id: placeholder
         enabled: !!view.day && view.count === 0 && !view.isToday
+        // Silica puts it a third down the screen and ignores the header; with a day note and the
+        // Undo row the header reaches past that, so it moves below the header then.
+        verticalOffset: view.headerItem
+                        ? Math.max(0, view.headerItem.height + Theme.paddingLarge - (view.height / 3 - placeholder.height / 2))
+                        : 0
         //% "No times"
         text: qsTrId("timerecord-day-view-no-times")
         //% "Pull down to add a line"
