@@ -5,7 +5,7 @@ New tasks go in the phase they belong to.
 
 ## Now
 
-- [ ] P5 — installing from the File Browser (with the 0.9.1 release); the rest of the device
+- [ ] P5 — installing from the File Browser (with the 0.10.0 release); the rest of the device
       checklist passed on a Jolla Phone (2026), Sailfish OS 5.2.0.22, on 2026-11-29
 
 ## P1 — Core

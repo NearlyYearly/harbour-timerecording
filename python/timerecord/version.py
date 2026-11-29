@@ -6,7 +6,7 @@ it. Bump the spec, this file and the README together. RELEASE stays empty here: 
 writes the package's Release into the installed copy, so a test build (Release 0.testN) can
 be told apart on the phone.
 """
-VERSION = "0.9.1"
+VERSION = "0.10.0"
 RELEASE = ""
 
 

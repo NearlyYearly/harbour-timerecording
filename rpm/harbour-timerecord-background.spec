@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 Name:       harbour-timerecord-background
 Summary:    Reminders of Time Recording with the app closed (optional add-on)
-Version:    0.9.1
+Version:    0.10.0
 Release:    1
 License:    GPL-3.0-or-later
 URL:        https://github.com/NearlyYearly/harbour-timerecording

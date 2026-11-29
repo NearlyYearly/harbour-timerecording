@@ -61,11 +61,18 @@ Sailfish OS. They need to:
   signal; *Check in at…* takes a later time. What was checked on the phone is in the README
   and the device checklist (`TODO.md`, P5).
 
+### v0.10 — Reminders with the app closed, German — test build pending
+
+- Optional add-on `harbour-timerecord-background` (aarch64): reminders with the app closed and
+  after a restart, in a sandbox of its own, handing the bus name over with the app (D-037).
+- German translation (D-031); select several lines and delete them at once (D-039); the year
+  at a glance (D-040); the CSV export of a week; the cover previews the next task before it
+  switches (D-038); the About page (D-035); 0.9.1's changes, which were never released
+  (`docs/releases/0.10.0.md`).
+
 ### Backlog (not now)
 
-- German translation (UI strings use `qsTrId`; `translations/` is wired up, D-031).
-- Reminders with the app closed: an optional background add-on (D-037, in progress);
-  `Nemo.Alarms` / `timed` the fallback (D-014).
+- `Nemo.Alarms` / `timed` for closed-app reminders without the add-on (D-014).
 - Harbour submission (the validator refuses the `Notifications` permission, the D-Bus service
   file and the license location; no C++ launcher needed, D-005).
 - Signed releases on OpenRepos, then Chum.
