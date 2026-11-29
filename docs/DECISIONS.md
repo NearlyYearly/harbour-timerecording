@@ -522,7 +522,11 @@ Template:
   service file's invoker, started by `systemd --user`). Two fixes on the way: Nemo.DBus's
   `watchServiceStatus` never reports a name that is free from the start (test7; now
   `NameHasOwner`, `BusOwner.qml`), and the wait for the app restarted on every check (test8;
-  now `startWait`). Still to see: after a reboot, and removing the add-on.
+  now `startWait`). After a reboot the stand-in started with the session (80 s after boot)
+  and took the name without the app being opened. Removing the add-on left no files and no
+  process, and the app held the name on its own; only systemd kept the removed unit as
+  "failed" (stopping the sandbox ends firejail with a non-zero code), so `%preun` now also
+  runs `reset-failed`.
 - **Consequences:** Two files per release (the `noarch` app and the `aarch64` add-on); a C++
   build in the SDK. The stand-in stays running, waiting, while the app is open. A windowless
   process reports itself as active (`windowless_app_state`), so it must not rely on

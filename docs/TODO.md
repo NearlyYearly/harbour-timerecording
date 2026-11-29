@@ -140,7 +140,8 @@ New tasks go in the phase they belong to.
 - [x] Phone test (test9): runs in its own sandbox (38 MB), permission asked once, reminder with
       the app closed, tap opens the app, handover both ways. test6: sailjail refused the
       program under the app's desktop file; test7: never took a free name; test8: waited forever
-- [ ] Phone test: survives a reboot; removing the add-on brings back today's behaviour
+- [x] Phone test: survives a reboot; removing the add-on brings back today's behaviour
+- [ ] Removal leaves no "failed" unit (`reset-failed` in `%preun`, not yet on the phone)
 - [ ] Release: two files in the packages table; README and PUBLISH.md
 
 ## P7 — Publish

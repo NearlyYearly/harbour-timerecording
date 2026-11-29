@@ -49,6 +49,9 @@ systemctl-user restart harbour-timerecord-background.service >/dev/null 2>&1 || 
 %preun
 if [ $1 -eq 0 ]; then
     systemctl-user stop harbour-timerecord-background.service >/dev/null 2>&1 || :
+    # Stopping the sandbox ends firejail with a non-zero code, which systemd keeps as
+    # "failed" for the removed unit until the next reboot.
+    systemctl-user reset-failed harbour-timerecord-background.service >/dev/null 2>&1 || :
 fi
 
 %postun
