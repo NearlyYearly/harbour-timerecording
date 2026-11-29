@@ -103,16 +103,18 @@ New tasks go in the phase they belong to.
 ## P5 — Device test
 
 - [ ] Install via File Browser and via `pkcon` (`BUILD.md`)
-- [ ] App starts from the launcher; data dir created under `org.timerecord/`
+- [x] App starts from the launcher; data dir created under `org.timerecord/` (2026-11-29)
 - [ ] Check in/out from page and cover; double tap is ignored. 2026-11-29: the cover's next task
-      switched at once with no hint (zero-minute lines): now preview, then switch (D-038)
+      switched at once with no hint (zero-minute lines): now preview, then switch (D-038); a
+      pause right after a switch was swallowed by the guard (switches counted as presses): fixed.
+      test11: preview and one switch, quick taps ignored; the pause after a switch still to try
 - [x] Edit/delete a line, remorse, undo/redo
-- [ ] While checked in: hold a line, menu stays open; delete and change check-in/out from it
-- [ ] Long day: check-out splits at the break; undo restores one line
-- [ ] Swipe days; week/month navigation; swipe back from a line
+- [x] While checked in: hold a line, menu stays open; delete and change check-in/out from it (2026-11-29)
+- [x] Long day: check-out splits at the break; undo restores one line (2026-11-29)
+- [x] Swipe days; week/month navigation; swipe back from a line (2026-11-29)
 - [ ] Edit several days: vacation on a week sets Mon–Fri only; undo removes all of them
-- [ ] Bring the app to the front from the launcher/cover: day page shows today
-- [ ] Forgot to check in: *Check in at…* 07:50, later check out normally
+- [x] Bring the app to the front from the launcher/cover: day page shows today (2026-11-29)
+- [x] Forgot to check in: *Check in at…* 07:50, later check out normally (2026-11-29)
 - [x] Change a break rule and see totals update
 - [x] Reminder arrives with the display off (app on the cover)
 - [x] Tapping a notification opens the app; with the app closed, it starts it (D-015; with the
@@ -120,7 +122,7 @@ New tasks go in the phase they belong to.
 - [x] Backup lands in `~/Documents`; restore works
 - [x] Import `timerec.db.gz` from `~/Documents`; balance and vacation match Android
 - [ ] Updating from 0.6.0 keeps the vacation numbers (schema v4 migration)
-- [ ] Colours follow a light and a dark ambience (D-016)
+- [x] Colours follow a light and a dark ambience (D-016; 2026-11-29)
 - [x] About: tapping the source link opens the browser from the sandbox; *Copy link* works (D-035)
 
 ## P6 — Polish
