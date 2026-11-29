@@ -211,6 +211,32 @@ def task_totals(day_list):
     return sorted(totals.values(), key=lambda t: -t["minutes"])
 
 
+def year_summary(conn, year, now, values=None):
+    """A year at a glance (D-040): per month the worked time, target, day ± and the flexitime
+    balance at the month's end; the year's totals, minutes per task and vacation. Months after
+    the current one are left out, as the balance leaves out days after today."""
+    values = values or settings.get_all(conn)
+    start = dt.date(year, 1, 1)
+    end = min(dt.date(year, 12, 31), now.date())
+    day_list = days(conn, start, end, now, values) if end >= start else []
+    counted = _counted(conn, values, day_list, now)
+    months = []
+    for m in range(1, end.month + 1 if end >= start else 1):
+        month_end = (dt.date(year, m, 28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1)
+        row = _totals([d for d in counted if _date(d["date"]).month == m])
+        row["month"] = m
+        row["balance_min"] = balance(conn, min(month_end, end), now, values)
+        months.append(row)
+    return {
+        "year": year,
+        "months": months,
+        "totals": _totals(counted),
+        "balance_min": balance(conn, end, now, values) if end >= start else balance(conn, start, now, values),
+        "tasks": task_totals(day_list),
+        "vacation": vacation(conn, year, now, values),
+    }
+
+
 def week_summary(conn, any_day, now, values=None):
     values = values or settings.get_all(conn)
     day = _date(any_day)

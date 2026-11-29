@@ -569,6 +569,19 @@ Template:
   deleted.
 - **Consequences:** No new menu entry on the day page; the selection lives on that day's page.
 
+### D-040 — A year at a glance
+- **Date:** 2026-11-29 · **Status:** Accepted
+- **Context:** The owner put the backlog's per-task and yearly statistics into 0.10.0. The data
+  for it is there: day totals, the flexitime balance at any date, task totals, vacation.
+- **Decision:** `calc.year_summary` (`api.year`): per month the worked time, target, ± and the
+  balance at the month's end, the year's totals and balance, minutes per task and vacation;
+  months after the current one are left out, as the balance leaves out days after today. The
+  page *Year* opens from the month page pulley (its fourth item) on that month's year; its own
+  pulley moves a year back or forward; the totals sit two by two, as a year's hours run to
+  several digits.
+- **Consequences:** The balance is computed per month from the tracking start; for a few years
+  of data that is fast (five years: 0.04 s for every day, D-036).
+
 ## Open questions
 
 | # | Question | When |

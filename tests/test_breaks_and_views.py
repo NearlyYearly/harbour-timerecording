@@ -200,6 +200,24 @@ def test_month_and_vacation(conn, store, clock):
     assert oct1["delta_min"] == 0 and oct2["delta_min"] == -240
 
 
+def test_year_summary(conn, store, clock):
+    # 2026-10-05 is the clock's Monday; work 8:00 on two days in October and one in September.
+    clock.set("2026-10-20T12:00")
+    for day in ("2026-09-15", "2026-10-06", "2026-10-07"):
+        store.add_stamp({"check_in": day + "T08:00", "check_out": day + "T16:30", "task_id": 1})
+    year = calc.year_summary(conn, 2026, clock())
+    assert [m["month"] for m in year["months"]] == list(range(1, 11))     # up to October
+    sep, oct_ = year["months"][8], year["months"][9]
+    assert (sep["net_min"], oct_["net_min"]) == (480, 960)
+    assert year["totals"]["net_min"] == 1440
+    assert year["months"][-1]["balance_min"] == year["balance_min"]
+    assert sep["balance_min"] == calc.balance(conn, "2026-09-30", clock())
+    assert year["tasks"][0]["minutes"] == 1440
+    assert year["vacation"]["year"] == 2026
+    future = calc.year_summary(conn, 2027, clock())
+    assert future["months"] == [] and future["totals"]["net_min"] == 0
+
+
 def test_february_month_length(conn, clock):
     assert len(calc.month_summary(conn, 2028, 2, clock())["days"]) == 29
 

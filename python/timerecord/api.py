@@ -138,6 +138,11 @@ def month(year, month_):
     return calc.month_summary(a.conn, int(year), int(month_), a.now())
 
 
+def year(year_):
+    a = _a()
+    return calc.year_summary(a.conn, int(year_), a.now())
+
+
 def vacation(year):
     a = _a()
     return calc.vacation(a.conn, int(year), a.now())

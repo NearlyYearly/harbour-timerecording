@@ -55,6 +55,11 @@ Page {
                     onClicked: pageStack.push(Qt.resolvedUrl("VacationPage.qml"))
                 }
                 MenuItem {
+                    //% "Year"
+                    text: qsTrId("timerecord-month-year")
+                    onClicked: pageStack.push(Qt.resolvedUrl("YearPage.qml"), { year: view.first.getFullYear() })
+                }
+                MenuItem {
                     //% "CSV export"
                     text: qsTrId("timerecord-month-csv-export")
                     onClicked: pageStack.push(Qt.resolvedUrl("CsvExportPage.qml"), { date: Format.isoDate(view.first) })

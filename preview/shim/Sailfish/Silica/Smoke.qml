@@ -316,6 +316,14 @@ Item {
                 })
             },
             page("12h-csv-export-week", "CsvExportPage.qml", function() { return { date: d(), period: 2 } }),
+            function() {
+                backend.run("year", [Number(d().substr(0, 4))], function(y) {
+                    console.log("SMOKE year months=" + y.months.length + " worked=" + y.totals.net_min
+                                + " tasks=" + y.tasks.length)
+                    run()
+                })
+            },
+            page("12i-year", "YearPage.qml", function() { return { year: Number(d().substr(0, 4)) } }),
             page("13-day-types", "NoteTypesPage.qml"),
             page("14-day-type", "NoteTypeDialog.qml"),
             page("15-backup", "BackupPage.qml"),

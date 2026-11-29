@@ -86,7 +86,9 @@ While checked in, planned breaks assume the day lasts until the target is reache
 *Week* and *Month* (push-up menu) swipe like the day page; tapping a day opens it on the day
 page. The month page shows a calendar grid, the month's totals, the year's vacation and the
 totals per task. Its pulley opens *Flexitime* (the balance counts from the first recorded day,
-plus an opening balance), *Vacation* and *CSV export*.
+plus an opening balance), *Vacation*, *Year* and *CSV export*. *Year* shows a year at a
+glance: worked, target, ± and flexitime, vacation, each month with its ± and the flexitime at
+its end, and the minutes per task; its pulley moves to the year before or after.
 
 Vacation: one entry per year with its own days and carryover; add past years, see the days
 taken and planned per year. A year without an entry gets the days of the latest earlier year.

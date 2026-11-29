@@ -1840,5 +1840,61 @@
         <source>Weeks or months as CSV, types per task, business trip, on call</source>
         <translation type="unfinished"></translation>
     </message>
+    <message id="timerecord-month-year">
+        <source>Year</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-year-next-year">
+        <source>Next year</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-year-previous-year">
+        <source>Previous year</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-year-year-at-a-glance">
+        <source>Year at a glance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-year-worked">
+        <source>worked</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-year-target">
+        <source>target</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-year-delta">
+        <source>±</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-year-flexitime">
+        <source>flexitime</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-year-vacation">
+        <source>Vacation: %1 taken · %2 planned · %3 left</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-year-months">
+        <source>Months</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-year-of">
+        <source>%1 of %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-year-flexitime-balance">
+        <source>flexitime %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-year-not-started-yet">
+        <source>Not started yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-year-pull-down-for-the-previous-year">
+        <source>Pull down for the previous year</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 </TS>
