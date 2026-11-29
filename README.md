@@ -153,8 +153,8 @@ no target (public holiday) and uses vacation. This app is not affiliated with Dy
 
 ## CSV export
 
-Month page pulley → CSV export: one month, or several, as a CSV with one row per interval,
-`~/Documents/timerecord-<YYYY-MM>.csv`:
+Month page pulley → CSV export (that month), or Settings → CSV export (this month): one month,
+or several, as a CSV with one row per interval, `~/Documents/timerecord-<YYYY-MM>.csv`:
 
     datum;typ;von;bis
     2026-10-15;Normalarbeitszeit;07:30;11:30

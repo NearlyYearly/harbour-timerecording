@@ -1738,5 +1738,13 @@
         <source>Version, license, source code</source>
         <translation type="unfinished"></translation>
     </message>
+    <message id="timerecord-settings-csv-export">
+        <source>CSV export</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-settings-months-as-csv-types-per">
+        <source>Months as CSV, types per task, business trip, on call</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 </TS>

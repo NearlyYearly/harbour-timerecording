@@ -98,6 +98,7 @@ New tasks go in the phase they belong to.
 - [x] Type for work, breaks and per task in the export page settings
 - [x] Day notes: business trip with fixed times, on-call standby up to the next day (D-029)
 - [x] Named *CSV export* everywhere: UI, code, file name, settings keys (schema v5, D-034)
+- [x] CSV export also in Settings (this month), besides the month page pulley (D-032)
 
 ## P5 — Device test
 

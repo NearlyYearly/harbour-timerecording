@@ -246,6 +246,7 @@ Item {
             },
             function() { page("12d-vacation-add-year", "VacationYearDialog.qml", { entry: null, years: smoke.years })() },
             page("12e-csv-export", "CsvExportPage.qml", function() { return { date: d() } }),
+            page("12g-csv-export-from-settings", "CsvExportPage.qml"),
             function() {
                 var p = pageStack.push(pages + "CsvExportPage.qml", { date: d() })
                 later(function() {

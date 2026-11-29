@@ -5,11 +5,12 @@ import "../components"
 import "../components/Format.js" as Format
 
 // CSV export (datum;typ;von;bis) of one month or several, with a type per task (D-028).
-// Opened from the month page pulley.
+// Opened from the month page pulley (that month) and from Settings (this month).
 SettingsBase {
     id: page
 
-    property string date
+    // Any day of the first month; today when opened from Settings.
+    property string date: Format.isoDate(new Date())
     // "YYYY-MM"; the last month only counts when several months are chosen.
     property string firstMonth: date.substr(0, 7)
     property string lastMonth: firstMonth

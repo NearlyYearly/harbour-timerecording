@@ -377,6 +377,8 @@ Template:
   `replace()`.
 - **Consequences:** Vacation, Flexitime and CSV export take two steps (month page first). Undo
   scrolls with the list, like the rest of the day header. Long step names fade in the button.
+- **Update 2026-11-29:** *CSV export* is also a Settings row (this month), at the author's
+  request, so it can be found in two places.
 
 ### D-033 — Normal releases; the README says the code is unreviewed
 - **Date:** 2026-11-26 · **Status:** Accepted
