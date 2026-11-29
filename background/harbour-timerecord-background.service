@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Reminders of Time Recording while the app is closed (optional add-on, D-037). Runs inside the
+# app's own sandbox; not through invoker, whose single-instance check would wait for a window.
+[Unit]
+Description=Time Recording: reminders with the app closed
+Documentation=https://github.com/NearlyYearly/harbour-timerecording
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/sailjail -p harbour-timerecord.desktop -- /usr/libexec/harbour-timerecord/harbour-timerecord-background
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=post-user-session.target

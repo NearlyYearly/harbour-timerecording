@@ -25,6 +25,13 @@ def test_about_reports_the_version(monkeypatch):
         assert api.about() == {"version": shown}
 
 
+def test_the_addon_goes_with_the_same_app_version():
+    with open(os.path.join(os.path.dirname(SPEC), "harbour-timerecord-background.spec"), encoding="utf-8") as f:
+        addon = f.read()
+    assert re.search(r"^Version:\s*(\S+)\s*$", addon, re.M).group(1) == spec_version()
+    assert re.search(r"^Requires:\s*harbour-timerecord = %\{version\}\s*$", addon, re.M)
+
+
 def test_the_rpm_build_writes_the_release():
     with open(SPEC, encoding="utf-8") as f:
         spec = f.read()
