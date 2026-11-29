@@ -30,6 +30,9 @@ rm -rf %{buildroot}
 install -d %{buildroot}%{_datadir}/%{name}
 cp -r qml python %{buildroot}%{_datadir}/%{name}/
 find %{buildroot}%{_datadir}/%{name} -name '__pycache__' -prune -exec rm -rf {} +
+# The About page shows the release of a test build (D-035).
+sed -i 's/^RELEASE = ""$/RELEASE = "%{release}"/' %{buildroot}%{_datadir}/%{name}/python/timerecord/version.py
+grep -q '^RELEASE = "%{release}"$' %{buildroot}%{_datadir}/%{name}/python/timerecord/version.py
 install -d %{buildroot}%{_datadir}/%{name}/translations
 install -m 644 translations/*.qm %{buildroot}%{_datadir}/%{name}/translations/
 install -D -m 644 %{name}.desktop %{buildroot}%{_datadir}/applications/%{name}.desktop

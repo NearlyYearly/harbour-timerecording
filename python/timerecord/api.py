@@ -67,8 +67,9 @@ def init(data_dir, docs_dir):
 
 
 def about():
-    """What the About page cannot know by itself: the version (D-035)."""
-    return {"version": version.VERSION}
+    """What the About page cannot know by itself: the version, with the release of a test build
+    (D-035)."""
+    return {"version": version.label()}
 
 
 def status():

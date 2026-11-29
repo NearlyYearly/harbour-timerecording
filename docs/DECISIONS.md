@@ -426,6 +426,9 @@ Template:
   opens the browser on the phone is still to be seen (device checklist).
 - **Update 2026-11-29:** On the owner's phone (5.2.0.22) the tap opened the browser and *Copy
   link* worked (PLATFORM.md, Sandboxing). *Copy link* stays as a fallback.
+- **Update 2026-11-29:** The owner asked to see which test build is installed. `version.py`
+  has a `RELEASE` that the RPM build fills in (`%install`, checked with grep); the About page
+  shows the version alone for release 1 and `<version>-<release>` otherwise (`0.9.1-0.test5`).
 
 ### D-036 — Security review: restore, file modes, Android import
 - **Date:** 2026-11-29 · **Status:** Accepted

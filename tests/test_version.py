@@ -17,5 +17,15 @@ def test_version_matches_the_spec():
     assert version.VERSION == spec_version()
 
 
-def test_about_reports_the_version():
+def test_about_reports_the_version(monkeypatch):
+    assert version.RELEASE == ""   # the RPM build fills it in
     assert api.about() == {"version": version.VERSION}
+    for release, shown in [("1", version.VERSION), ("0.test5", version.VERSION + "-0.test5")]:
+        monkeypatch.setattr(version, "RELEASE", release)
+        assert api.about() == {"version": shown}
+
+
+def test_the_rpm_build_writes_the_release():
+    with open(SPEC, encoding="utf-8") as f:
+        spec = f.read()
+    assert "sed -i 's/^RELEASE = \"\"$/RELEASE = \"%{release}\"/'" in spec

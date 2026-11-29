@@ -70,6 +70,13 @@ A release is built locally and uploaded:
 
 ## Testing on the phone
 
+### Test builds
+
+A build to try before a release keeps the spec's Version and gets `Release: 0.testN`
+(set for the build only, not committed), e.g. `harbour-timerecord-0.9.1-0.test5.noarch.rpm`.
+It sorts below the release `0.9.1-1`, which installs over it, and above the previous version.
+The About page shows `0.9.1-0.test5`; a release shows `0.9.1` (D-035).
+
 ### One-time: prepare the phone
 
 Without developer mode: **Settings > Untrusted software** → allow. Enough to install the RPM
