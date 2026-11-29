@@ -427,6 +427,33 @@ Template:
 - **Update 2026-11-29:** On the owner's phone (5.2.0.22) the tap opened the browser and *Copy
   link* worked (PLATFORM.md, Sandboxing). *Copy link* stays as a fallback.
 
+### D-036 — Security review: restore, file modes, Android import
+- **Date:** 2026-11-29 · **Status:** Accepted
+- **Context:** A review by another agent reported four findings (S1–S4). Each was reproduced
+  here before it was fixed; checking S1 showed the same gap in the other tables and in the
+  column names a restore takes from the file.
+- **Decision:**
+  - Restore (S1): every setting goes through `settings.set`; an unknown key or a value it
+    would not accept keeps its default. `settings.set` also rejects a malformed break rule
+    and any reminder interval other than the four the Reminders page offers. Only the table's
+    own column names go into the INSERT. Before the commit the restored data is read as the
+    app reads it (every day from the first line to today, the balance, vacation, templates);
+    if that fails, the restore is refused as damaged, rolled back, and the data stays (five
+    years, 2606 lines: 0.04 s).
+  - File modes (S2): the data folder is 0700 and the database 0600 (SQLite gives its journal
+    the same mode), set on every start. This keeps other user accounts out; processes of the
+    same user outside a sandbox can still read the file, which no file mode prevents. Backups
+    and CSV files in Documents keep the default mode, as that folder is shared on purpose.
+  - Android import (S3): an unpacked `.gz` must start with the SQLite header, so other content
+    stops after 16 bytes; a broken gzip or a field the importer cannot read gives one
+    translated message, with the details in the chained exception.
+  - D-Bus (S4): any process on the session bus can call `activate`, which brings the app to
+    the front on today. Left as it is: the notification server has to be able to call it,
+    and the effect is the same as tapping the cover.
+- **Consequences:** A damaged backup is refused as a whole instead of being half restored; a
+  single bad setting falls back to its default. Still open: a limit on the unpacked size of a
+  `.gz` that does start with an SQLite header (Q5).
+
 ## Open questions
 
 | # | Question | When |
@@ -435,3 +462,4 @@ Template:
 | Q2 | ~~License~~ — GPL-3.0-or-later (D-023) | P7 |
 | Q3 | Reminders with the app closed: accept the limit or use `Nemo.Alarms` (Clock app entries)? | after P5 |
 | Q4 | German translation for v1? | P6 |
+| Q5 | Android import: limit the unpacked size of a `.gz` (fixed safety limit, or a setting)? | D-036 |

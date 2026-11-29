@@ -63,6 +63,9 @@ From `usr/lib64/qt5/qml/Sailfish/Silica/plugins.qmltypes`:
 
 - Data lives in `~/.local/share/<OrganizationName>/<ApplicationName>`.
 - `Documents` → `~/Documents` (backups).
+- File modes are not a sandbox: sqlite3 creates the database with the umask (0644 and a 0755
+  folder with umask 022, measured in the test container; the phone's umask was not read). The app sets 0700 / 0600 itself (D-036); that keeps other accounts out, but
+  any process of the same user outside a sandbox can still read it.
 - **`Notifications`** is its own permission (`etc/sailjail/permissions/Notifications.permission`:
   `dbus-user.talk org.freedesktop.Notifications`); without it notifications are blocked.
 - Owning a D-Bus name: the `sailjail` binary contains `--dbus-user.own=%s.%s`, i.e. an app may
@@ -94,6 +97,8 @@ From `usr/lib64/qt5/qml/Sailfish/Silica/plugins.qmltypes`:
   (`service`, `path`, `iface`, `method`).
 - Receiver: `Nemo.DBus 2.0` → `DBusAdaptor` (`service`, `path`, `iface`, `xml`;
   `nemo-qml-plugin-dbus-qt5`), QML functions named like the methods are called.
+- Any process on the session bus can call `activate` (or start the app through the service
+  file); it only brings the app to the front on today, so it is left open (D-036).
 - Start when closed: a D-Bus service file. System apps use
   `invoker --type=silica-qt5 --desktop-file=<app>.desktop -s …`; `invoker --help` documents
   `-F/--desktop-file` and `-I/--id` ("sandboxing id"). Ours:
