@@ -12,8 +12,14 @@ _app = None
 
 class App:
     def __init__(self, data_dir, docs_dir, now=dt.datetime.now):
-        os.makedirs(data_dir, exist_ok=True)
-        self.conn = db.connect(os.path.join(data_dir, "timerecord.sqlite"))
+        # Only the owner may read the data: the folder 0700, the database 0600 (D-036). SQLite
+        # gives its journal the database's mode. Set on every start, so older installs change too.
+        os.makedirs(data_dir, mode=0o700, exist_ok=True)
+        os.chmod(data_dir, 0o700)
+        path = os.path.join(data_dir, "timerecord.sqlite")
+        os.close(os.open(path, os.O_CREAT | os.O_RDWR, 0o600))
+        os.chmod(path, 0o600)
+        self.conn = db.connect(path)
         self.docs_dir = docs_dir
         self.now = now
         self.store = Store(self.conn, now)

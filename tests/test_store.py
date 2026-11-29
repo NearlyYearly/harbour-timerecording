@@ -265,6 +265,23 @@ def test_auto_backup_interval_and_prune(conn, tmp_path, clock):
     assert len(os.listdir(docs)) == 2
 
 
+def test_data_is_private(tmp_path, clock):
+    import os
+    import stat
+    data = tmp_path / "data"
+    data.mkdir(mode=0o755)
+    (data / "timerecord.sqlite").touch(mode=0o644)   # as created before
+    old = os.umask(0o022)
+    try:
+        api.App(str(data), str(tmp_path / "docs"), clock).conn.close()
+        api.App(str(tmp_path / "new"), str(tmp_path / "docs"), clock).conn.close()
+    finally:
+        os.umask(old)
+    for folder in (data, tmp_path / "new"):
+        assert stat.S_IMODE(folder.stat().st_mode) == 0o700
+        assert stat.S_IMODE((folder / "timerecord.sqlite").stat().st_mode) == 0o600
+
+
 def test_api_flow(tmp_path, clock):
     api._app = api.App(str(tmp_path / "data"), str(tmp_path / "docs"), clock)
     st = api.punch(1)
