@@ -105,6 +105,8 @@ Python {
             "not a Time Recording - Timesheet App backup": qsTrId("timerecord-error-not-android-backup"),
             //% "The backup of Time Recording - Timesheet App could not be read; it may be damaged."
             "the Time Recording - Timesheet App backup could not be read": qsTrId("timerecord-error-android-backup-unreadable"),
+            //% "This backup is larger than 100 MB unpacked, far more than a real one; it was not read."
+            "the Time Recording - Timesheet App backup is too large": qsTrId("timerecord-error-android-backup-too-large"),
             //% "The task name is empty."
             "task name is empty": qsTrId("timerecord-error-task-name-empty"),
             //% "The template name is empty."

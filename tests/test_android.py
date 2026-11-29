@@ -29,6 +29,19 @@ def test_gzip_without_a_database_stops_before_unpacking(tmp_path, monkeypatch):
     assert sizes == [0]
 
 
+def test_unpacking_stops_at_the_limit(backup_file, monkeypatch):
+    # The real limit is 100 MB; a lower one shows where unpacking stops.
+    monkeypatch.setattr(android, "MAX_UNPACKED", 4096)
+    sizes = []
+    remove = android._remove
+    monkeypatch.setattr(android, "_remove", lambda p: (sizes.append(os.path.getsize(p)), remove(p)))
+    with pytest.raises(ValueError, match="^the Time Recording - Timesheet App backup is too large$"):
+        android.read(backup_file)
+    assert sizes and sizes[0] <= 4096
+    monkeypatch.setattr(android, "MAX_UNPACKED", 100 * 1024 * 1024)
+    assert android.read(backup_file)["lines"]
+
+
 def test_broken_gzip_is_not_a_backup(tmp_path, backup_file):
     broken = tmp_path / "broken.db.gz"
     broken.write_bytes(open(backup_file, "rb").read()[:200])

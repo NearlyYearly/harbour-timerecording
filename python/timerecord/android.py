@@ -24,7 +24,6 @@ import itertools
 import json
 import os
 import re
-import shutil
 import sqlite3
 import tempfile
 import zlib
@@ -42,12 +41,16 @@ WEEKDAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]  # Android: 0 =
 
 
 SQLITE_MAGIC = b"SQLite format 3\x00"
+# A guard, not a tunable (D-036, Q5): real backups are a few MB; this only keeps a crafted
+# file from filling the temporary folder.
+MAX_UNPACKED = 100 * 1024 * 1024
 
 
 def _unpack(path):
     """Unpack a .gz to a temporary file and return its path (D-036).
 
-    The first bytes must be an SQLite header, so anything else stops before it is unpacked.
+    The first bytes must be an SQLite header, so anything else stops before it is unpacked,
+    and unpacking stops at MAX_UNPACKED.
     """
     fd, tmp = tempfile.mkstemp(suffix=".db")
     try:
@@ -56,8 +59,19 @@ def _unpack(path):
             if head != SQLITE_MAGIC:
                 raise ValueError("not a Time Recording - Timesheet App backup")
             out.write(head)
-            shutil.copyfileobj(src, out)
-    except (OSError, EOFError, zlib.error, ValueError):
+            size = len(head)
+            while True:
+                chunk = src.read(1 << 20)
+                if not chunk:
+                    break
+                size += len(chunk)
+                if size > MAX_UNPACKED:
+                    raise ValueError("the Time Recording - Timesheet App backup is too large")
+                out.write(chunk)
+    except ValueError:
+        _remove(tmp)
+        raise
+    except (OSError, EOFError, zlib.error):
         _remove(tmp)
         raise ValueError("not a Time Recording - Timesheet App backup")
     return tmp

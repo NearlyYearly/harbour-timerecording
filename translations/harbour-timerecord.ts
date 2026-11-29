@@ -1758,5 +1758,9 @@
         <source>The backup of Time Recording - Timesheet App could not be read; it may be damaged.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message id="timerecord-error-android-backup-too-large">
+        <source>This backup is larger than 100 MB unpacked, far more than a real one; it was not read.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 </TS>

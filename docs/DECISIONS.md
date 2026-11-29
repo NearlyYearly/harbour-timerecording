@@ -445,14 +445,16 @@ Template:
     same user outside a sandbox can still read the file, which no file mode prevents. Backups
     and CSV files in Documents keep the default mode, as that folder is shared on purpose.
   - Android import (S3): an unpacked `.gz` must start with the SQLite header, so other content
-    stops after 16 bytes; a broken gzip or a field the importer cannot read gives one
-    translated message, with the details in the chained exception.
+    stops after 16 bytes, and unpacking stops at 100 MB (`android.MAX_UNPACKED`). The owner
+    chose a fixed limit (Q5): it is a guard against crafted files, not a tunable, and a real
+    backup is a few MB. A broken gzip or a field the importer cannot read gives one translated
+    message, with the details in the chained exception.
   - D-Bus (S4): any process on the session bus can call `activate`, which brings the app to
     the front on today. Left as it is: the notification server has to be able to call it,
     and the effect is the same as tapping the cover.
 - **Consequences:** A damaged backup is refused as a whole instead of being half restored; a
-  single bad setting falls back to its default. Still open: a limit on the unpacked size of a
-  `.gz` that does start with an SQLite header (Q5).
+  single bad setting falls back to its default. A crafted `.gz` can still take up to 100 MB in
+  the temporary folder while it is read.
 
 ## Open questions
 
@@ -462,4 +464,4 @@ Template:
 | Q2 | ~~License~~ — GPL-3.0-or-later (D-023) | P7 |
 | Q3 | Reminders with the app closed: accept the limit or use `Nemo.Alarms` (Clock app entries)? | after P5 |
 | Q4 | German translation for v1? | P6 |
-| Q5 | Android import: limit the unpacked size of a `.gz` (fixed safety limit, or a setting)? | D-036 |
+| Q5 | ~~Android import: limit the unpacked size of a `.gz`?~~ — a fixed 100 MB guard (D-036) | D-036 |
