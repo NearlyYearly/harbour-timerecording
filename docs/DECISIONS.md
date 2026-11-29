@@ -455,6 +455,15 @@ Template:
 - **Consequences:** A damaged backup is refused as a whole instead of being half restored; a
   single bad setting falls back to its default. A crafted `.gz` can still take up to 100 MB in
   the temporary folder while it is read.
+- **Update 2026-11-29, conformance part of the same review:** Enter in `TextDialog` accepted
+  an empty name; it is now gated on `canAccept`, and `tests/test_qml_conventions.py` keeps
+  every accepting Enter key gated. *Clear day notes* on several days acted at once; it now
+  counts down with a remorse timer like every other destructive action. qmllint runs over
+  every QML and JS file (`lint`, CI and `release.sh`). Not reproduced: the vacation page on a
+  fresh install shows the current year with its default days from the first frame, so no
+  placeholder was added. D-016 (task and day-type colours are user data) stands: they are
+  drawn only as markers with Theme opacities, never as text, and picked with Silica's
+  `ColorPickerDialog`; a light ambience is still to be checked on the phone.
 
 ## Open questions
 
