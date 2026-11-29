@@ -129,7 +129,7 @@ New tasks go in the phase they belong to.
 ## P6 — Polish
 
 - [x] Select several lines and delete them with one countdown and one undo step (D-039)
-- [ ] German translation (id-based catalogues in place, D-031: add `translations/harbour-timerecord-de.ts`)
+- [x] German translation (`translations/harbour-timerecord-de.ts`, D-031; *du*, Einstempeln / Ausstempeln)
 - [ ] UI Definition of Done pass
 - [ ] Screenshots from the phone
 - [ ] Changelog (`%changelog` in the spec)

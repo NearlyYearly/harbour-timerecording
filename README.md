@@ -31,7 +31,7 @@ Each section below ends with *What was checked, and what was not*. What they sha
   warning. It runs the real QML and Python, but on Qt 5.15 with a stand-in for Silica
   (`preview/shim`), so it shows layout and logic, not how Silica behaves on the phone.
 - **Not done anywhere:** a human code review, a run in the Sailfish SDK emulator, another
-  phone or Sailfish OS release, a language other than English.
+  phone or Sailfish OS release, a language other than English and German.
 
 ## Day page
 
@@ -198,16 +198,27 @@ of them; the current data is saved first.
 
 ## Languages
 
-The app is in English. Its texts are id-based (`qsTrId`, D-031):
-`translations/harbour-timerecord.ts` is the English catalogue, and a language is added as
-`translations/harbour-timerecord-<lang>.ts`.
+The app is in English and German; the phone's language setting picks one. Its texts are
+id-based (`qsTrId`, D-031): `translations/harbour-timerecord.ts` is the English catalogue, and a
+language is added as `translations/harbour-timerecord-<lang>.ts`. The German one addresses the
+user with *du* and says *Einstempeln* / *Ausstempeln* for check in / out. Day counts use the
+language's decimal point (*33,5 Tage*).
+
+To see a language on every page, the headless preview run takes its catalogue:
+
+```sh
+docker compose run --rm -e SMOKE_LANG=de -e LANG=de_DE.UTF-8 -v "$PWD/preview/shots/de:/shots" smoke
+```
 
 **What was checked, and what was not**
 - On the phone: the first build with the catalogue (0.8.4-1.test1) worked; had the catalogue
   not loaded, the app would show ids instead of text.
 - Tests: `test_translations.py` (every text has an id and an English source, the catalogue is
-  current, texts made in Python are translated in QML).
-- Not checked: any other language; none exists yet.
+  current, texts made in Python are translated in QML; every language is complete, finished,
+  keeps each text's placeholders and has both plural forms).
+- Desktop preview: every page in German, with texts shortened where they ran over the edge.
+- Not checked: German on the phone, where Silica's own components may wrap or cut texts
+  differently from the preview's stand-ins.
 
 ## Develop
 

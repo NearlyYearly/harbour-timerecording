@@ -81,6 +81,38 @@ def test_catalogue_is_current():
     assert catalogue() == expected, "run: docker compose run --rm i18n"
 
 
+# A language catalogue (harbour-timerecord-<lang>.ts) ships only finished: every text
+# translated, with the same placeholders, and both forms of a plural text.
+
+LANG_FILES = sorted(n for n in os.listdir(os.path.join(ROOT, "translations"))
+                    if re.match(r"harbour-timerecord-\w+\.ts$", n))
+PLACEHOLDER = re.compile(r"%(?:\d+|n)")
+
+
+def test_german_is_shipped():
+    assert "harbour-timerecord-de.ts" in LANG_FILES
+
+
+@pytest.mark.parametrize("name", LANG_FILES)
+def test_language_is_complete(name):
+    root = ET.parse(os.path.join(ROOT, "translations", name)).getroot()
+    messages = {m.get("id"): m for m in root.iter("message")}
+    assert set(messages) == set(catalogue()), "run: docker compose run --rm i18n"
+    for ident, m in messages.items():
+        translation = m.find("translation")
+        assert translation.get("type") is None, "%s: %s is %s" % (name, ident, translation.get("type"))
+        source = m.findtext("source")
+        if m.get("numerus") == "yes":
+            forms = [f.text or "" for f in translation.findall("numerusform")]
+        else:
+            forms = [translation.text or ""]
+        assert len(forms) == (2 if m.get("numerus") == "yes" else 1), "%s: %s" % (name, ident)
+        for text in forms:
+            assert text.strip(), "%s: %s is empty" % (name, ident)
+            assert sorted(set(PLACEHOLDER.findall(text))) == sorted(set(PLACEHOLDER.findall(source))), \
+                "%s: %s has other placeholders than %r" % (name, ident, source)
+
+
 # Texts built in Python arrive in English and are translated in QML (D-031).
 
 PY_DIR = os.path.join(ROOT, "python", "timerecord")

@@ -6,7 +6,9 @@ rm -rf /tmp/app /tmp/smokehome && mkdir -p /tmp/app /tmp/smokehome/Documents /sh
 cp -r /src/qml /src/python /tmp/app/
 find /tmp/app/qml -name '*.qml' -exec sed -i '/EnterKey\./d' {} +
 # qsTrId shows its id without a catalogue; the default one carries the English text.
-/usr/lib/qt5/bin/lrelease -idbased -silent /src/translations/harbour-timerecord.ts -qm /tmp/app/harbour-timerecord.qm
+# SMOKE_LANG=de takes that language's catalogue instead, to look at its texts on every page:
+# docker compose run --rm -e SMOKE_LANG=de -e LANG=de_DE.UTF-8 -v "$PWD/preview/shots/de:/shots" smoke
+/usr/lib/qt5/bin/lrelease -idbased -silent /src/translations/harbour-timerecord${SMOKE_LANG:+-$SMOKE_LANG}.ts -qm /tmp/app/harbour-timerecord.qm
 # A made-up Time Recording (Android) backup for the import pages.
 python3 -c "import sys; sys.path.insert(0, '/src/tests'); from android_fixture import make_backup; make_backup('/tmp/smokehome/Documents/timerec', gz=True)"
 export QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software
