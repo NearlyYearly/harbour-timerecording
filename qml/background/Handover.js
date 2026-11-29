@@ -5,9 +5,11 @@
 // closed and reminds; it lets go when the app starts or a notification is tapped, and takes it
 // back once the app has quit. One copy at a time works on the data.
 //
-// state: holding  - the stand-in owns the name (and reminds)
-//        waiting  - it let go for the app and waits for the app to take the name
-//        startApp - set by "tap": call the name once it is free, so D-Bus starts the app
+// state: holding   - the stand-in owns the name (and reminds)
+//        waiting   - it let go for the app and waits for the app to take the name
+//        startApp  - set by "tap": call the name once it is free, so D-Bus starts the app
+//        startWait - set when waiting begins: start the timeout for it, once; repeated
+//                    events while waiting must not restart it (0.9.1-0.test8 waited forever)
 //
 // events: "free"    the name has no owner
 //         "taken"   the name has an owner (the stand-in itself while holding)
@@ -15,7 +17,7 @@
 //         "tap"     a notification was tapped while the stand-in held the name
 //         "timeout" waited too long for the app; give up waiting
 function next(state, event) {
-    var s = { holding: state.holding, waiting: state.waiting, startApp: false }
+    var s = { holding: state.holding, waiting: state.waiting, startApp: false, startWait: false }
     switch (event) {
     case "free":
         if (!s.holding && !s.waiting) s.holding = true
@@ -38,5 +40,6 @@ function next(state, event) {
         s.waiting = false
         break
     }
+    s.startWait = s.waiting && !state.waiting
     return s
 }

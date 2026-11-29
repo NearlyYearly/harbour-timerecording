@@ -12,14 +12,15 @@ import "Handover.js" as Handover
 Item {
     id: root
 
-    property var state: ({ holding: false, waiting: false, startApp: false })
+    property var state: ({ holding: false, waiting: false, startApp: false, startWait: false })
     readonly property bool ready: backend.ready
 
     function handle(event) {
         var s = Handover.next(root.state, event)
         root.state = s
         if (s.startApp) starter.restart()
-        if (s.waiting) waitTimer.restart()
+        if (s.startWait) waitTimer.restart()
+        if (!s.waiting) waitTimer.stop()
     }
 
     Backend {
@@ -84,7 +85,8 @@ Item {
         onTriggered: name.call("activate", [])
     }
 
-    // An app that does not take the name within a minute is not coming.
+    // An app that does not take the name within a minute is not coming (or came and went
+    // between two checks): stop waiting and take the name if it is free.
     Timer {
         id: waitTimer
         interval: 60000
