@@ -1754,5 +1754,9 @@
         <source>A break rule is not in the expected form.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message id="timerecord-error-android-backup-unreadable">
+        <source>The backup of Time Recording - Timesheet App could not be read; it may be damaged.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 </TS>

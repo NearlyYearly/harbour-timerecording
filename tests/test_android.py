@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Import from Time Recording for Android. The fixture is a made-up database in its format."""
+import gzip
+import os
 import sqlite3
 
 import pytest
@@ -11,6 +13,38 @@ from timerecord import android, calc, settings
 @pytest.fixture
 def backup_file(tmp_path):
     return make_backup(tmp_path / "timerec", gz=True)
+
+
+def test_gzip_without_a_database_stops_before_unpacking(tmp_path, monkeypatch):
+    # 64 MB of zeros pack into a few KB; only the first 16 bytes may be read (D-036).
+    bomb = tmp_path / "timerec.db.gz"
+    with gzip.open(str(bomb), "wb") as f:
+        for _ in range(64):
+            f.write(b"\0" * (1 << 20))
+    sizes = []
+    remove = android._remove
+    monkeypatch.setattr(android, "_remove", lambda p: (sizes.append(os.path.getsize(p)), remove(p)))
+    with pytest.raises(ValueError, match="^not a Time Recording - Timesheet App backup$"):
+        android.read(str(bomb))
+    assert sizes == [0]
+
+
+def test_broken_gzip_is_not_a_backup(tmp_path, backup_file):
+    broken = tmp_path / "broken.db.gz"
+    broken.write_bytes(open(backup_file, "rb").read()[:200])
+    with pytest.raises(ValueError, match="^not a Time Recording - Timesheet App backup$"):
+        android.read(str(broken))
+
+
+def test_malformed_fields_give_one_message(tmp_path):
+    path = make_backup(tmp_path / "timerec")
+    c = sqlite3.connect(path)
+    c.execute("UPDATE T_STAMP_3 SET STAMP_DATE_STR = 'garbage' WHERE rowid = (SELECT MIN(rowid) FROM T_STAMP_3)")
+    c.commit()
+    c.close()
+    with pytest.raises(ValueError, match="^the Time Recording - Timesheet App backup could not be read$") as e:
+        android.read(path)
+    assert "garbage" in str(e.value.__cause__)
 
 
 def test_read_pairs_events(backup_file):

@@ -27,6 +27,7 @@ import re
 import shutil
 import sqlite3
 import tempfile
+import zlib
 
 from . import settings
 from .store import fmt
@@ -40,16 +41,35 @@ PALETTE = ["#4caf50", "#2196f3", "#ff9800", "#9c27b0", "#f44336", "#009688", "#7
 WEEKDAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]  # Android: 0 = Sunday
 
 
+SQLITE_MAGIC = b"SQLite format 3\x00"
+
+
+def _unpack(path):
+    """Unpack a .gz to a temporary file and return its path (D-036).
+
+    The first bytes must be an SQLite header, so anything else stops before it is unpacked.
+    """
+    fd, tmp = tempfile.mkstemp(suffix=".db")
+    try:
+        with os.fdopen(fd, "wb") as out, gzip.open(path, "rb") as src:
+            head = src.read(len(SQLITE_MAGIC))
+            if head != SQLITE_MAGIC:
+                raise ValueError("not a Time Recording - Timesheet App backup")
+            out.write(head)
+            shutil.copyfileobj(src, out)
+    except (OSError, EOFError, zlib.error, ValueError):
+        _remove(tmp)
+        raise ValueError("not a Time Recording - Timesheet App backup")
+    return tmp
+
+
 def _open(path):
     """Open the backup read-only; a .gz is unpacked to a temporary file first."""
     tmp = None
     with open(path, "rb") as f:
         packed = f.read(2) == b"\x1f\x8b"
     if packed:
-        fd, tmp = tempfile.mkstemp(suffix=".db")
-        with os.fdopen(fd, "wb") as out, gzip.open(path, "rb") as src:
-            shutil.copyfileobj(src, out)
-        path = tmp
+        tmp = path = _unpack(path)
     conn = sqlite3.connect("file:%s?mode=ro" % path, uri=True)
     try:
         names = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
@@ -151,6 +171,10 @@ def read(path):
     conn, names, tmp = _open(path)
     try:
         return _read(conn, names)
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError, sqlite3.Error) as e:
+        # A field the app cannot read (a malformed date, a missing column): one clear message;
+        # the details stay in the chained exception for the log.
+        raise ValueError("the Time Recording - Timesheet App backup could not be read") from e
     finally:
         conn.close()
         _remove(tmp)
