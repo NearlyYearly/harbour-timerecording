@@ -56,13 +56,16 @@ def _a():
     return _app
 
 
-def init(data_dir, docs_dir):
+def init(data_dir, docs_dir, auto_backup=True):
+    """Open the data. The background stand-in (D-037) passes auto_backup=False: backups are
+    the app's job, and the stand-in has no access to Documents."""
     global _app
     _app = App(os.path.expanduser(data_dir), os.path.expanduser(docs_dir))
-    try:
-        backup.auto_backup(_app.conn, _app.docs_dir, _app.now())
-    except OSError:
-        pass
+    if auto_backup:
+        try:
+            backup.auto_backup(_app.conn, _app.docs_dir, _app.now())
+        except OSError:
+            pass
     return status()
 
 
@@ -70,6 +73,16 @@ def about():
     """What the About page cannot know by itself: the version, with the release of a test build
     (D-035)."""
     return {"version": version.label()}
+
+
+# The program of the optional background add-on (harbour-timerecord-background, D-037). It is
+# outside /usr/bin, which the sandbox reduces to the app's own program (--private-bin).
+BACKGROUND_PROGRAM = "/usr/libexec/harbour-timerecord/harbour-timerecord-background"
+
+
+def background_addon():
+    """Whether the add-on for reminders with the app closed is installed (D-037)."""
+    return {"installed": os.path.isfile(BACKGROUND_PROGRAM)}
 
 
 def status():
@@ -89,6 +102,7 @@ def status():
         "next_break": "%s–%s" % (upcoming[0]["check_in"][11:16], upcoming[0]["check_out"][11:16]) if upcoming else "",
         "remind_enabled": settings.get(a.conn, "remind.enabled"),
         "remind_interval_sec": settings.get(a.conn, "remind.interval_sec"),
+        "cover_switch_delay_sec": settings.get(a.conn, "cover.switch_delay_sec"),
         "now": now.isoformat(timespec="minutes"),
         "running": running,
         "today_net_min": day["net_min"],

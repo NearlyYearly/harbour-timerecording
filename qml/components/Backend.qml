@@ -8,6 +8,8 @@ Python {
     id: py
 
     property bool ready: false
+    // The background stand-in (D-037) leaves the automatic backups to the app.
+    property bool autoBackup: true
     property var status: ({})
     property string lastError: ""
 
@@ -83,6 +85,8 @@ Python {
             "the backup is damaged": qsTrId("timerecord-error-backup-damaged"),
             //% "A break rule needs the hours worked and a break length."
             "break rule needs after_min >= 0 and break_min > 0": qsTrId("timerecord-error-break-rule"),
+            //% "The delay must be 1 to 60 seconds."
+            "the switch delay must be 1 to 60 seconds": qsTrId("timerecord-error-switch-delay"),
             //% "A break rule is not in the expected form."
             "break rule must be {after_min, break_min, at}": qsTrId("timerecord-error-break-rule-form"),
             //% "The check-in time is missing."
@@ -155,7 +159,7 @@ Python {
         addImportPath(Qt.resolvedUrl("../../python"))
         importModule("timerecord.api", function() {
             py.call("timerecord.api.init",
-                    ["~/.local/share/org.timerecord/harbour-timerecord", "~/Documents"],
+                    ["~/.local/share/org.timerecord/harbour-timerecord", "~/Documents", autoBackup],
                     function(st) {
                         status = st
                         ready = true

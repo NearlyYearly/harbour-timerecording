@@ -75,7 +75,27 @@ A release is built locally and uploaded:
 A build to try before a release keeps the spec's Version and gets `Release: 0.testN`
 (set for the build only, not committed), e.g. `harbour-timerecord-0.9.1-0.test5.noarch.rpm`.
 It sorts below the release `0.9.1-1`, which installs over it, and above the previous version.
-The About page shows `0.9.1-0.test5`; a release shows `0.9.1` (D-035).
+The About page shows `0.9.1-0.test5`; a release shows `0.9.1` (D-035). `build` makes both
+packages: the app (`noarch`) and the background add-on (`aarch64`, D-037); set the test
+Release in both specs.
+
+### The background add-on (D-037)
+
+Install it after the app (`pkcon install-local` both files, or the add-on alone once the app
+is there). Its `%post` starts the stand-in; it also starts with every session. It runs under
+its own hidden desktop file, `harbour-timerecord-background.desktop`. What sailjail would run
+(prints only):
+
+```sh
+ssh defaultuser@192.168.2.15 'sailjail -D -v -p harbour-timerecord-background.desktop -- /usr/libexec/harbour-timerecord/harbour-timerecord-background'
+```
+
+To watch it:
+
+```sh
+ssh defaultuser@192.168.2.15 'systemctl --user status harbour-timerecord-background'
+ssh defaultuser@192.168.2.15 'devel-su journalctl -f | grep -i -E "timerecord|sailjail"'   # defaultuser cannot read the journal
+```
 
 ### One-time: prepare the phone
 

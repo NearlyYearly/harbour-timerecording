@@ -72,6 +72,36 @@ From `usr/lib64/qt5/qml/Sailfish/Silica/plugins.qmltypes`:
   own **`<OrganizationName>.<ApplicationName>`** → `org.timerecord.harbour-timerecord`.
 - `sailjail` also knows an `ExecDBus` desktop key, but `desktop-file-validate` rejects it
   (non-standard key without `X-`), so we do not use it (D-015).
+- How sailjail starts an app (owner's phone, 5.2.0.22, `ps` with the app open, 2026-11-29):
+  `firejail --template=OrganizationName:org.timerecord --template=ApplicationName:harbour-timerecord
+  --private-bin=sailfish-qml --whitelist=/usr/share/harbour-timerecord …
+  --dbus-user.own=org.timerecord.harbour-timerecord --profile=…Documents/Notifications/Base
+  -- /usr/bin/sailfish-qml harbour-timerecord`. `--private-bin` comes from the desktop file's
+  `Exec` program, not the app's name (Dollfin: `harbour-dollfin`; sailfish-qml apps:
+  `sailfish-qml`), and only reduces the bin folders. The app uses 149 MB resident (`ps rss`).
+- sailjail itself only starts the desktop file's `Exec` command. `sailjail -D -v -p
+  harbour-timerecord.desktop -- /usr/libexec/harbour-timerecord/harbour-timerecord-background`
+  (Jolla Phone (2026), 5.2.0.22, 2026-11-29): "Exec line does not contain '…'", "Command line
+  does not match template" (`sailjailclient_validate_argv`). Jolla Email's
+  `/usr/libexec/mapplauncherd/booster-browser` under `--private-bin=jolla-email` is a launch
+  booster, which sailjail lets through; reading it as "any program in /usr/libexec runs under
+  the app's profile" was wrong, and the add-on's first build (0.9.1-0.test6) failed on it:
+  the unit exited with status 1 every 30 s.
+- sailjail adds `/etc/sailjail/permissions/<desktop name>.profile` to an app's sandbox when it
+  exists (Whisperfish's command line carries `harbour-whisperfish.profile`, Jolla Email's
+  `jolla-email.profile`); that is how a package widens its own sandbox. The whitelists
+  `/usr/share/<name>` and `~/.local/share/<name>` follow the desktop file's name, the
+  `--mkdir`/`--whitelist` of `<OrganizationName>/<ApplicationName>` and `--dbus-user.own`
+  follow `[X-Sailjail]`.
+- Jolla Phone (2026), 5.2.0.22, 2026-11-29: the umask is 0022, and the data folder and
+  database are 0700 / 0600 after D-036. The app's bus name is owned by the sandbox's
+  `xdg-dbus-proxy`, a child of the app's firejail, not by `sailfish-qml` itself; to see which
+  copy holds it, follow the owner's pid to its firejail. `defaultuser` cannot read the
+  journal, not even with `journalctl --user` (not in `systemd-journal`): logs need `devel-su`.
+  systemd is 238 (`StandardOutput=file:` exists, `append:` does not).
+- `/usr/bin/systemctl-user` (Jolla) runs `systemctl --user` for the seat0 user from root, for
+  package scripts; `/usr/lib/systemd/user/post-user-session.target.wants/` holds Jolla's own
+  user services started with the session (e.g. `jolla-alarm-ui-notifications.service`).
 - Opening a link: on the owner's Jolla Phone (2026), 5.2.0.22, `Qt.openUrlExternally` from the
   About page opened the browser, and *Copy link* (`Clipboard.text`) worked (owner report,
   2026-11-29, app started as usual; whether it ran under sailjail was not checked separately).

@@ -468,12 +468,96 @@ Template:
   drawn only as markers with Theme opacities, never as text, and picked with Silica's
   `ColorPickerDialog`; a light ambience is still to be checked on the phone.
 
+### D-037 — Reminders with the app closed: an optional background add-on
+- **Date:** 2026-11-29 · **Status:** Proposed; built, waiting for the test on the phone
+- **Context:** Reminders only run while the app is open (D-014, Q3). sailfish-rag measured a
+  way on the owner's phone model and release (`app_development.json`, `background_standin`,
+  confirmed 2026-11-11, Jolla Phone 2026, 5.2.0.22): the app quits as usual and a systemd user
+  unit starts a windowless copy (`QT_QPA_PLATFORM=minimal`, a plain QQmlEngine,
+  Nemo.KeepAlive and Nemo.Notifications) that holds the session-bus name. Keeping the app
+  alive with a hidden window crashes the home screen there (`lipstick_window_teardown_crash`).
+  The measured case was a native app; this one has no program of its own (`sailfish-qml`
+  always loads the full app with a window), so the windowless mode needs a small program. The
+  owner chose to keep the app `noarch` and ship that program as an optional add-on.
+- **Decision (design):**
+  - Package `harbour-timerecord-background` (aarch64, requires the app of the same version):
+    `/usr/libexec/harbour-timerecord/harbour-timerecord-background`, a small C++ program that
+    sets `QT_QPA_PLATFORM=minimal` and loads the app's `qml/background/Background.qml` in a
+    plain QQmlEngine, and a systemd user unit running it through
+    `sailjail -p harbour-timerecord.desktop`, started with the user session
+    (`post-user-session.target`) and by the package's `%post` (`systemctl-user`). The QML ships
+    with the app, so the stand-in shares its Python, `Reminders.qml` and catalogue; the app's
+    `%post` restarts a running stand-in. The program sits in `/usr/libexec` because the
+    sandbox's `--private-bin` is the desktop file's `Exec` program (`sailfish-qml`) and only
+    covers the bin folders (PLATFORM.md, Sandboxing).
+  - One copy touches the data at a time; the bus name `org.timerecord.harbour-timerecord` is
+    the lock. The stand-in owns it while the app is closed. At start the app asks the stand-in
+    to release it and then takes it; when the app quits, the stand-in takes it again (it waits
+    for the name to be free). A notification tap reaches the stand-in, which releases the name
+    and calls `activate` again, so D-Bus starts the app through the existing service file.
+  - The app needs no new permission (no StartUnit), so the add-on is self-contained:
+    removing it brings back today's behaviour. The Reminders page says whether it is
+    installed and what it is for.
+- **Phone checks:** done 2026-11-29: the sandbox's program list, `systemctl-user`, the
+  session target, the plugin versions (PLATFORM.md). Still to see with the first build: the
+  program running in the sandbox, D-Bus activation of the app from it, the handover, and the
+  stand-in's memory.
+- **Update 2026-11-29, first build on the phone (0.9.1-0.test6):** sailjail refuses the
+  program under `harbour-timerecord.desktop`: it only starts that file's `Exec` command
+  (PLATFORM.md, Sandboxing). The stand-in needs an identity of its own in the sandbox, or
+  must run outside it. The owner chose its own identity: a hidden desktop file
+  `harbour-timerecord-background.desktop` (Exec = the program; the app's OrganizationName and
+  ApplicationName, so the app's data folder and bus name; Permissions=Notifications), and a
+  sailjail profile `harbour-timerecord-background.profile` that whitelists
+  `/usr/share/harbour-timerecord`. The stand-in skips the automatic backup, so it needs no
+  Documents. Open until the phone shows it: whether Sailfish asks to allow the hidden app's
+  permission when systemd starts it, or waits (sailfish-rag: a systemd start waits for consent
+  that an interactive start would ask for). If it waits for good, the fallback is to run the
+  stand-in outside the sandbox.
+- **Update 2026-11-29, 0.9.1-0.test9 on the Jolla Phone (2026), 5.2.0.22:** Sailfish asked once
+  to allow the hidden app's Notifications permission (it does not wait). The stand-in runs in
+  its own sandbox at about 38 MB (the app: 142–149 MB). With it running, the app takes the name
+  at start, and the stand-in takes it back after the app quits. A "Still checked in?" reminder
+  came with the app closed, and tapping it started the app through D-Bus activation (the
+  service file's invoker, started by `systemd --user`). Two fixes on the way: Nemo.DBus's
+  `watchServiceStatus` never reports a name that is free from the start (test7; now
+  `NameHasOwner`, `BusOwner.qml`), and the wait for the app restarted on every check (test8;
+  now `startWait`). After a reboot the stand-in started with the session (80 s after boot)
+  and took the name without the app being opened. Removing the add-on left no files and no
+  process, and the app held the name on its own; only systemd kept the removed unit as
+  "failed" (stopping the sandbox ends firejail with a non-zero code), so `%preun` now also
+  runs `reset-failed`.
+- **Consequences:** Two files per release (the `noarch` app and the `aarch64` add-on); a C++
+  build in the SDK. The stand-in stays running, waiting, while the app is open. A windowless
+  process reports itself as active (`windowless_app_state`), so it must not rely on
+  `Qt.application.state`. `timed` / Nemo.Alarms stays the fallback if a check fails.
+
+### D-038 — Cover next task: preview, then switch
+- **Date:** 2026-11-29 · **Status:** Accepted
+- **Context:** In the device test the owner tapped the cover's *next task* action a few times
+  while checked in. Each tap switched at once (closing the running line and starting one with
+  the next task), the cover gave no hint which task came next, and three quick taps left two
+  zero-minute lines. The owner chose to preview first.
+- **Decision:** Checked in, a tap only shows the coming task on the cover (`→ <task>`,
+  highlighted); more taps cycle; `cover.switch_delay_sec` (default 3, 1–60, Settings → Backup
+  & general) after the last tap the app switches once to the task shown, or not at all when
+  the cycle ended on the running task. Checking in or out from the cover cancels a pending
+  switch. Checked out, a tap picks the task for the next check-in at once, highlighted for the
+  same time. The task line on the cover uses the highlight colours (static text).
+- **Consequences:** One line per switch from the cover; the switch lands a few seconds after
+  the last tap. Switching in the app (the task field) is unchanged.
+- **Update 2026-11-29:** With 0.9.1-0.test11 the owner tapped pause right after a switch had
+  landed: the pending switch was cancelled, but the double-tap guard swallowed the check-out,
+  because it took the last press from the lines' raw times, which a switch writes too. The
+  guard now keeps its own `ui.last_punch`, set only by check-in and check-out presses. An undo
+  does not clear it: a check-in within the guard time after undoing one is still ignored.
+
 ## Open questions
 
 | # | Question | When |
 |---|----------|------|
 | Q1 | ~~A sample *Time Recording* backup for the importer~~ — received, see D-025 | P4 |
 | Q2 | ~~License~~ — GPL-3.0-or-later (D-023) | P7 |
-| Q3 | Reminders with the app closed: accept the limit or use `Nemo.Alarms` (Clock app entries)? | after P5 |
+| Q3 | ~~Reminders with the app closed~~ — an optional background add-on (D-037, proposed); `Nemo.Alarms` the fallback | D-037 |
 | Q4 | German translation for v1? | P6 |
 | Q5 | ~~Android import: limit the unpacked size of a `.gz`?~~ — a fixed 100 MB guard (D-036) | D-036 |

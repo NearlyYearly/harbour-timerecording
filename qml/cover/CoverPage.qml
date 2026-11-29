@@ -12,18 +12,55 @@ CoverBackground {
     readonly property var running: st.running || null
     readonly property real progress: st.today_target_min > 0 ? Math.min(1, st.today_net_min / st.today_target_min) : 0
     property var tasks: []
+    // Checked in, the next-task action only previews the task; the switch follows the setting
+    // cover.switch_delay_sec after the last tap, as one line.
+    property var pendingTask: null
+    // Checked out, the picked task (for the next check-in) is highlighted for a moment.
+    property bool justPicked: false
 
     function loadTasks() {
         backend.run("tasks", [false], function(t) { cover.tasks = t })
     }
 
+    function taskAfter(id) {
+        var i = 0
+        for (; i < tasks.length; i++) if (tasks[i].id === id) break
+        return tasks[(i + 1) % tasks.length]
+    }
+
     function nextTask() {
         if (!tasks.length) return
-        var current = running ? running.task_id : st.last_task_id
-        var i = 0
-        for (; i < tasks.length; i++) if (tasks[i].id === current) break
-        var next = tasks[(i + 1) % tasks.length]
-        backend.mutate("select_task", [next.id])
+        if (running) {
+            pendingTask = taskAfter(pendingTask ? pendingTask.id : running.task_id)
+            switchTimer.restart()
+        } else {
+            backend.mutate("select_task", [taskAfter(st.last_task_id).id])
+            justPicked = true
+            pickedTimer.restart()
+        }
+    }
+
+    function cancelSwitch() {
+        switchTimer.stop()
+        pendingTask = null
+    }
+
+    Timer {
+        id: switchTimer
+        interval: 1000 * (cover.st.cover_switch_delay_sec || 3)
+        onTriggered: {
+            var task = cover.pendingTask
+            cover.pendingTask = null
+            // Cycled back to the running task, or checked out meanwhile: nothing to switch.
+            if (task && cover.running && task.id !== cover.running.task_id)
+                backend.mutate("select_task", [task.id])
+        }
+    }
+
+    Timer {
+        id: pickedTimer
+        interval: switchTimer.interval
+        onTriggered: cover.justPicked = false
     }
 
     Connections {
@@ -58,7 +95,16 @@ CoverBackground {
             //% "next: %1"
             text: cover.running ? cover.st.running_task_name : qsTrId("timerecord-cover-next").arg(cover.st.last_task_name || "–")
             font.pixelSize: Theme.fontSizeExtraSmall
-            color: Theme.secondaryColor
+            color: cover.justPicked ? Theme.highlightColor : Theme.secondaryHighlightColor
+            truncationMode: TruncationMode.Fade
+        }
+        Label {
+            visible: !!cover.pendingTask
+            width: parent.width
+            //% "→ %1"
+            text: cover.pendingTask ? qsTrId("timerecord-cover-switch-to").arg(cover.pendingTask.name) : ""
+            font.pixelSize: Theme.fontSizeSmall
+            color: Theme.highlightColor
             truncationMode: TruncationMode.Fade
         }
 
@@ -115,10 +161,13 @@ CoverBackground {
         enabled: backend.ready
         CoverAction {
             iconSource: cover.running ? "image://theme/icon-cover-pause" : "image://theme/icon-cover-play"
-            onTriggered: backend.mutate("punch", [backend.optId(cover.st.last_task_id)], function(r) {
-                //% "Ignored: you just pressed it."
-                if (r && r.ignored) backend.notice(qsTrId("timerecord-cover-ignored-you-just-pressed-it"))
-            })
+            onTriggered: {
+                cover.cancelSwitch()
+                backend.mutate("punch", [backend.optId(cover.st.last_task_id)], function(r) {
+                    //% "Ignored: you just pressed it."
+                    if (r && r.ignored) backend.notice(qsTrId("timerecord-cover-ignored-you-just-pressed-it"))
+                })
+            }
         }
         CoverAction {
             iconSource: "image://theme/icon-cover-next"

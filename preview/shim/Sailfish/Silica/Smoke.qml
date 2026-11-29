@@ -300,6 +300,16 @@ Item {
             },
             page("18b-reminders", "RemindersPage.qml"),
             function() {
+                // The end of the Reminders page: the note on the optional background add-on.
+                var p = pageStack.push(pages + "RemindersPage.qml")
+                later(function() {
+                    var f = find(p, function(o) { return o.contentY !== undefined && o.contentHeight !== undefined })
+                    f.contentY = Math.max(0, f.contentHeight - f.height)
+                    console.log("SMOKE reminders addon=" + p.addon)
+                    later(function() { shot("18d-reminders-addon", function() { pageStack.pop(); later(run, 300) }) }, 300)
+                })
+            },
+            function() {
                 // Make today's target tiny so "target reached" is due, check every 30 s.
                 var key = "target." + ["sun", "mon", "tue", "wed", "thu", "fri", "sat"][new Date().getDay()]
                 backend.mutate("set_setting", [key, 60])
@@ -349,6 +359,48 @@ Item {
                         })
                     }, 400)
                 })
+            },
+            function() {
+                // Cover, next task while checked in: two taps only preview (no line written),
+                // then one switch to the second task after the delay; undone afterwards.
+                var cover = find(win.contentItem, function(o) { return o.nextTask !== undefined && o.pendingTask !== undefined })
+                if (!cover) {
+                    console.log("SMOKE cover not found")
+                    run()
+                    return
+                }
+                var checkedIn = !backend.status.running
+                function test() {
+                    backend.run("day", [d()], function(before) {
+                        var from = backend.status.running.task_id
+                        cover.nextTask()
+                        cover.nextTask()
+                        var expected = cover.pendingTask
+                        backend.run("day", [d()], function(during) {
+                            console.log("SMOKE cover preview=" + expected.name + " written=" + (during.lines.length !== before.lines.length))
+                            later(function() {
+                                target.parent.grabToImage(function(result) {
+                                    result.saveToFile(outDir + "/24-window-cover-preview.png")
+                                    later(afterSwitch, 1000 * (backend.status.cover_switch_delay_sec || 3) + 1200)
+                                })
+                            }, 300)
+                            function afterSwitch() {
+                                shot("24-cover-after-switch", function() {
+                                    backend.run("day", [d()], function(after) {
+                                        console.log("SMOKE cover switched=" + (backend.status.running.task_id === expected.id)
+                                                    + " new lines=" + (after.lines.length - before.lines.length) + " from=" + (from !== expected.id))
+                                        backend.mutate("undo", [], function() {
+                                            if (checkedIn) backend.mutate("undo", [], function() { later(run, 300) })
+                                            else later(run, 300)
+                                        })
+                                    })
+                                })
+                            }
+                        })
+                    })
+                }
+                if (checkedIn) backend.mutate("punch", [-1], function() { later(test, 500) })
+                else test()
             }
         ]
         run()

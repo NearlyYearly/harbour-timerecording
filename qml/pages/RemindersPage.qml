@@ -9,6 +9,9 @@ SettingsBase {
 
     readonly property var intervals: [30, 150, 300, 600]
     readonly property bool on: !!values && values["remind.enabled"]
+    property bool addon: false
+
+    Component.onCompleted: backend.run("background_addon", [], function(a) { if (page) page.addon = a.installed })
 
     SilicaFlickable {
         anchors.fill: parent
@@ -24,8 +27,8 @@ SettingsBase {
             TextSwitch {
                 //% "Reminders"
                 text: qsTrId("timerecord-reminders-reminders")
-                //% "Notifications while the app is running, also in the background or on the cover. Closing the app stops them."
-                description: qsTrId("timerecord-reminders-notifications-while-the-app-is-running")
+                //% "Notifications while the app is running, also in the background or on the cover."
+                description: qsTrId("timerecord-reminders-notifications-while-the-app-is-open")
                 checked: page.on
                 onClicked: page.save("remind.enabled", checked)
             }
@@ -108,6 +111,20 @@ SettingsBase {
                         page.save("remind.checkin_time", Format.pad(picker.hour) + ":" + Format.pad(picker.minute))
                     })
                 }
+            }
+
+            //% "With the app closed"
+            SectionHeader { text: qsTrId("timerecord-reminders-with-the-app-closed") }
+
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * x
+                wrapMode: Text.Wrap
+                font.pixelSize: Theme.fontSizeSmall
+                color: Theme.secondaryHighlightColor
+                text: page.addon
+                      ? /*% "The background add-on is installed: reminders also come when the app is closed, and after the phone restarts." */ qsTrId("timerecord-reminders-background-add-on-installed")
+                      : /*% "Closing the app stops the reminders. The optional add-on package harbour-timerecord-background keeps them coming when the app is closed and after the phone restarts. It is only needed for that; the app works fully without it. It is a separate RPM next to the app's on the release page." */ qsTrId("timerecord-reminders-background-add-on-optional")
             }
         }
         VerticalScrollDecorator { }

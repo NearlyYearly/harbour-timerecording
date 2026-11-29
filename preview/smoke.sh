@@ -9,5 +9,9 @@ find /tmp/app/qml -name '*.qml' -exec sed -i '/EnterKey\./d' {} +
 /usr/lib/qt5/bin/lrelease -idbased -silent /src/translations/harbour-timerecord.ts -qm /tmp/app/harbour-timerecord.qm
 # A made-up Time Recording (Android) backup for the import pages.
 python3 -c "import sys; sys.path.insert(0, '/src/tests'); from android_fixture import make_backup; make_backup('/tmp/smokehome/Documents/timerec', gz=True)"
-export HOME=/tmp/smokehome QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software
+export QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software
+# The add-on's background stand-in on its own data (D-037).
+mkdir -p /tmp/bghome
+HOME=/tmp/bghome qmlscene -translation /tmp/app/harbour-timerecord.qm -I /src/preview/shim /src/preview/background-check.qml
+export HOME=/tmp/smokehome
 exec qmlscene -translation /tmp/app/harbour-timerecord.qm -I /src/preview/shim /tmp/app/qml/harbour-timerecord.qml --smoke

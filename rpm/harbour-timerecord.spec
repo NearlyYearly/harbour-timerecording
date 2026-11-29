@@ -43,6 +43,13 @@ for size in 86 108 128 172; do
         %{buildroot}%{_datadir}/icons/hicolor/${size}x${size}/apps/%{name}.png
 done
 
+%post
+# With the background add-on installed, its stand-in runs this package's QML: restart it so it
+# uses the new files (D-037).
+if [ -x %{_prefix}/libexec/harbour-timerecord/harbour-timerecord-background ]; then
+    systemctl-user try-restart harbour-timerecord-background.service >/dev/null 2>&1 || :
+fi
+
 %files
 %defattr(-,root,root,-)
 %license LICENSE

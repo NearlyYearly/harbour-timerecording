@@ -5,8 +5,8 @@ New tasks go in the phase they belong to.
 
 ## Now
 
-- [ ] P5 — the rest of the device checklist; the ticked items come from the author's daily use
-      on a Jolla Phone (2026), Sailfish OS 5.2.0.22, reported 2026-11-26 (README, *What was checked*)
+- [ ] P5 — installing from the File Browser (with the 0.9.1 release); the rest of the device
+      checklist passed on a Jolla Phone (2026), Sailfish OS 5.2.0.22, on 2026-11-29
 
 ## P1 — Core
 
@@ -103,22 +103,28 @@ New tasks go in the phase they belong to.
 ## P5 — Device test
 
 - [ ] Install via File Browser and via `pkcon` (`BUILD.md`)
-- [ ] App starts from the launcher; data dir created under `org.timerecord/`
-- [ ] Check in/out from page and cover; double tap is ignored
+- [x] App starts from the launcher; data dir created under `org.timerecord/` (2026-11-29)
+- [x] Check in/out from page and cover; double tap is ignored (2026-11-29). The cover's next task
+      switched at once with no hint (zero-minute lines): now preview, then switch (D-038); a
+      pause right after a switch was swallowed by the guard (switches counted as presses):
+      fixed in test12, where a check-out 1 s after a switch went through
 - [x] Edit/delete a line, remorse, undo/redo
-- [ ] While checked in: hold a line, menu stays open; delete and change check-in/out from it
-- [ ] Long day: check-out splits at the break; undo restores one line
-- [ ] Swipe days; week/month navigation; swipe back from a line
-- [ ] Edit several days: vacation on a week sets Mon–Fri only; undo removes all of them
-- [ ] Bring the app to the front from the launcher/cover: day page shows today
-- [ ] Forgot to check in: *Check in at…* 07:50, later check out normally
+- [x] While checked in: hold a line, menu stays open; delete and change check-in/out from it (2026-11-29)
+- [x] Long day: check-out splits at the break; undo restores one line (2026-11-29)
+- [x] Swipe days; week/month navigation; swipe back from a line (2026-11-29)
+- [x] Edit several days: vacation on a week sets Mon–Fri only; undo removes all of them
+      (2026-11-29: Vacation on Mon 7 – Fri 11 Dec as one step, undone)
+- [x] Bring the app to the front from the launcher/cover: day page shows today (2026-11-29)
+- [x] Forgot to check in: *Check in at…* 07:50, later check out normally (2026-11-29)
 - [x] Change a break rule and see totals update
 - [x] Reminder arrives with the display off (app on the cover)
-- [ ] Tapping a notification opens the app; with the app closed, it starts it (D-015)
+- [x] Tapping a notification opens the app; with the app closed, it starts it (D-015; with the
+      add-on, 0.9.1-0.test9: the tap started the app through the D-Bus service file)
 - [x] Backup lands in `~/Documents`; restore works
 - [x] Import `timerec.db.gz` from `~/Documents`; balance and vacation match Android
-- [ ] Updating from 0.6.0 keeps the vacation numbers (schema v4 migration)
-- [ ] Colours follow a light and a dark ambience (D-016)
+- [ ] Updating from 0.6.0 keeps the vacation numbers (schema v4 migration). Not on the daily
+      phone: 0.6.0 cannot open today's database; covered by the migration tests
+- [x] Colours follow a light and a dark ambience (D-016; 2026-11-29)
 - [x] About: tapping the source link opens the browser from the sandbox; *Copy link* works (D-035)
 
 ## P6 — Polish
@@ -128,6 +134,21 @@ New tasks go in the phase they belong to.
 - [ ] Screenshots from the phone
 - [ ] Changelog (`%changelog` in the spec)
 - [x] About page in Settings: version, license, source code link (D-035)
+
+## P8 — Reminders with the app closed (optional add-on, D-037)
+
+- [x] Reminders page: what the add-on is for, that it is optional, whether it is installed
+- [x] Phone checks: programs the sandbox allows, `systemctl-user`, the session target
+- [x] `harbour-timerecord-background`: windowless QQmlEngine (`QT_QPA_PLATFORM=minimal`)
+- [x] `Background.qml`: reminder loop (Nemo.KeepAlive), notifications, bus-name handover
+- [x] App: ask the stand-in to release the bus name at start, then take it
+- [x] Packaging: own `aarch64` spec, systemd user unit, start with the session; sdk.sh builds both
+- [x] Phone test (test9): runs in its own sandbox (38 MB), permission asked once, reminder with
+      the app closed, tap opens the app, handover both ways. test6: sailjail refused the
+      program under the app's desktop file; test7: never took a free name; test8: waited forever
+- [x] Phone test: survives a reboot; removing the add-on brings back today's behaviour
+- [ ] Removal leaves no "failed" unit (`reset-failed` in `%preun`, not yet on the phone)
+- [ ] Release: two files in the packages table; README and PUBLISH.md
 
 ## P7 — Publish
 
@@ -149,7 +170,6 @@ See [`PUBLISH.md`](PUBLISH.md).
 
 ## Backlog
 
-- [ ] Reminders with the app closed via `Nemo.Alarms` / `timed` (Q3)
 - [ ] Weekly timesheet export: a "this week" preset on the CSV export page; the CSV code and
       the month range exist, so it is a few lines
 - [ ] Per-task and yearly statistics: a yearly rollup page from the monthly task totals and

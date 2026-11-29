@@ -7,8 +7,10 @@ import "Format.js" as Format
 // Wakes up regularly (also with the display off while the app runs in the background),
 // refreshes the totals and publishes the reminders that are due.
 Item {
-    // Remote action run when a notification is tapped (see DBusActivation.qml).
+    // Remote action run when a notification is tapped (Bus.action).
     property var action
+    // The background stand-in reminds only while it holds the bus name (D-037).
+    property bool active: true
 
     // [summary, body] of a due reminder; Python sends its kind and numbers (reminders.py).
     function texts(r) {
@@ -42,7 +44,7 @@ Item {
 
     BackgroundJob {
         id: job
-        enabled: backend.ready && !!backend.status.remind_enabled
+        enabled: active && backend.ready && !!backend.status.remind_enabled
         frequency: backend.status.remind_interval_sec || BackgroundJob.TwoAndHalfMinutes
         triggeredOnEnable: true
         onTriggered: {

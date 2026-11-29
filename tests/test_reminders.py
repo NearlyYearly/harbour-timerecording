@@ -83,6 +83,7 @@ def test_status_fields(tmp_path, clock):
     api.add_task("Meetings", "#123456")
     st = api.punch(1)
     assert st["running_task_name"] == "Work"
+    assert st["cover_switch_delay_sec"] == 3
     assert api.status()["next_break"] == "12:00–12:30"  # planned from check-in on
     st = api.select_task(2)
     assert st["running_task_name"] == "Meetings"
