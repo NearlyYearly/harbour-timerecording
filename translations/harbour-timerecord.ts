@@ -766,10 +766,6 @@
         <source>Import from Android</source>
         <translation type="unfinished"></translation>
     </message>
-    <message id="timerecord-import-in-time-recording-on-android-make">
-        <source>In Time Recording on Android, make a backup and copy the file (timerec.db.gz) to Documents on this phone.</source>
-        <translation type="unfinished"></translation>
-    </message>
     <message id="timerecord-import-backups-in-documents">
         <source>Backups in Documents</source>
         <translation type="unfinished"></translation>
@@ -1072,10 +1068,6 @@
     </message>
     <message id="timerecord-settings-import-from-android">
         <source>Import from Android</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="timerecord-settings-time-recording-backup-timerec-db-gz">
-        <source>Time Recording backup (timerec.db.gz)</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="timerecord-targets-work-time-targets">
@@ -1684,6 +1676,18 @@
     </message>
     <message id="timerecord-csv-export-mon-fri-from-the-day-s">
         <source>Mon–Fri from the day&apos;s last work to the next day&apos;s first work, Sat and Sun from handover to handover. A day without work starts or ends at handover.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-error-not-android-backup">
+        <source>This is not a backup of Time Recording - Timesheet App (DynamicG, Android).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-import-imports-from-time-recording-timesheet">
+        <source>This imports from Time Recording - Timesheet App by DynamicG for Android (com.dynamicg.timerecording). In that app, make a backup and copy the file (timerec.db.gz) to Documents on this phone.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-settings-time-recording-timesheet-app-dynamicg">
+        <source>Time Recording - Timesheet App by DynamicG</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

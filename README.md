@@ -1,9 +1,9 @@
 # harbour-timerecord
 
 Time recording for SailfishOS (Silica UI, Python logic via PyOtherSide), modelled on
-*Time Recording* for Android: check in/out, tasks, day notes, automatic break rules,
-punch rounding, undo/redo, week/month views, flexitime and vacation per year, day
-templates and JSON backups.
+*Time Recording - Timesheet App* for Android (by DynamicG): check in/out, tasks, day notes,
+automatic break rules, punch rounding, undo/redo, week/month views, flexitime and vacation per
+year, day templates and JSON backups.
 
 > **LLM-assisted app; no human has reviewed the code.** An LLM (Anthropic's Claude, through
 > Claude Code) wrote the code, the tests and these docs. The author decides what the app does
@@ -136,12 +136,13 @@ actions check in/out and next task (switches task when checked in).
 
 ## Import from Android
 
-Settings → Import from Android: copy the *Time Recording* backup `timerec.db.gz` to
+Settings → Import from Android imports from *Time Recording - Timesheet App* for Android by
+DynamicG (`com.dynamicg.timerecording`). Make a backup in that app, copy `timerec.db.gz` to
 `~/Documents`, pick it, check the preview, import. Tasks, lines, day notes, templates,
 vacation per year and (optionally) targets, break rules and the flexitime carryover come over;
 days that already have lines here are left alone. One undo step removes the import again.
 Tasks keep Android's rules (Settings → Tasks): share that counts as work (on call = 0 %),
-no target (public holiday) and uses vacation.
+no target (public holiday) and uses vacation. This app is not affiliated with DynamicG.
 
 **What was checked, and what was not**
 - On the phone: importing `timerec.db.gz`; balance and vacation matched the Android app.

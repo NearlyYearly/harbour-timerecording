@@ -95,7 +95,8 @@ What it does:
 - Day notes for vacation, sickness, public holidays and comp time.
 - Week and month views, flexitime balance, totals per task.
 - Vacation per year: own days and carryover for each year, history of past years.
-- Import from Time Recording for Android (its backup file timerec.db.gz).
+- Import from Time Recording - Timesheet App for Android by DynamicG (its backup file
+  timerec.db.gz). Not affiliated with DynamicG.
 - Day templates for your usual day.
 - Reminders: still checked in, target reached, break time, not checked in yet.
 - JSON backups, also automatic.

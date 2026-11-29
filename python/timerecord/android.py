@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Import from *Time Recording* for Android (dynamicg): its database backup `timerec.db(.gz)`.
+"""Import from *Time Recording - Timesheet App* for Android by DynamicG
+(`com.dynamicg.timerecording`): its database backup `timerec.db(.gz)`.
 
 The backup is the app's own SQLite database. What is used:
 
@@ -55,11 +56,11 @@ def _open(path):
     except sqlite3.DatabaseError:
         conn.close()
         _remove(tmp)
-        raise ValueError("not a Time Recording backup")
+        raise ValueError("not a Time Recording - Timesheet App backup")
     if not {"T_STAMP_3", "T_CATEGORY_1"} <= names:
         conn.close()
         _remove(tmp)
-        raise ValueError("not a Time Recording backup")
+        raise ValueError("not a Time Recording - Timesheet App backup")
     return conn, names, tmp
 
 

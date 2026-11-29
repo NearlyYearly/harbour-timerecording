@@ -2,7 +2,8 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
 
-// Lists Time Recording (Android) backups in Documents; tapping one opens the preview.
+// Lists backups of Time Recording - Timesheet App (DynamicG, Android) in Documents; tapping one
+// opens the preview.
 Page {
     id: page
 
@@ -40,8 +41,8 @@ Page {
                 wrapMode: Text.Wrap
                 font.pixelSize: Theme.fontSizeSmall
                 color: Theme.secondaryHighlightColor
-                //% "In Time Recording on Android, make a backup and copy the file (timerec.db.gz) to Documents on this phone."
-                text: qsTrId("timerecord-import-in-time-recording-on-android-make")
+                //% "This imports from Time Recording - Timesheet App by DynamicG for Android (com.dynamicg.timerecording). In that app, make a backup and copy the file (timerec.db.gz) to Documents on this phone."
+                text: qsTrId("timerecord-import-imports-from-time-recording-timesheet")
             }
 
             //% "Backups in Documents"

@@ -97,6 +97,8 @@ Python {
             "no days selected": qsTrId("timerecord-error-no-days"),
             //% "This is not a Time Recording backup."
             "not a Time Recording backup": qsTrId("timerecord-error-not-backup"),
+            //% "This is not a backup of Time Recording - Timesheet App (DynamicG, Android)."
+            "not a Time Recording - Timesheet App backup": qsTrId("timerecord-error-not-android-backup"),
             //% "The task name is empty."
             "task name is empty": qsTrId("timerecord-error-task-name-empty"),
             //% "The template name is empty."
