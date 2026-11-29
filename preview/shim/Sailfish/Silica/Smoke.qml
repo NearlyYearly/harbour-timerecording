@@ -300,6 +300,16 @@ Item {
             },
             page("18b-reminders", "RemindersPage.qml"),
             function() {
+                // The end of the Reminders page: the note on the optional background add-on.
+                var p = pageStack.push(pages + "RemindersPage.qml")
+                later(function() {
+                    var f = find(p, function(o) { return o.contentY !== undefined && o.contentHeight !== undefined })
+                    f.contentY = Math.max(0, f.contentHeight - f.height)
+                    console.log("SMOKE reminders addon=" + p.addon)
+                    later(function() { shot("18d-reminders-addon", function() { pageStack.pop(); later(run, 300) }) }, 300)
+                })
+            },
+            function() {
                 // Make today's target tiny so "target reached" is due, check every 30 s.
                 var key = "target." + ["sun", "mon", "tue", "wed", "thu", "fri", "sat"][new Date().getDay()]
                 backend.mutate("set_setting", [key, 60])

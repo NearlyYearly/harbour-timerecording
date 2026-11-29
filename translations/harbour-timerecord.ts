@@ -894,10 +894,6 @@
         <source>Reminders</source>
         <translation type="unfinished"></translation>
     </message>
-    <message id="timerecord-reminders-notifications-while-the-app-is-running">
-        <source>Notifications while the app is running, also in the background or on the cover. Closing the app stops them.</source>
-        <translation type="unfinished"></translation>
-    </message>
     <message id="timerecord-reminders-check-every">
         <source>Check every</source>
         <translation type="unfinished"></translation>
@@ -1764,6 +1760,22 @@
     </message>
     <message id="timerecord-days-clearing-day-notes">
         <source>Clearing day notes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-reminders-notifications-while-the-app-is-open">
+        <source>Notifications while the app is running, also in the background or on the cover.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-reminders-with-the-app-closed">
+        <source>With the app closed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-reminders-background-add-on-installed">
+        <source>The background add-on is installed: reminders also come when the app is closed, and after the phone restarts.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-reminders-background-add-on-optional">
+        <source>Closing the app stops the reminders. The optional add-on package harbour-timerecord-background keeps them coming when the app is closed and after the phone restarts. It is only needed for that; the app works fully without it. It is a separate RPM next to the app&apos;s on the release page.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

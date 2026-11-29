@@ -339,6 +339,13 @@ def test_data_is_private(tmp_path, clock):
         assert stat.S_IMODE((folder / "timerecord.sqlite").stat().st_mode) == 0o600
 
 
+def test_background_addon_is_found_by_its_folder(tmp_path, monkeypatch):
+    monkeypatch.setattr(api, "BACKGROUND_DIR", str(tmp_path / "background"))
+    assert api.background_addon() == {"installed": False}
+    (tmp_path / "background").mkdir()
+    assert api.background_addon() == {"installed": True}
+
+
 def test_api_flow(tmp_path, clock):
     api._app = api.App(str(tmp_path / "data"), str(tmp_path / "docs"), clock)
     st = api.punch(1)

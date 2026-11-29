@@ -468,12 +468,47 @@ Template:
   drawn only as markers with Theme opacities, never as text, and picked with Silica's
   `ColorPickerDialog`; a light ambience is still to be checked on the phone.
 
+### D-037 — Reminders with the app closed: an optional background add-on
+- **Date:** 2026-11-29 · **Status:** Proposed; built after the phone checks below
+- **Context:** Reminders only run while the app is open (D-014, Q3). sailfish-rag measured a
+  way on the owner's phone model and release (`app_development.json`, `background_standin`,
+  confirmed 2026-11-11, Jolla Phone 2026, 5.2.0.22): the app quits as usual and a systemd user
+  unit starts a windowless copy (`QT_QPA_PLATFORM=minimal`, a plain QQmlEngine,
+  Nemo.KeepAlive and Nemo.Notifications) that holds the session-bus name. Keeping the app
+  alive with a hidden window crashes the home screen there (`lipstick_window_teardown_crash`).
+  The measured case was a native app; this one has no program of its own (`sailfish-qml`
+  always loads the full app with a window), so the windowless mode needs a small program. The
+  owner chose to keep the app `noarch` and ship that program as an optional add-on.
+- **Decision (design):**
+  - Package `harbour-timerecord-background` (aarch64, requires the app of the same version):
+    `/usr/bin/harbour-timerecord`, a small C++ program that sets `QT_QPA_PLATFORM=minimal`
+    and loads `/usr/share/harbour-timerecord/background/Background.qml` in a plain QQmlEngine;
+    that QML (the existing Python reminder logic and `Reminders.qml` texts); and a systemd user
+    unit running it through `sailjail -p harbour-timerecord.desktop`, started with the user
+    session. The program is named like the app because the sandbox shows only the app's own
+    program (`--private-bin`, per sailfish-rag; to be confirmed for a `sailfish-qml` app).
+  - One copy touches the data at a time; the bus name `org.timerecord.harbour-timerecord` is
+    the lock. The stand-in owns it while the app is closed. At start the app asks the stand-in
+    to release it and then takes it; when the app quits, the stand-in takes it again (it waits
+    for the name to be free). A notification tap reaches the stand-in, which releases the name
+    and calls `activate` again, so D-Bus starts the app through the existing service file.
+  - The app needs no new permission (no StartUnit), so the add-on is self-contained:
+    removing it brings back today's behaviour. The Reminders page says whether it is
+    installed and what it is for.
+- **Checks on the phone before building:** which programs the app's sandbox allows; that a
+  sandboxed process can start the app by D-Bus activation of its own name; how a package
+  starts a user unit after installing (`systemctl-user`); the memory of an idle stand-in.
+- **Consequences:** Two files per release (the `noarch` app and the `aarch64` add-on); a C++
+  build in the SDK. The stand-in stays running, waiting, while the app is open. A windowless
+  process reports itself as active (`windowless_app_state`), so it must not rely on
+  `Qt.application.state`. `timed` / Nemo.Alarms stays the fallback if a check fails.
+
 ## Open questions
 
 | # | Question | When |
 |---|----------|------|
 | Q1 | ~~A sample *Time Recording* backup for the importer~~ — received, see D-025 | P4 |
 | Q2 | ~~License~~ — GPL-3.0-or-later (D-023) | P7 |
-| Q3 | Reminders with the app closed: accept the limit or use `Nemo.Alarms` (Clock app entries)? | after P5 |
+| Q3 | ~~Reminders with the app closed~~ — an optional background add-on (D-037, proposed); `Nemo.Alarms` the fallback | D-037 |
 | Q4 | German translation for v1? | P6 |
 | Q5 | ~~Android import: limit the unpacked size of a `.gz`?~~ — a fixed 100 MB guard (D-036) | D-036 |

@@ -129,6 +129,17 @@ New tasks go in the phase they belong to.
 - [ ] Changelog (`%changelog` in the spec)
 - [x] About page in Settings: version, license, source code link (D-035)
 
+## P8 — Reminders with the app closed (optional add-on, D-037)
+
+- [x] Reminders page: what the add-on is for, that it is optional, whether it is installed
+- [ ] Phone checks: programs the sandbox allows, D-Bus activation from the sandbox,
+      `systemctl-user`, memory of an idle stand-in
+- [ ] `/usr/bin/harbour-timerecord`: windowless QQmlEngine (`QT_QPA_PLATFORM=minimal`)
+- [ ] `Background.qml`: reminder loop (Nemo.KeepAlive), notifications, bus-name handover
+- [ ] App: ask the stand-in to release the bus name at start, then take it
+- [ ] Packaging: `aarch64` subpackage in the spec, systemd user unit, start with the session
+- [ ] Release: two files in the packages table; README and PUBLISH.md
+
 ## P7 — Publish
 
 See [`PUBLISH.md`](PUBLISH.md).
@@ -141,7 +152,6 @@ See [`PUBLISH.md`](PUBLISH.md).
 
 ## Backlog
 
-- [ ] Reminders with the app closed via `Nemo.Alarms` / `timed` (Q3)
 - [ ] Weekly timesheet export: a "this week" preset on the CSV export page; the CSV code and
       the month range exist, so it is a few lines
 - [ ] Per-task and yearly statistics: a yearly rollup page from the monthly task totals and

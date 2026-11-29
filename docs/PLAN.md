@@ -64,7 +64,8 @@ Sailfish OS. They need to:
 ### Backlog (not now)
 
 - German translation (UI strings use `qsTrId`; `translations/` is wired up, D-031).
-- Reminders with the app closed via `Nemo.Alarms` / `timed` (D-014).
+- Reminders with the app closed: an optional background add-on (D-037, in progress);
+  `Nemo.Alarms` / `timed` the fallback (D-014).
 - Weekly timesheet export: a "this week" preset on the CSV export page (D-028).
 - Per-task and yearly statistics: a yearly rollup page from the monthly task totals and
   flexitime.
