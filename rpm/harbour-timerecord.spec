@@ -57,3 +57,29 @@ fi
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/dbus-1/services/org.timerecord.%{name}.service
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
+
+%changelog
+* Sun Nov 29 2026 NearlyYearly - 0.10.0-1
+- Optional add-on harbour-timerecord-background: reminders with the app closed
+  and after a restart of the phone
+- German translation
+- Select several lines and delete them at once
+- The year at a glance; the CSV export of a week
+- The cover shows the next task before it switches to it
+- About page; the export is the CSV export everywhere, its file
+  timerecord-<YYYY-MM>.csv
+- Restoring a backup and the Android import check what they bring in; the data
+  can only be read by its owner
+
+* Thu Nov 26 2026 NearlyYearly - 0.9.0-1
+- Export of one or several months as a CSV, with business trips and on-call
+  standby
+- Check in at a later time
+- Menus with at most four items; Undo above the day's lines
+- Texts are translatable
+
+* Sat Oct 17 2026 NearlyYearly - 0.8.3-1
+- First release on GitHub: check in and out with tasks, day notes and day
+  types, automatic breaks, rounding, undo and redo, week and month views,
+  flexitime, vacation per year, templates and several days at once, reminders
+  while the app runs, the cover, backups, import from Time Recording (Android)

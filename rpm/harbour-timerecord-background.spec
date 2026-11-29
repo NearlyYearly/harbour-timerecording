@@ -65,3 +65,8 @@ systemctl-user daemon-reload >/dev/null 2>&1 || :
 %config %{_sysconfdir}/sailjail/permissions/harbour-timerecord-background.profile
 %{_prefix}/lib/systemd/user/harbour-timerecord-background.service
 %{_prefix}/lib/systemd/user/post-user-session.target.wants/harbour-timerecord-background.service
+
+%changelog
+* Sun Nov 29 2026 NearlyYearly - 0.10.0-1
+- First release: the reminders of Time Recording with the app closed and after
+  a restart of the phone
