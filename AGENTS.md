@@ -103,13 +103,14 @@ tests/                       # pytest, incl. the QML token, Qt 5.6 and translati
 translations/                # id-based catalogues (.ts); harbour-timerecord.ts = English
 preview/                     # desktop preview: shim/ (Silica + Nemo stand-ins), tests/, smoke
 .github/workflows/ci.yml     # CI: tests and both RPMs on push/PR (D-027, D-041)
+.github/workflows/release.yml # a tag vX.Y.Z: build, attest, publish the release (D-042)
 dbus/                        # D-Bus service file (notification tap starts the app)
 docker/                      # Dockerfiles, the SDK build script, its CI override
 rpm/                         # .spec of the app (noarch) and of the background add-on (aarch64)
 icons/                       # launcher icons (rendered from the SVG)
 harbour-timerecord.desktop   # launcher + [X-Sailjail] permissions
 deploy.sh                    # copy + install the RPM on the phone (run by the phone's owner)
-release.sh                   # test, build, tag and upload a GitHub Release (run by the owner)
+release.sh                   # check, tag and push; GitHub publishes the release (run by the owner)
 docs/                        # plan, todo, decisions, platform notes, build, publish,
                              # releases/<version>.md (release notes, PUBLISH.md)
 ```

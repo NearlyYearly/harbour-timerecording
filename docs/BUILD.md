@@ -66,13 +66,23 @@ push to `main` and every pull request; the screenshots and the smoke log are kep
 docker compose -f docker-compose.yml -f docker/compose.ci.yml run --rm -e RELEASE=0.ci1.gabc1234 build
 ```
 
-A release is built locally and uploaded:
+A release is built and published on GitHub (D-042); `release.sh` only checks and tags:
 
 ```sh
 ./release.sh          # main clean and pushed, tag v<spec version> new, release notes in
-                      # docs/releases/<version>.md; tests, build, asks, then tags, pushes
-                      # the tag and creates the GitHub Release with the RPM (gh)
+                      # docs/releases/<version>.md, CI passed on this commit; asks, pushes
+                      # the tag, then follows the release run (gh)
 ./release.sh --notes  # prints the release notes and stops
+```
+
+The tag starts `.github/workflows/release.yml`: it checks the tag, that its commit is on
+`main` and passed CI, and the notes; builds both RPMs with Release 1; writes `SHA256SUMS`;
+attests the RPMs; and publishes the release. A failed run can be repeated for the tag from the
+Actions page (*Release*, *Run workflow*, tag `vX.Y.Z`). Checking a downloaded file:
+
+```sh
+sha256sum -c SHA256SUMS
+gh attestation verify harbour-timerecord-<version>-1.noarch.rpm -R NearlyYearly/harbour-timerecording
 ```
 
 ## Testing on the phone

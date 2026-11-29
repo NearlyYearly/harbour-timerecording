@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# A release (D-042): ./release.sh pushes the tag vX.Y.Z; this builds both RPMs with Release 1 in
+# the Sailfish SDK, attests where they came from and publishes them with SHA256SUMS as the
+# GitHub Release of that tag, a normal release (D-033). The notes are ./release.sh --notes.
+# A failed run can be repeated for the tag by hand (Run workflow, tag vX.Y.Z).
+# Actions are pinned by commit; the comment names the release.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to build and publish again, e.g. v0.10.0
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write      # the release and its files
+      actions: read        # the CI result of the tagged commit
+      id-token: write      # identity for the build provenance attestation...
+      attestations: write  # ...and storing it
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check the tag, its commit and the release notes
+        run: |
+          [[ $TAG =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "not a release tag: $TAG"; exit 1; }
+          version=$(sed -n 's/^Version:[[:space:]]*//p' rpm/harbour-timerecord.spec)
+          [ "$TAG" = "v$version" ] || { echo "$TAG does not match the spec version $version"; exit 1; }
+          sha=$(git rev-parse HEAD)
+          git merge-base --is-ancestor "$sha" origin/main || { echo "$TAG is not on main"; exit 1; }
+          ci=$(gh run list --workflow ci.yml --commit "$sha" --json status,conclusion \
+               --jq '[.[] | select(.status == "completed" and .conclusion == "success")] | length')
+          [ "$ci" -gt 0 ] || { echo "CI has not passed on $sha"; exit 1; }
+          ./release.sh --notes > "$RUNNER_TEMP/notes.md"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      # The SDK image is about 12 GB unpacked (D-027); drop toolchains this job does not use.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - name: Build both RPMs in the Sailfish SDK (Release 1)
+        run: |
+          env UID="$(id -u)" GID="$(id -g)" docker compose -f docker-compose.yml -f docker/compose.ci.yml \
+            run --rm build
+          mkdir dist
+          cp "RPMS/harbour-timerecord-$VERSION-1.noarch.rpm" \
+             "RPMS/harbour-timerecord-background-$VERSION-1.aarch64.rpm" dist/
+          (cd dist && sha256sum -- *.rpm > SHA256SUMS && cat SHA256SUMS)
+      # Signed statement that these files were built from this tag by this workflow:
+      # gh attestation verify <file> -R NearlyYearly/harbour-timerecording
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*.rpm
+      - name: Publish the release
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+              gh release upload "$TAG" dist/* --clobber
+          else
+              gh release create "$TAG" dist/* --verify-tag --title "$VERSION" \
+                  --notes-file "$RUNNER_TEMP/notes.md" --generate-notes
+          fi
+          gh release view "$TAG" --json url --jq .url

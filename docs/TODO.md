@@ -164,9 +164,8 @@ See [`PUBLISH.md`](PUBLISH.md).
       (D-041; first run 2026-11-29: 0.10.0-0.ci8.g91bac63, 2 min 39 s)
 - [ ] Releases from CI: the uploaded RPMs built on GitHub, with `SHA256SUMS` and a build
       provenance attestation (`gh attestation verify <rpm> -R NearlyYearly/harbour-timerecording`).
-      Revisits D-027 (releases built locally); posthoorn's version from Conventional Commits
-      (semantic-release) does not fit this repo's commit style or the owner's `Tested:` line
-      (D-033), so decide how versions and notes are set
+      `release.sh` checks and pushes the tag; the version and notes stay the owner's (D-042).
+      Ticked once 0.10.0 is published this way
 
 ## Backlog
 

@@ -16,9 +16,10 @@ version.
 ## Release notes
 
 Each release has `docs/releases/<version>.md`, committed before the release: a line saying who
-tested on what, and the known quirks with the trade-off behind each. `release.sh` refuses to
-run without it and puts it into the GitHub release between a packages table it writes itself
-and the README's statement on unreviewed code; GitHub's generated list of changes follows.
+tested on what, and the known quirks with the trade-off behind each. `release.sh` and the
+release workflow refuse to run without it; it goes into the GitHub release between a packages
+table (with how to check the files) and the README's statement on unreviewed code; GitHub's
+generated list of changes follows.
 `./release.sh --notes` shows the result. Releases are normal releases, not pre-releases
 (D-033). Example:
 
@@ -38,9 +39,10 @@ Tested: by the author on a Jolla Phone (2026), Sailfish OS <release>, in daily u
 
 ## Build
 
-`./release.sh` tests and builds locally, then tags `vX.Y.Z` (the spec version) and uploads
-both RPMs, the app and the optional background add-on, as a GitHub Release (`BUILD.md`,
-D-027). By hand:
+`./release.sh` checks that the release is ready and CI passed on the commit, then pushes the
+tag `vX.Y.Z` (the spec version). GitHub Actions builds both RPMs, the app and the optional
+background add-on, attests them and publishes them with `SHA256SUMS` as the GitHub Release
+(`BUILD.md`, D-042). The same build by hand:
 
 ```sh
 docker compose run --rm test && docker compose run --rm qmltest && docker compose run --rm smoke

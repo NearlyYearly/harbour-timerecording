@@ -292,6 +292,8 @@ Template:
   Release with the local `gh`.
 - **Consequences:** No SDK on GitHub, no write token in CI. A release is exactly the RPM that
   was tested on the workstation. CI never talks to a phone; no user data enters the repository.
+- **Superseded in part (2026-11-29):** CI builds the RPMs too (D-041), and releases are built
+  and published on GitHub (D-042).
 
 ### D-028 — CSV export
 
@@ -604,6 +606,30 @@ Template:
 - **Consequences:** A pull request's packages can be installed as they are. Each run pulls the
   SDK image (minutes). A release is still not the CI artifact; uploading CI-built packages with
   a build provenance attestation is a later step (`TODO.md`, P7).
+
+### D-042 — Releases built and published on GitHub
+- **Date:** 2026-11-29 · **Status:** Accepted; supersedes the release part of D-027
+- **Context:** The owner asked for the RPMs to reach the release page automatically. CI already
+  builds both packages (D-041). posthoorn's release takes its version from Conventional
+  Commits (semantic-release), which fits neither this repo's commit style nor the owner's
+  `Tested:` line (D-033).
+- **Decision:** The owner still decides: `./release.sh` keeps its checks (main clean and
+  pushed, tag new, `docs/releases/<version>.md` with a `Tested:` line and known quirks, the
+  README's file names), then checks that CI passed on that exact commit instead of running the
+  tests itself, asks, and pushes the tag `v<spec version>`; it then follows the release run to
+  its end. The tag starts `.github/workflows/release.yml`: it checks again (tag matches the
+  spec, its commit is on `main`, CI passed on it, the notes), builds both RPMs with Release 1
+  through the same `build` service as CI, writes `SHA256SUMS`, attests the RPMs' provenance
+  (`actions/attest-build-provenance`, pinned by commit) and publishes a normal release with
+  `./release.sh --notes` as its notes and GitHub's list of changes. Only this job has write
+  permissions (contents, attestations, an id token), and only on a tag. A failed run can be
+  repeated for the tag by hand (`workflow_dispatch`); it replaces the files of an existing
+  release.
+- **Consequences:** No local build or upload; the released files are built from the tagged
+  commit on GitHub, and anyone can check them (`sha256sum -c SHA256SUMS`,
+  `gh attestation verify <file> -R NearlyYearly/harbour-timerecording`). The tested test build
+  and the release are two builds of the same sources, as before. CI now holds a write token for
+  releases, limited to tag pushes, which only the owner makes.
 
 ## Open questions
 
