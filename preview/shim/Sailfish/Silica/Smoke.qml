@@ -219,7 +219,19 @@ Item {
                             var noted = p.days.filter(function(x) { return x.note && x.note.text === "Trip" }).length
                             console.log("SMOKE days noted=" + noted)
                             shot("08b-edit-days", function() {
-                                backend.mutate("undo", [], function() { pageStack.pop(); later(run, 300) })
+                                // Clearing counts down first (remorse), then one undo brings the notes back.
+                                p.clearNotes()
+                                later(function() {
+                                    shot("08b2-clear-notes-remorse", function() {
+                                        later(function() {
+                                            var left = p.days.filter(function(x) { return x.note && x.note.text === "Trip" }).length
+                                            console.log("SMOKE days cleared, notes left=" + left)
+                                            backend.mutate("undo", [], function() {
+                                                backend.mutate("undo", [], function() { pageStack.pop(); later(run, 300) })
+                                            })
+                                        }, 5800)
+                                    })
+                                }, 300)
                             })
                         })
                     })

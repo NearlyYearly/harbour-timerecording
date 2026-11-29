@@ -1762,5 +1762,9 @@
         <source>This backup is larger than 100 MB unpacked, far more than a real one; it was not read.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message id="timerecord-days-clearing-day-notes">
+        <source>Clearing day notes</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 </TS>

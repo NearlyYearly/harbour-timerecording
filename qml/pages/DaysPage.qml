@@ -82,6 +82,20 @@ Page {
         onDataChanged: page.reload(false)
     }
 
+    RemorsePopup { id: remorse }
+
+    // Clearing is one undo step but can reach many days, so it counts down like a delete. The
+    // page may be closed meanwhile: the callback only uses local copies.
+    function clearNotes() {
+        var bridge = backend, dates = page.dates.slice(), n = dates.length
+        //% "Day notes cleared on %n day(s)"
+        var done = qsTrId("timerecord-days-day-notes-cleared-on-day-s", n)
+        //% "Clearing day notes"
+        remorse.execute(qsTrId("timerecord-days-clearing-day-notes"), function() {
+            bridge.mutate("set_day_notes", [dates, -1, ""], function() { bridge.notice(done) })
+        })
+    }
+
     SilicaListView {
         id: list
         anchors.fill: parent
@@ -96,13 +110,7 @@ Page {
                 enabled: page.dates.length > 0
                 //% "Clear day notes"
                 text: qsTrId("timerecord-days-clear-day-notes")
-                onClicked: {
-                    var n = page.dates.length
-                    backend.mutate("set_day_notes", [page.dates, -1, ""], function() {
-                        //% "Day notes cleared on %n day(s)"
-                        backend.notice(qsTrId("timerecord-days-day-notes-cleared-on-day-s", n))
-                    })
-                }
+                onClicked: page.clearNotes()
             }
             MenuItem {
                 enabled: page.dates.length > 0
