@@ -223,6 +223,10 @@ def test_settings_validation(conn):
         settings.set(conn, "break.count_gaps", 1)
     settings.set(conn, "target.mon", 420.0)
     assert settings.get(conn, "target.mon") == 420
+    for key, value in [("break.rules", [1]), ("break.rules", [{"after_min": 360, "break_min": 30, "at": 5}]),
+                       ("remind.interval_sec", 1), ("remind.interval_sec", -30)]:
+        with pytest.raises(ValueError):
+            settings.set(conn, key, value)
 
 
 def test_backup_round_trip(conn, store, tmp_path, clock):
@@ -248,6 +252,59 @@ def test_restore_rejects_foreign_file(conn, tmp_path):
     p.write_text(json.dumps({"format": "other"}))
     with pytest.raises(ValueError):
         backup.restore(conn, str(p))
+
+
+def test_restore_checks_setting_values(conn, store, tmp_path):
+    # An edited or damaged backup must not plant values that break later reads and writes:
+    # each setting passes settings.set or keeps its default.
+    settings.set(conn, "target.tue", 300)
+    data = backup.dump(conn)
+    data["tables"]["settings"] += [
+        {"key": "target.mon", "value": json.dumps("eight")},
+        {"key": "undo.depth", "value": json.dumps("x")},
+        {"key": "break.rules", "value": json.dumps([1])},
+        {"key": "remind.interval_sec", "value": json.dumps(1)},
+        {"key": "target.wed", "value": "not json"},
+        {"key": "holiday.entitlement", "value": json.dumps("lots")},
+        {"key": "gone.setting", "value": "1"},
+    ]
+    path = tmp_path / "edited.json"
+    path.write_text(json.dumps(data))
+    backup.restore(conn, str(path))
+    values = settings.get_all(conn)
+    assert values["target.tue"] == 300
+    for key in ("target.mon", "undo.depth", "break.rules", "remind.interval_sec", "target.wed"):
+        assert values[key] == settings.DEFAULTS[key], key
+    assert conn.execute("SELECT COUNT(*) FROM settings WHERE key LIKE 'holiday.%' OR key = 'gone.setting'"
+                        ).fetchone()[0] == 0
+    store.add_stamp({"check_in": "2026-10-05T07:00", "check_out": "2026-10-05T07:45", "task_id": 1})
+    assert calc.month_summary(conn, 2026, 10, store.now())["totals"]["net_min"] == 45
+
+
+def test_restore_refuses_damaged_data_and_keeps_the_old(conn, store, tmp_path):
+    store.add_stamp({"check_in": "2026-10-01T08:00", "check_out": "2026-10-01T12:00", "task_id": 1})
+    before = lines(conn)
+    for table, change in [("tasks", {"work_factor": "x"}), ("templates", {"lines": "not json"})]:
+        data = backup.dump(conn)
+        data["tables"]["templates"] = [{"id": 1, "name": "T", "lines": "[]"}]
+        data["tables"][table][0].update(change)
+        path = tmp_path / ("damaged-%s.json" % table)
+        path.write_text(json.dumps(data))
+        with pytest.raises(ValueError, match="^the backup is damaged$"):
+            backup.restore(conn, str(path), store.now())
+        assert lines(conn) == before
+        assert conn.execute("SELECT work_factor FROM tasks WHERE id = 1").fetchone()[0] == 1
+        assert conn.execute("SELECT COUNT(*) FROM templates").fetchone()[0] == 0
+
+
+def test_restore_takes_only_the_tables_own_columns(conn, store, tmp_path):
+    store.add_stamp({"check_in": "2026-10-01T08:00", "check_out": "2026-10-01T12:00", "task_id": 1})
+    data = backup.dump(conn)
+    data["tables"]["stamps"][0]["comment) VALUES (1); --"] = "x"
+    path = tmp_path / "columns.json"
+    path.write_text(json.dumps(data))
+    backup.restore(conn, str(path), store.now())
+    assert [l["check_in"] for l in lines(conn)] == ["2026-10-01T08:00"]
 
 
 def test_auto_backup_interval_and_prune(conn, tmp_path, clock):

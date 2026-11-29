@@ -79,8 +79,12 @@ Python {
             "another line is already running": qsTrId("timerecord-error-line-running"),
             //% "The backup was made by a newer version of the app."
             "backup was made by a newer app version": qsTrId("timerecord-error-backup-newer"),
+            //% "The backup is damaged or was edited; nothing was changed."
+            "the backup is damaged": qsTrId("timerecord-error-backup-damaged"),
             //% "A break rule needs the hours worked and a break length."
             "break rule needs after_min >= 0 and break_min > 0": qsTrId("timerecord-error-break-rule"),
+            //% "A break rule is not in the expected form."
+            "break rule must be {after_min, break_min, at}": qsTrId("timerecord-error-break-rule-form"),
             //% "The check-in time is missing."
             "check-in time missing": qsTrId("timerecord-error-check-in-missing"),
             //% "The check-out is before the check-in."

@@ -5,7 +5,7 @@ import glob
 import json
 import os
 
-from . import db, settings
+from . import calc, db, settings
 
 FORMAT = "harbour-timerecord-backup"
 PREFIX = "timerecord-backup-"
@@ -33,16 +33,23 @@ def export(conn, directory, now, prefix=PREFIX):
 
 def load(path):
     with open(path, encoding="utf-8") as f:
-        data = json.load(f)
-    if data.get("format") != FORMAT:
+        try:
+            data = json.load(f)
+        except ValueError:
+            raise ValueError("not a Time Recording backup")
+    if not isinstance(data, dict) or data.get("format") != FORMAT:
         raise ValueError("not a Time Recording backup")
     if data.get("schema_version", 0) > db.SCHEMA_VERSION:
         raise ValueError("backup was made by a newer app version")
     return data
 
 
-def restore(conn, path):
-    """Replace all data with the backup content. Clears the undo history."""
+def restore(conn, path, now=None):
+    """Replace all data with the backup content. Clears the undo history.
+
+    The restored data is read the way the app reads it before it is committed (D-036); a
+    backup that cannot be read is refused as damaged and the data from before stays.
+    """
     data = load(path)
     conn.commit()
     try:
@@ -51,24 +58,67 @@ def restore(conn, path):
             conn.execute("DELETE FROM %s" % table)
         conn.execute("DELETE FROM undo_log")
         for table in db.TABLES:
+            # Column names come from the file: only the table's own go into the statement.
+            columns = {r[1] for r in conn.execute("PRAGMA table_info(%s)" % table)}
             for row in data["tables"].get(table, []):
                 if table == "settings":
-                    # Export settings of backups before schema v5 get their v5 names (D-034).
-                    row = dict(row, key=db.csv_export_key(row["key"]))
-                    if row["key"] not in settings.DEFAULTS and not row["key"].startswith("holiday."):
-                        continue  # setting from another version that no longer exists
-                names = list(row)
+                    _restore_setting(conn, row)
+                    continue
+                names = [n for n in row if n in columns]
                 conn.execute("INSERT INTO %s (%s) VALUES (%s)" % (
                     table, ", ".join(names), ", ".join("?" * len(names))), [row[n] for n in names])
         # Backups before schema v4 keep vacation in settings.
         db.holiday_settings_to_years(conn)
+        _check(conn, now or dt.datetime.now())
         conn.commit()
-    except Exception:
+    except Exception as e:
         conn.rollback()
-        raise
+        raise ValueError("the backup is damaged") from e
     finally:
         conn.execute("PRAGMA foreign_keys = ON")
     return sum(len(v) for v in data["tables"].values())
+
+
+def _check(conn, now):
+    """Read the restored data as the app does: every day from the first recorded line to
+    today, the flexitime balance, vacation and templates. Raises if any of it fails."""
+    values = settings.get_all(conn)
+    today = now.date().isoformat()
+    first, last = conn.execute(
+        "SELECT MIN(substr(check_in, 1, 10)), MAX(substr(check_in, 1, 10)) FROM stamps").fetchone()
+    calc.days(conn, min(first or today, today), max(last or today, today), now, values)
+    calc.balance(conn, today, now, values)
+    calc.vacation_years(conn, now, values)
+    for (lines,) in conn.execute("SELECT lines FROM templates"):
+        json.loads(lines)
+
+
+def _number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def _restore_setting(conn, row):
+    """One setting from a backup, checked by settings.set like a change in the UI.
+
+    A setting this version does not know, or a value it would not accept, keeps its default,
+    so a damaged or edited backup cannot plant values that break later reads and writes.
+    Export settings from before schema v5 get their v5 names (D-034); the vacation settings
+    from before schema v4 go in as they are when well-formed, for holiday_settings_to_years.
+    """
+    key = db.csv_export_key(row["key"])
+    try:
+        value = json.loads(row["value"])
+    except (TypeError, ValueError):
+        return
+    if key in ("holiday.entitlement", "holiday.carryover"):
+        if _number(value) if key == "holiday.entitlement" else (
+                isinstance(value, dict) and all(str(k).isdigit() and _number(v) for k, v in value.items())):
+            conn.execute("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)", (key, json.dumps(value)))
+        return
+    try:
+        settings.set(conn, key, value)
+    except (KeyError, TypeError, ValueError):
+        pass
 
 
 def list_backups(directory):

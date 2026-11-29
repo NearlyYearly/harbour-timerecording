@@ -341,7 +341,7 @@ def list_backups():
 def restore_backup(path):
     a = _a()
     backup.export(a.conn, a.docs_dir, a.now(), "timerecord-before-restore-")
-    return backup.restore(a.conn, path)
+    return backup.restore(a.conn, path, a.now())
 
 
 def android_backups():

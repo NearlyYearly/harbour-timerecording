@@ -1746,5 +1746,13 @@
         <source>Months as CSV, types per task, business trip, on call</source>
         <translation type="unfinished"></translation>
     </message>
+    <message id="timerecord-error-backup-damaged">
+        <source>The backup is damaged or was edited; nothing was changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-error-break-rule-form">
+        <source>A break rule is not in the expected form.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 </TS>

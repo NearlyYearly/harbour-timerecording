@@ -48,7 +48,7 @@ DEFAULTS = {
     "punch.debounce_sec": 10,
     # Reminders (notifications while the app runs, also in the background/on the cover).
     "remind.enabled": True,
-    "remind.interval_sec": 150,          # how often to check: 30, 150, 300 or 600
+    "remind.interval_sec": 150,          # how often to check: one of REMIND_INTERVALS
     "remind.checkout_after_min": 600,    # still checked in after this long (0 = off)
     "remind.target_reached": True,
     "remind.checkin_time": "",           # "HH:MM" on workdays when not checked in ("" = off)
@@ -81,6 +81,11 @@ CSV_TIMES = ("export.csv_trip_start", "export.csv_trip_break_start", "export.csv
              "export.csv_trip_end", "export.csv_oncall_handover")
 
 
+# Reminder check intervals: the BackgroundJob frequencies (Nemo.KeepAlive) the Reminders page
+# offers. Anything else would wake the phone at a rate nobody chose.
+REMIND_INTERVALS = (30, 150, 300, 600)
+
+
 def get(conn, key):
     row = conn.execute("SELECT value FROM settings WHERE key = ?", (key,)).fetchone()
     if row is None:
@@ -107,6 +112,8 @@ def set(conn, key, value):
         raise ValueError("setting %r expects %s" % (key, expected.__name__))
     if key == "break.rules":
         value = [_rule(r) for r in value]
+    if key == "remind.interval_sec" and value not in REMIND_INTERVALS:
+        raise ValueError("reminder interval must be one of %s seconds" % (REMIND_INTERVALS,))
     if key in ("remind.checkin_time", "break.fixed_time") and value \
             or key in CSV_TIMES:
         value = _hhmm(value)
@@ -125,6 +132,8 @@ def set(conn, key, value):
 
 
 def _rule(rule):
+    if not isinstance(rule, dict) or not isinstance(rule.get("at") or "", str):
+        raise ValueError("break rule must be {after_min, break_min, at}")
     after, length, at = rule.get("after_min"), rule.get("break_min"), rule.get("at") or ""
     if isinstance(after, float) and after.is_integer():
         after = int(after)
