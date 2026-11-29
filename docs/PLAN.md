@@ -65,7 +65,9 @@ Sailfish OS. They need to:
 
 - German translation (UI strings use `qsTrId`; `translations/` is wired up, D-031).
 - Reminders with the app closed via `Nemo.Alarms` / `timed` (D-014).
-- Timesheet export (CSV/HTML) per week/month (the CSV export per month exists, D-028).
+- Weekly timesheet export: a "this week" preset on the CSV export page (D-028).
+- Per-task and yearly statistics: a yearly rollup page from the monthly task totals and
+  flexitime.
 - Harbour submission (the validator refuses the `Notifications` permission, the D-Bus service
   file and the license location; no C++ launcher needed, D-005).
 - Signed releases on OpenRepos, then Chum.

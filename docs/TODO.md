@@ -142,7 +142,10 @@ See [`PUBLISH.md`](PUBLISH.md).
 ## Backlog
 
 - [ ] Reminders with the app closed via `Nemo.Alarms` / `timed` (Q3)
-- [ ] Timesheet export (CSV/HTML) per week/month
+- [ ] Weekly timesheet export: a "this week" preset on the CSV export page; the CSV code and
+      the month range exist, so it is a few lines
+- [ ] Per-task and yearly statistics: a yearly rollup page from the monthly task totals and
+      flexitime, which the data already supports
 - [ ] Harbour: `Exec=sailfish-qml harbour-timerecord` without the path, and a way around the
       `Notifications` permission, the D-Bus service file and the license path (`PLATFORM.md`, D-005)
 - [ ] SailfishOS:Chum build
