@@ -74,7 +74,7 @@ Page {
                         //% "credits %1% of the target"
                         if (modelData.credit_factor > 0) parts.push(qsTrId("timerecord-day-type-credits-of-the-target").arg(Math.round(modelData.credit_factor * 100)))
                         //% "uses %1 vacation days"
-                        if (modelData.holiday_days > 0) parts.push(qsTrId("timerecord-day-type-uses-vacation-days").arg(modelData.holiday_days))
+                        if (modelData.holiday_days > 0) parts.push(qsTrId("timerecord-day-type-uses-vacation-days").arg(Format.days(modelData.holiday_days)))
                         return parts.join(" · ")
                     }
                 }

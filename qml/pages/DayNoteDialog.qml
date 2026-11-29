@@ -75,7 +75,7 @@ Dialog {
                     //% "credits %1% of the target"
                     if (e.credit_factor > 0) parts.push(qsTrId("timerecord-day-note-dialog-credits-of-the-target").arg(Math.round(e.credit_factor * 100)))
                     //% "uses %1 vacation days"
-                    if (e.holiday_days > 0) parts.push(qsTrId("timerecord-day-note-dialog-uses-vacation-days").arg(e.holiday_days))
+                    if (e.holiday_days > 0) parts.push(qsTrId("timerecord-day-note-dialog-uses-vacation-days").arg(Format.days(e.holiday_days)))
                     return parts.join(" · ")
                 }
                 menu: ContextMenu {

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import QtQuick 2.6
 import Sailfish.Silica 1.0
+import "../components/Format.js" as Format
 
 Page {
     id: page
@@ -76,7 +77,7 @@ Page {
                     font.pixelSize: Theme.fontSizeExtraSmall
                     color: item.highlighted ? Theme.secondaryHighlightColor : Theme.secondaryColor
                     //% "target credit %1% · vacation days %2"
-                    text: qsTrId("timerecord-note-types-target-credit-vacation-days").arg(Math.round(modelData.credit_factor * 100)).arg(modelData.holiday_days)
+                    text: qsTrId("timerecord-note-types-target-credit-vacation-days").arg(Math.round(modelData.credit_factor * 100)).arg(Format.days(modelData.holiday_days))
                 }
             }
         }

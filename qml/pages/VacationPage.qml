@@ -2,6 +2,7 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
 import "../components"
+import "../components/Format.js" as Format
 
 // Vacation per year: days, carryover, taken, planned, left. Opened from the month page pulley.
 Page {
@@ -14,10 +15,6 @@ Page {
     function load() {
         backend.run("vacation_years", [], function(y) { if (page) page.years = y })
         backend.run("get_settings", [], function(v) { if (page) page.values = v })
-    }
-
-    function number(n) {
-        return String(Math.round(n * 10) / 10)
     }
 
     function editYear(entry) {
@@ -57,7 +54,7 @@ Page {
                 horizontalAlignment: Text.AlignRight
                 font.pixelSize: Theme.fontSizeHuge
                 color: page.current && page.current.remaining < 0 ? Theme.errorColor : Theme.highlightColor
-                text: page.current ? page.number(page.current.remaining) : ""
+                text: page.current ? Format.days(page.current.remaining) : ""
             }
             Label {
                 x: Theme.horizontalPageMargin
@@ -117,9 +114,9 @@ Page {
                                                 : (item.highlighted ? Theme.secondaryHighlightColor : Theme.secondaryColor)
                     text: modelData.carryover !== 0
                           //% "%1 + %2 days"
-                          ? qsTrId("timerecord-vacation-days").arg(page.number(modelData.days)).arg(page.number(modelData.carryover))
+                          ? qsTrId("timerecord-vacation-days").arg(Format.days(modelData.days)).arg(Format.days(modelData.carryover))
                           //% "%1 days"
-                          : qsTrId("timerecord-vacation-days-2").arg(page.number(modelData.days))
+                          : qsTrId("timerecord-vacation-days-2").arg(Format.days(modelData.days))
                 }
                 Label {
                     width: parent.width
@@ -128,9 +125,9 @@ Page {
                     color: item.highlighted ? Theme.secondaryHighlightColor : Theme.secondaryColor
                     text: (modelData.planned > 0
                            //% "%1 taken · %2 planned"
-                           ? qsTrId("timerecord-vacation-taken-planned").arg(page.number(modelData.taken)).arg(page.number(modelData.planned))
+                           ? qsTrId("timerecord-vacation-taken-planned").arg(Format.days(modelData.taken)).arg(Format.days(modelData.planned))
                            //% "%1 taken"
-                           : qsTrId("timerecord-vacation-taken").arg(page.number(modelData.taken)))
+                           : qsTrId("timerecord-vacation-taken").arg(Format.days(modelData.taken)))
                           //% "no entry"
                           + (modelData.own_entry ? "" : " · " + qsTrId("timerecord-vacation-no-entry"))
                 }
@@ -140,7 +137,7 @@ Page {
                 anchors { right: parent.right; rightMargin: Theme.horizontalPageMargin; verticalCenter: parent.verticalCenter }
                 font.pixelSize: Theme.fontSizeLarge
                 color: modelData.remaining < 0 ? Theme.errorColor : Theme.highlightColor
-                text: page.number(modelData.remaining)
+                text: Format.days(modelData.remaining)
             }
         }
 

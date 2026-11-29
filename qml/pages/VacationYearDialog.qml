@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import QtQuick 2.6
 import Sailfish.Silica 1.0
+import "../components/Format.js" as Format
 
 // Add or edit one year's vacation: days and carryover, plus the days taken that year.
 Dialog {
@@ -102,7 +103,7 @@ Dialog {
                 description: {
                     var previous = dialog.find(dialog.year - 1)
                     //% "%1 days were left at the end of %2"
-                    return previous ? qsTrId("timerecord-vacation-year-dialog-days-were-left-at-the-end").arg(Math.round(previous.remaining * 10) / 10).arg(previous.year) : ""
+                    return previous ? qsTrId("timerecord-vacation-year-dialog-days-were-left-at-the-end").arg(Format.days(previous.remaining)).arg(previous.year) : ""
                 }
                 inputMethodHints: Qt.ImhFormattedNumbersOnly
                 validator: DoubleValidator { bottom: -366; top: 366; decimals: 1; notation: DoubleValidator.StandardNotation }

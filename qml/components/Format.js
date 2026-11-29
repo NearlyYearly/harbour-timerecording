@@ -10,6 +10,11 @@ function duration(min) {
     return sign + Math.floor(min / 60) + ":" + (m < 10 ? "0" : "") + m
 }
 
+// A number of days to one decimal, with the locale's decimal point ("33,5" in German).
+function days(n, locale) {
+    return String(Math.round(n * 10) / 10).replace(".", (locale || Qt.locale()).decimalPoint)
+}
+
 function signedDuration(min) {
     return (min > 0 ? "+" : "") + duration(min)
 }

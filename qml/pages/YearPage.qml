@@ -19,10 +19,6 @@ Page {
         backend.run("year", [wanted], function(s) { if (page && page.year === wanted) page.summary = s })
     }
 
-    function days(n) {
-        return String(Math.round(n * 10) / 10)
-    }
-
     onYearChanged: load()
     Component.onCompleted: load()
 
@@ -105,9 +101,9 @@ Page {
                 font.pixelSize: Theme.fontSizeExtraSmall
                 color: Theme.secondaryHighlightColor
                 //% "Vacation: %1 taken · %2 planned · %3 left"
-                text: page.summary ? qsTrId("timerecord-year-vacation").arg(page.days(page.summary.vacation.taken))
-                                                                           .arg(page.days(page.summary.vacation.planned))
-                                                                           .arg(page.days(page.summary.vacation.remaining)) : ""
+                text: page.summary ? qsTrId("timerecord-year-vacation").arg(Format.days(page.summary.vacation.taken))
+                                                                           .arg(Format.days(page.summary.vacation.planned))
+                                                                           .arg(Format.days(page.summary.vacation.remaining)) : ""
             }
 
             //% "Months"
