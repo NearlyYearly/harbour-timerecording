@@ -47,6 +47,32 @@ unless a decision in `docs/DECISIONS.md` says otherwise.
 9. **Use allowed APIs.** If a module, permission or package is not in `docs/PLATFORM.md`,
    record a decision before adding it.
 
+## Platform reference: sailfish-rag
+
+What a Sailfish OS app should use, and how it should look and behave, comes from
+[sailfish-rag](https://github.com/moWerk/sailfish-rag): in its own words, "curated SailfishOS
+and mainline-porting knowledge, kept as structured JSON so an LLM can retrieve it instead of
+guessing". Read a checkout next to this repository (`../sailfish-rag`) if there is one,
+otherwise the GitHub repository. As it asks, point at the folder that matches the task: for
+this app that is `SailfishOS/`, never `Mainline/` (the hardware below the OS).
+
+- `SailfishOS/AGENTS.md` first: the app-side working practice condensed into one file, which
+  points at the JSON for the detail.
+- `SailfishOS/design_guide.json` before adding or changing UI: the platform's design and UX
+  specification (principles, gestures, navigation, Theme as the single style source, the
+  colour signal, Jolla's porting pitfalls, Silica components, icons, ambience, Jolla's
+  Definition of Done, a refactor checklist).
+- `SailfishOS/system_icons.json`: check every theme icon name against it before writing it
+  into QML (717 names, all resolved on a 5.1.0.11 device).
+- `SailfishOS/app_development.json`: what porting a QML app actually took (Qt 5.6 gaps,
+  logging, cover, icons, store rules, sailjail permissions, notifications, store validation).
+
+Its entries carry a confidence label and the release and date they were measured on; repeat
+them when citing one, and do not treat an inferred finding as confirmed (for example opening
+links from the sandbox, `docs/PLATFORM.md`). Where it and this file differ, this file wins and
+`docs/DECISIONS.md` says why: no agent installs on or probes the phone (the only phone is the
+owner's daily phone, see *Do not*), and releases are normal releases, not pre-releases (D-033).
+
 ## Definition of done (per change)
 
 - [ ] `docker compose run --rm test` green (logic, API, token rule, Qt 5.6 rule)
@@ -56,6 +82,8 @@ unless a decision in `docs/DECISIONS.md` says otherwise.
 - [ ] `docker compose run --rm build` produces the RPM
 - [ ] New logic has a unit test in `tests/`
 - [ ] Strings use `qsTrId` + `//%`, and `translations/*.ts` is regenerated (`i18n`)
+- [ ] UI changes follow sailfish-rag's `design_guide.json`; theme icon names are in its
+      `system_icons.json`
 - [ ] No new permission, package or dependency without a `docs/DECISIONS.md` entry;
       dependencies pinned (`requirements.in` → `requirements.txt` with hashes, images by digest)
 - [ ] `docs/TODO.md` and/or `docs/DECISIONS.md` updated if scope changed
