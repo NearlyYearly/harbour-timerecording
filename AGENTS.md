@@ -70,7 +70,7 @@ this app that is `SailfishOS/`, never `Mainline/` (the hardware below the OS).
 Its entries carry a confidence label and the release and date they were measured on; repeat
 them when citing one, and do not treat an inferred finding as confirmed (for example opening
 links from the sandbox, `docs/PLATFORM.md`). Where it and this file differ, this file wins and
-`docs/DECISIONS.md` says why: no agent installs on or probes the phone (the only phone is the
+`docs/DECISIONS.md` says why: no agent installs anything on the phone (the only phone is the
 owner's daily phone, see *Do not*), and releases are normal releases, not pre-releases (D-033).
 
 ## Definition of done (per change)
@@ -201,9 +201,10 @@ sailjail -p harbour-timerecord.desktop -- /usr/bin/sailfish-qml harbour-timereco
 
 ## Escalation points
 
-- **Closed-app reminders** — reminders only run while the app runs (D-014). Reliable
-  closed-app reminders need `timed` (`Nemo.Alarms`, entries show in the Clock app): decide
-  first (Q3).
+- **Closed-app reminders** — without the optional add-on, reminders only run while the app
+  runs (D-014). The add-on (D-037) is a windowless stand-in under its own hidden desktop file
+  and sailjail profile; it and the app hand the bus name over (`BusOwner.qml`,
+  `qml/background/Handover.js`). sailjail only starts a desktop file's own `Exec`.
 - **Notification tap / sandbox** — the bus name must stay `<OrganizationName>.<ApplicationName>`
   (D-015); changing identifiers breaks data paths and updates (D-022).
 - **Harbour validation** — the validator accepts a QML-only app with
