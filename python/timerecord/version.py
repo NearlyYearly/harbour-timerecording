@@ -4,4 +4,4 @@
 Always the Version of rpm/harbour-timerecord.spec; tests/test_version.py checks it. Bump the
 spec, this file and the README together.
 """
-VERSION = "0.9.0"
+VERSION = "0.9.1"
