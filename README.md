@@ -122,8 +122,8 @@ Days come from day types and tasks that use vacation.
 - Tests: `test_breaks_and_views.py` (week summary, month totals, flexitime from the first
   recorded day) and `test_vacation.py` (years, fallback, days taken, undo, the schema
   migration, older backups).
-- Not checked on the phone: updating from 0.6.0 or older with its vacation numbers (the
-  migration is tested on the desktop only).
+- Not checked on the phone, and not planned: updating from 0.6.0 or older with its vacation
+  numbers. Only the author ever had those versions; the migration is tested on the desktop.
 
 ## Several days and templates
 

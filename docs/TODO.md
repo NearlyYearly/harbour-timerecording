@@ -122,8 +122,6 @@ New tasks go in the phase they belong to.
       add-on, 0.9.1-0.test9: the tap started the app through the D-Bus service file)
 - [x] Backup lands in `~/Documents`; restore works
 - [x] Import `timerec.db.gz` from `~/Documents`; balance and vacation match Android
-- [ ] Updating from 0.6.0 keeps the vacation numbers (schema v4 migration). Not on the daily
-      phone: 0.6.0 cannot open today's database; covered by the migration tests
 - [x] Colours follow a light and a dark ambience (D-016; 2026-11-29)
 - [x] About: tapping the source link opens the browser from the sandbox; *Copy link* works (D-035)
 ## P6 — Polish
