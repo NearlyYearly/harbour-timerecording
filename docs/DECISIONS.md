@@ -538,6 +538,9 @@ Template:
   its own sandbox (about 37 MB) and held the bus name while the app was closed. Accepted with
   this build. Not yet checked on the phone: that removing the add-on leaves no "failed" unit
   (the `reset-failed` in `%preun`).
+- **Update 2026-12-05, Jolla Phone (2026), 5.2.0.22:** removing 0.10.0-0.test1 left no unit
+  (not-found), no program, unit file or profile, no process and no "failed" unit. The
+  0.11.0-0.test1 add-on then installed and started again.
 - **Consequences:** Two files per release (the `noarch` app and the `aarch64` add-on); a C++
   build in the SDK. The stand-in stays running, waiting, while the app is open. A windowless
   process reports itself as active (`windowless_app_state`), so it must not rely on
@@ -662,8 +665,8 @@ Template:
   `timerecord-YYYY-Www.csv`) move
   into the folder, keeping their time; a name that already exists there is left alone. The
   Android import reads `timerec*.db[.gz]` from Documents and from the folder. The `Documents`
-  permission whitelists the folder with what is below it, so the sandbox should need no change;
-  to be confirmed with the first build on the phone.
+  permission whitelists the folder with what is below it, so the sandbox needs no change
+  (Jolla Phone (2026), 5.2.0.22, 2026-12-05, 0.11.0-0.test1: the app created the folder and moved 22 files into it with their dates).
 - **Consequences:** Anything that picked up a CSV export or backup from `~/Documents` by name
   needs the new path. Going back to an older version finds no backups in its list until they
   are moved back by hand.

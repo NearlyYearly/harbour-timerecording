@@ -5,8 +5,8 @@ New tasks go in the phase they belong to.
 
 ## Now
 
-- [ ] P5 — installing from the File Browser (with the 0.10.0 release); the rest of the device
-      checklist passed on a Jolla Phone (2026), Sailfish OS 5.2.0.22, on 2026-11-29
+- [x] P5 — the device checklist passed on a Jolla Phone (2026), Sailfish OS 5.2.0.22: on
+      2026-11-29, and the File Browser install on 2026-12-05 (0.11.0-0.test1)
 
 ## P1 — Core
 
@@ -102,7 +102,7 @@ New tasks go in the phase they belong to.
 
 ## P5 — Device test
 
-- [ ] Install via File Browser and via `pkcon` (`BUILD.md`)
+- [x] Install via File Browser and via `pkcon` (`BUILD.md`; 0.11.0-0.test1, 2026-12-05)
 - [x] App starts from the launcher; data dir created under `org.timerecord/` (2026-11-29)
 - [x] Check in/out from page and cover; double tap is ignored (2026-11-29). The cover's next task
       switched at once with no hint (zero-minute lines): now preview, then switch (D-038); a
@@ -148,7 +148,7 @@ New tasks go in the phase they belong to.
       the app closed, tap opens the app, handover both ways. test6: sailjail refused the
       program under the app's desktop file; test7: never took a free name; test8: waited forever
 - [x] Phone test: survives a reboot; removing the add-on brings back today's behaviour
-- [ ] Removal leaves no "failed" unit (`reset-failed` in `%preun`, not yet on the phone)
+- [x] Removal leaves no "failed" unit (`reset-failed` in `%preun`; 0.10.0-0.test1, 2026-12-05)
 - [x] Release: two files in the packages table; README and PUBLISH.md
 
 ## P7 — Publish

@@ -64,7 +64,7 @@ From `usr/lib64/qt5/qml/Sailfish/Silica/plugins.qmltypes`:
 - Data lives in `~/.local/share/<OrganizationName>/<ApplicationName>`.
 - `Documents` → `~/Documents`: backups and CSV exports in `~/Documents/timerecord` (D-044), the
   Android import also reads `~/Documents`. Firejail whitelists the folder with what is below
-  it, so creating and writing the subfolder is expected to work; not yet checked on the phone.
+  it: on the Jolla Phone (2026), 5.2.0.22, 2026-12-05, 0.11.0-0.test1, the app created `Documents/timerecord` and moved its files into it.
 - File modes are not a sandbox: sqlite3 creates the database with the umask (0644 and a 0755
   folder with umask 022, measured in the test container; the phone's umask was not read). The app sets 0700 / 0600 itself (D-036); that keeps other accounts out, but
   any process of the same user outside a sandbox can still read it.

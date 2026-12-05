@@ -75,7 +75,8 @@ A check-in/out within *n* seconds of the previous one is ignored (Settings → B
 - On the phone: checking in and out from the page and the cover, editing and deleting lines,
   undo and redo; the current menus and the Undo row in the test build 0.8.4-1.test1; switching
   task while checked in, the double-tap guard and coming back to today (2026-11-29); deleting
-  several lines with one countdown and one undo (0.10.0-0.test1).
+  several lines with one countdown and one undo (0.10.0-0.test1); switching the task and
+  checking out in the check-in's minute (0.11.0-0.test1).
 - Tests: `test_store.py` (punching with rounding, a chosen time, switching task, undo/redo and
   its depth); QML tests of the stand-in's pulley, push-up menu and swipe gestures; the desktop
   run opens both day menus.
@@ -169,8 +170,9 @@ actions check in/out and next task. Checked in, a tap on *next task* only shows 
 - Tests: `test_reminders.py` (each kind, its time, once per day, switched off),
   `tst_handover.qml` (the add-on's handover rules); the desktop run shows the cover, words
   one reminder and runs the add-on's stand-in once.
-- Not checked on the phone: that removing the add-on leaves no "failed" unit behind (changed
-  after the last test build); the add-on on any other phone.
+- On the phone, also: removing the add-on left no unit, file or process and no "failed" unit
+  (2026-12-05).
+- Not checked on the phone: the add-on on any other phone.
 
 ## Import from Android
 
@@ -229,12 +231,13 @@ backups and CSV exports that earlier versions left directly in Documents into it
 its own file names and never overwrites a file that is already there.
 
 **What was checked, and what was not**
-- On the phone: a backup landing in `~/Documents`, and a restore (before the folder).
+- On the phone: a backup landing in `~/Documents`, and a restore (before the folder); with
+  0.11.0-0.test1 the folder was created and 22 backups and exports moved in with their dates,
+  a backup renamed by hand among them.
 - Tests: `test_store.py` (round trip, foreign files refused, automatic interval and pruning),
   `test_vacation.py` (older backups convert) and `test_files.py` (only the app's own files
   move, nothing is overwritten, the background add-on moves nothing).
-- Not checked on the phone: the folder and the move; restoring a backup from an older app
-  version.
+- Not checked on the phone: restoring a backup from an older app version.
 
 ## Languages
 
