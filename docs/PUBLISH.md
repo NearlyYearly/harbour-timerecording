@@ -79,8 +79,9 @@ choice; nothing in the build sends them anywhere.
    of the same version.
 4. Paste the description below, add screenshots and the changelog.
 
-Screenshots: take them on the phone (P6); `preview/shots/` are from the desktop stand-in and
-not suitable for the store.
+Screenshots: `docs/images/screenshots/` (from the phone, with demo data, 516×1136 JPEG; the
+originals are twice the size). `preview/shots/` are from the desktop stand-in and not suitable
+for the store.
 
 ### Summary
 

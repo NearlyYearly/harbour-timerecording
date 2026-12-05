@@ -5,6 +5,23 @@ Time recording for SailfishOS (Silica UI, Python logic via PyOtherSide), modelle
 automatic break rules, punch rounding, undo/redo, week/month views, flexitime and vacation per
 year, day templates and JSON backups.
 
+<table>
+  <tr>
+    <td><img src="docs/images/screenshots/day.jpg" alt="Day page: checked in, three lines and a planned break" width="200"></td>
+    <td><img src="docs/images/screenshots/cover.jpg" alt="The cover on the home screen, previewing the next task" width="200"></td>
+    <td><img src="docs/images/screenshots/month.jpg" alt="Month page: calendar, totals, vacation and minutes per task" width="200"></td>
+    <td><img src="docs/images/screenshots/finished-day.jpg" alt="A finished day with meetings and support" width="200"></td>
+  </tr>
+  <tr>
+    <td align="center">Today, checked in</td>
+    <td align="center">The cover</td>
+    <td align="center">A month at a glance</td>
+    <td align="center">A finished day</td>
+  </tr>
+</table>
+
+Screenshots from a Jolla Phone (2026) with demo data (0.10.0).
+
 > **LLM-assisted app; no human has reviewed the code.** An LLM (Anthropic's Claude, through
 > Claude Code) wrote the code, the tests and these docs. The author decides what the app does
 > and how it behaves, uses it every day on their phone and tries new builds there, but has not

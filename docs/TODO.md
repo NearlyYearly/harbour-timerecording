@@ -131,7 +131,7 @@ New tasks go in the phase they belong to.
 - [x] Select several lines and delete them with one countdown and one undo step (D-039)
 - [x] German translation (`translations/harbour-timerecord-de.ts`, D-031; *du*, Einstempeln / Ausstempeln)
 - [ ] UI Definition of Done pass
-- [ ] Screenshots from the phone
+- [x] Screenshots from the phone, with demo data (`docs/images/screenshots/`, README; 2026-12-05)
 - [x] Changelog (`%changelog` in both specs, from the release notes)
 - [x] About page in Settings: version, license, source code link (D-035)
 
