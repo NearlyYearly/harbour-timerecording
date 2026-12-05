@@ -403,7 +403,7 @@ def test_init_can_skip_the_automatic_backup(tmp_path):
     api.init(str(tmp_path / "data"), str(docs), False)
     assert not docs.exists()
     api.init(str(tmp_path / "data"), str(docs))
-    assert len(list(docs.glob("timerecord-auto-*.json"))) == 1
+    assert len(list((docs / "timerecord").glob("timerecord-auto-*.json"))) == 1  # D-044
 
 
 def test_background_addon_is_found_by_its_program(tmp_path, monkeypatch):

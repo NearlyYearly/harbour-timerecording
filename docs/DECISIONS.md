@@ -649,6 +649,24 @@ Template:
   minute removes the line; that minute had no time anyway, and the double-tap guard still
   keeps a second tap within `punch.debounce_sec` from doing it by accident.
 
+### D-044 — The app's own folder below Documents
+- **Date:** 2026-12-05 · **Status:** Accepted
+- **Context:** Backups (manual, automatic, before a restore or an import) and CSV exports were
+  written straight into `~/Documents`, between the owner's other files. The owner asked for a
+  folder of their own and chose its name, its content and moving the old files.
+- **Decision:** `files.FOLDER = "timerecord"`: backups and CSV exports go to
+  `~/Documents/timerecord`; the backup list shows that folder. At start the app (not the
+  background stand-in, which has no Documents) runs `files.tidy`: files directly in Documents
+  whose names are the app's own (`timerecord-{backup,auto,before-restore,before-import}-
+  YYYYMMDD-HHMMSS.json`, `timerecord-YYYY-MM[-YYYY-MM].csv`, `timerecord-YYYY-Www.csv`) move
+  into the folder, keeping their time; a name that already exists there is left alone. The
+  Android import reads `timerec*.db[.gz]` from Documents and from the folder. The `Documents`
+  permission whitelists the folder with what is below it, so the sandbox should need no change;
+  to be confirmed with the first build on the phone.
+- **Consequences:** Anything that picked up a CSV export or backup from `~/Documents` by name
+  needs the new path. Going back to an older version finds no backups in its list until they
+  are moved back by hand.
+
 ## Open questions
 
 | # | Question | When |

@@ -193,7 +193,8 @@ sailjail -p harbour-timerecord.desktop -- /usr/bin/sailfish-qml harbour-timereco
 
 - Add dependencies for a few lines of code.
 - Add networking, analytics or crash reporting.
-- Store data outside the app's sandboxed directory (backups go to `~/Documents`).
+- Store data outside the app's sandboxed directory (backups and CSV exports go to
+  `~/Documents/timerecord`, D-044).
 - Delete tasks or day types — archive them (D-018).
 - Install, remove, start or stop anything on the phone, use `devel-su` or write there; hand
   those commands to the owner. The only phone is the owner's daily phone (Jolla Phone (2026),

@@ -219,7 +219,7 @@ Dialog {
                     wrapMode: Text.Wrap
                     font.pixelSize: Theme.fontSizeExtraSmall
                     color: Theme.secondaryHighlightColor
-                    //% "A backup of the current data is saved to Documents first."
+                    //% "A backup of the current data is saved to Documents/timerecord first."
                     text: qsTrId("timerecord-import-dialog-a-backup-of-the-current-data")
                 }
             }

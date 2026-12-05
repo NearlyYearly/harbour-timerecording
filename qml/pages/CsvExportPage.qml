@@ -168,7 +168,7 @@ SettingsBase {
                 wrapMode: Text.Wrap
                 font.pixelSize: Theme.fontSizeExtraSmall
                 color: Theme.secondaryHighlightColor
-                //% "One line per interval, saved in Documents. Work lines are cut around breaks; days still checked in are left out."
+                //% "One line per interval, saved in Documents/timerecord. Work lines are cut around breaks; days still checked in are left out."
                 text: qsTrId("timerecord-csv-export-one-line-per-interval-saved-in")
             }
 

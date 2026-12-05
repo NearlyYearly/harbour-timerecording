@@ -45,7 +45,6 @@
     </message>
     <message id="timerecord-day-view-redo">
         <source>Redo</source>
-        <oldsource>Redo: %1</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message id="timerecord-day-view-edit-several-days">
@@ -237,7 +236,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message id="timerecord-backup-backups-in-documents">
-        <source>Backups in Documents</source>
+        <source>Backups in Documents/timerecord</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="timerecord-backup-restore">
@@ -755,7 +754,7 @@
         </translation>
     </message>
     <message id="timerecord-import-dialog-a-backup-of-the-current-data">
-        <source>A backup of the current data is saved to Documents first.</source>
+        <source>A backup of the current data is saved to Documents/timerecord first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="timerecord-import-refresh">
@@ -1603,7 +1602,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message id="timerecord-csv-export-one-line-per-interval-saved-in">
-        <source>One line per interval, saved in Documents. Work lines are cut around breaks; days still checked in are left out.</source>
+        <source>One line per interval, saved in Documents/timerecord. Work lines are cut around breaks; days still checked in are left out.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="timerecord-csv-export-csv-types">

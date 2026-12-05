@@ -101,7 +101,7 @@ SettingsBase {
                 onCommitted: page.save("undo.depth", value)
             }
 
-            //% "Backups in Documents"
+            //% "Backups in Documents/timerecord"
             SectionHeader { text: qsTrId("timerecord-backup-backups-in-documents") }
         }
 

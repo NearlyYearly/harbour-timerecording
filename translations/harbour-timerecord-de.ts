@@ -710,8 +710,8 @@
     </message>
     <message id="timerecord-backup-backups-in-documents">
         <location filename="../qml/pages/BackupPage.qml" line="105"/>
-        <source>Backups in Documents</source>
-        <translation>Sicherungen in Dokumente</translation>
+        <source>Backups in Documents/timerecord</source>
+        <translation>Sicherungen in Dokumente/timerecord</translation>
     </message>
     <message id="timerecord-backup-restore">
         <location filename="../qml/pages/BackupPage.qml" line="114"/>
@@ -1009,8 +1009,8 @@
     </message>
     <message id="timerecord-csv-export-one-line-per-interval-saved-in">
         <location filename="../qml/pages/CsvExportPage.qml" line="172"/>
-        <source>One line per interval, saved in Documents. Work lines are cut around breaks; days still checked in are left out.</source>
-        <translation>Eine Zeile je Zeitabschnitt, gespeichert in Dokumente. Arbeitseinträge werden um Pausen herum geteilt; Tage, an denen du noch eingestempelt bist, fehlen.</translation>
+        <source>One line per interval, saved in Documents/timerecord. Work lines are cut around breaks; days still checked in are left out.</source>
+        <translation>Eine Zeile je Zeitabschnitt, gespeichert in Dokumente/timerecord. Arbeitseinträge werden um Pausen herum geteilt; Tage, an denen du noch eingestempelt bist, fehlen.</translation>
     </message>
     <message id="timerecord-csv-export-csv-types">
         <location filename="../qml/pages/CsvExportPage.qml" line="176"/>
@@ -1522,8 +1522,8 @@
     </message>
     <message id="timerecord-import-dialog-a-backup-of-the-current-data">
         <location filename="../qml/pages/ImportDialog.qml" line="223"/>
-        <source>A backup of the current data is saved to Documents first.</source>
-        <translation>Vorher wird eine Sicherung der aktuellen Daten in Dokumente gespeichert.</translation>
+        <source>A backup of the current data is saved to Documents/timerecord first.</source>
+        <translation>Vorher wird eine Sicherung der aktuellen Daten in Dokumente/timerecord gespeichert.</translation>
     </message>
     <message id="timerecord-import-refresh">
         <location filename="../qml/pages/ImportPage.qml" line="27"/>

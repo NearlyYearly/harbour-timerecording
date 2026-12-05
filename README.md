@@ -176,7 +176,7 @@ actions check in/out and next task. Checked in, a tap on *next task* only shows 
 
 Settings → Import from Android imports from *Time Recording - Timesheet App* for Android by
 DynamicG (`com.dynamicg.timerecording`). Make a backup in that app, copy `timerec.db.gz` to
-`~/Documents`, pick it, check the preview, import. Tasks, lines, day notes, templates,
+`~/Documents` (or `~/Documents/timerecord`), pick it, check the preview, import. Tasks, lines, day notes, templates,
 vacation per year and (optionally) targets, break rules and the flexitime carryover come over;
 days that already have lines here are left alone. One undo step removes the import again.
 Tasks keep Android's rules (Settings → Tasks): share that counts as work (on call = 0 %),
@@ -193,7 +193,7 @@ no target (public holiday) and uses vacation. This app is not affiliated with Dy
 
 Month page pulley → CSV export (that month), or Settings → CSV export (this month): one month,
 several months or a week (Monday to Sunday, this week by default) as a CSV with one row per
-interval, `~/Documents/timerecord-<YYYY-MM>.csv` or `timerecord-<YYYY>-W<ww>.csv`:
+interval, `~/Documents/timerecord/timerecord-<YYYY-MM>.csv` or `timerecord-<YYYY>-W<ww>.csv`:
 
     datum;typ;von;bis
     2026-10-15;Normalarbeitszeit;07:30;11:30
@@ -220,14 +220,21 @@ checked in are left out. Day notes (day type or note text, names and times on th
 ## Backups
 
 Settings → Backup & general: export a backup now, or automatically every *n* days keeping the
-latest *n*, as JSON in `~/Documents/timerecord-*.json`. *Restore* replaces all data with one
-of them; the current data is saved first.
+latest *n*, as JSON in `~/Documents/timerecord/timerecord-*.json`. *Restore* replaces all data
+with one of them; the current data is saved first.
+
+Backups and CSV exports have their own folder, `~/Documents/timerecord`, so they do not mix
+with other files in Documents (D-044). At its first start, a version with the folder moves the
+backups and CSV exports that earlier versions left directly in Documents into it; it moves only
+its own file names and never overwrites a file that is already there.
 
 **What was checked, and what was not**
-- On the phone: a backup landing in `~/Documents`, and a restore.
-- Tests: `test_store.py` (round trip, foreign files refused, automatic interval and pruning)
-  and `test_vacation.py` (older backups convert).
-- Not checked on the phone: restoring a backup from an older app version.
+- On the phone: a backup landing in `~/Documents`, and a restore (before the folder).
+- Tests: `test_store.py` (round trip, foreign files refused, automatic interval and pruning),
+  `test_vacation.py` (older backups convert) and `test_files.py` (only the app's own files
+  move, nothing is overwritten, the background add-on moves nothing).
+- Not checked on the phone: the folder and the move; restoring a backup from an older app
+  version.
 
 ## Languages
 
@@ -315,7 +322,7 @@ refs matching* to `refs/tags/.*`. This was worked out from Harpoon's code (0.8.2
 on a phone.
 
 Data: `~/.local/share/org.timerecord/harbour-timerecord/timerecord.sqlite`.
-Backups (manual and automatic): `~/Documents/timerecord-*.json`.
+Backups (manual and automatic) and CSV exports: `~/Documents/timerecord/`.
 
 The package starts through `sailfish-qml`, so it installs fine by hand or from
 OpenRepos/Chum. Harbour (the Jolla Store) refuses it as it is: its validator does not allow the

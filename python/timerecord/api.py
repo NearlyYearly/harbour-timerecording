@@ -4,7 +4,7 @@ import datetime as dt
 import json
 import os
 
-from . import android, backup, calc, db, export, reminders, settings, version
+from . import android, backup, calc, db, export, files, reminders, settings, version
 from .store import Store
 
 _app = None
@@ -21,6 +21,8 @@ class App:
         os.chmod(path, 0o600)
         self.conn = db.connect(path)
         self.docs_dir = docs_dir
+        # Backups and CSV exports go to the app's own folder below Documents (D-044).
+        self.files_dir = files.folder(docs_dir)
         self.now = now
         self.store = Store(self.conn, now)
 
@@ -62,8 +64,9 @@ def init(data_dir, docs_dir, auto_backup=True):
     global _app
     _app = App(os.path.expanduser(data_dir), os.path.expanduser(docs_dir))
     if auto_backup:
+        files.tidy(_app.docs_dir)  # files of earlier versions move into the folder (D-044)
         try:
-            backup.auto_backup(_app.conn, _app.docs_dir, _app.now())
+            backup.auto_backup(_app.conn, _app.files_dir, _app.now())
         except OSError:
             pass
     return status()
@@ -348,38 +351,41 @@ def set_setting(key, value):
 
 def export_backup():
     a = _a()
-    return backup.export(a.conn, a.docs_dir, a.now())
+    return backup.export(a.conn, a.files_dir, a.now())
 
 
 def export_csv(first_month, last_month):
-    """CSV export of the months first..last ("YYYY-MM") in Documents."""
+    """CSV export of the months first..last ("YYYY-MM") in the app's folder (D-044)."""
     a = _a()
-    return export.export_csv(a.conn, a.docs_dir, first_month, last_month, a.now())
+    return export.export_csv(a.conn, a.files_dir, first_month, last_month, a.now())
 
 
 def export_csv_week(day):
-    """CSV export of the week (Monday to Sunday) of `day` in Documents."""
+    """CSV export of the week (Monday to Sunday) of `day` in the app's folder (D-044)."""
     a = _a()
-    return export.export_csv_week(a.conn, a.docs_dir, day, a.now())
+    return export.export_csv_week(a.conn, a.files_dir, day, a.now())
 
 
 def list_backups():
     return [{"path": p, "name": os.path.basename(p),
              "mtime": dt.datetime.fromtimestamp(os.path.getmtime(p)).isoformat(timespec="minutes")}
-            for p in backup.list_backups(_a().docs_dir)]
+            for p in backup.list_backups(_a().files_dir)]
 
 
 def restore_backup(path):
     a = _a()
-    backup.export(a.conn, a.docs_dir, a.now(), "timerecord-before-restore-")
+    backup.export(a.conn, a.files_dir, a.now(), "timerecord-before-restore-")
     return backup.restore(a.conn, path, a.now())
 
 
 def android_backups():
-    """Time Recording (Android) backups found in Documents."""
+    """Time Recording (Android) backups found in Documents or the app's folder."""
+    a = _a()
+    paths = android.find_backups(a.docs_dir) + android.find_backups(a.files_dir)
+    paths.sort(key=os.path.getmtime, reverse=True)
     return [{"path": p, "name": os.path.basename(p),
              "mtime": dt.datetime.fromtimestamp(os.path.getmtime(p)).isoformat(timespec="minutes")}
-            for p in android.find_backups(_a().docs_dir)]
+            for p in paths]
 
 
 def android_preview(path):
@@ -390,5 +396,5 @@ def android_preview(path):
 def android_import(path, with_settings):
     a = _a()
     data = android.read(path)
-    backup.export(a.conn, a.docs_dir, a.now(), "timerecord-before-import-")
+    backup.export(a.conn, a.files_dir, a.now(), "timerecord-before-import-")
     return android.apply(a.store, data, bool(with_settings))

@@ -85,7 +85,7 @@ def test_api_writes_file(tmp_path, clock):
     add(api._app.store, "08:00", "12:00")
     result = api.export_csv("2026-10", "2026-10")
     assert result["rows"] == 1
-    assert result["path"] == str(tmp_path / "docs" / "timerecord-2026-10.csv")
+    assert result["path"] == str(tmp_path / "docs" / "timerecord" / "timerecord-2026-10.csv")
     with open(result["path"], encoding="utf-8") as f:
         assert f.read() == "datum;typ;von;bis\n2026-10-15;Normalarbeitszeit;08:00;12:00\n"
     assert api.export_csv("2026-09", "2026-11")["path"].endswith("timerecord-2026-09-2026-11.csv")
@@ -107,7 +107,7 @@ def test_api_writes_a_week(tmp_path, clock):
     api._app.store.add_stamp({"check_in": "2026-10-19T08:00", "check_out": "2026-10-19T09:00",
                               "task_id": 1, "kind": "work"})  # Mon 19 Oct: the next week
     result = api.export_csv_week("2026-10-17")
-    assert result["path"] == str(tmp_path / "docs" / "timerecord-2026-W42.csv")
+    assert result["path"] == str(tmp_path / "docs" / "timerecord" / "timerecord-2026-W42.csv")
     with open(result["path"], encoding="utf-8") as f:
         assert f.read() == "datum;typ;von;bis\n2026-10-15;Normalarbeitszeit;08:00;12:00\n"
 
