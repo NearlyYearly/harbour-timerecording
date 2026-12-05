@@ -1,6 +1,6 @@
 Name:       harbour-timerecord
 Summary:    Time recording with tasks, day notes and automatic breaks
-Version:    0.10.0
+Version:    0.11.0
 Release:    1
 License:    GPL-3.0-or-later
 BuildArch:  noarch
@@ -59,6 +59,13 @@ fi
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Sat Dec 05 2026 NearlyYearly - 0.11.0-1
+- Backups and CSV exports in their own folder, Documents/timerecord; the
+  files of earlier versions move there at the first start
+- Switching the task or checking out right after checking in leaves no
+  0:00 line
+- Screenshots and a Harpoon note in the README
+
 * Sun Nov 29 2026 NearlyYearly - 0.10.0-1
 - Optional add-on harbour-timerecord-background: reminders with the app closed
   and after a restart of the phone

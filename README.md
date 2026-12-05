@@ -289,14 +289,14 @@ the Jolla repositories automatically; installing a newer RPM keeps the data.
 With developer mode (Settings → Developer tools, set a password), from the host:
 
     ./deploy.sh <phone-ip>      # or by hand:
-    scp RPMS/harbour-timerecord-0.10.0-1.noarch.rpm defaultuser@<phone-ip>:
-    ssh defaultuser@<phone-ip> devel-su pkcon install-local -y harbour-timerecord-0.10.0-1.noarch.rpm
+    scp RPMS/harbour-timerecord-0.11.0-1.noarch.rpm defaultuser@<phone-ip>:
+    ssh defaultuser@<phone-ip> devel-su pkcon install-local -y harbour-timerecord-0.11.0-1.noarch.rpm
 
 The optional add-on for reminders with the app closed installs the same way, after the app
 (it needs the app of the same version):
 
-    scp RPMS/harbour-timerecord-background-0.10.0-1.aarch64.rpm defaultuser@<phone-ip>:
-    ssh defaultuser@<phone-ip> devel-su pkcon install-local -y harbour-timerecord-background-0.10.0-1.aarch64.rpm
+    scp RPMS/harbour-timerecord-background-0.11.0-1.aarch64.rpm defaultuser@<phone-ip>:
+    ssh defaultuser@<phone-ip> devel-su pkcon install-local -y harbour-timerecord-background-0.11.0-1.aarch64.rpm
 
 ### With Harpoon
 

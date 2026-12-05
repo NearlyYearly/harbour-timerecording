@@ -70,6 +70,11 @@ Sailfish OS. They need to:
   switches (D-038); the About page (D-035); 0.9.1's changes, which were never released
   (`docs/releases/0.10.0.md`).
 
+### v0.11 — Own folder for files, no 0:00 lines — test build pending
+
+- Backups and CSV exports in `Documents/timerecord` (D-044); a line without time yet is changed
+  or withdrawn instead of closed (D-043).
+
 ### Backlog (not now)
 
 - `Nemo.Alarms` / `timed` for closed-app reminders without the add-on (D-014).
