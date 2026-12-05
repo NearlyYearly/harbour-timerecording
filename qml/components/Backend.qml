@@ -40,6 +40,8 @@ Python {
             "Archive task": qsTrId("timerecord-undo-archive-task"),
             //% "Check in"
             "Check in": qsTrId("timerecord-undo-check-in"),
+            //% "Cancel check-in"
+            "Cancel check-in": qsTrId("timerecord-undo-cancel-check-in"),
             //% "Check out"
             "Check out": qsTrId("timerecord-undo-check-out"),
             //% "Day note"

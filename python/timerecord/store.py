@@ -177,6 +177,10 @@ class Store:
             return None
         settings.set(self.conn, "ui.last_punch", fmt_raw(now))
         current = self.running()
+        if current is not None and not self._has_time(current, now):
+            # Checked out before the line had any time (a planned start, or the same
+            # minute): no 0:00 line is kept, the check-in is withdrawn.
+            return self._run("Cancel check-in", lambda: [self._delete("stamps", current["id"])])
         if current is None:
             check_in = rules.round_time(now, values["round.in_step"], values["round.in_dir"])
             row = {"check_in": fmt(check_in), "check_out": None, "task_id": task_id,
@@ -213,13 +217,23 @@ class Store:
             return changes + self._auto_split(current["check_in"][:10])
         return self._run("Check out", change)
 
+    @staticmethod
+    def _has_time(line, now):
+        """Whether a running line has time yet: the minute of `now` is after its check-in
+        (rounding may have moved the check-in; a planned start lies ahead)."""
+        return now.replace(second=0, microsecond=0) > parse(line["check_in"])
+
     def switch_task(self, task_id):
-        """Close the running line and continue immediately with another task."""
+        """Close the running line and continue immediately with another task. A running line
+        without time yet (same minute, planned start) only gets the other task, so no
+        0:00 line is left behind."""
         current = self.running()
         if current is None:
             return self.punch(task_id)
         now = self.now()
-        at = fmt(max(now.replace(second=0, microsecond=0), parse(current["check_in"])))
+        if not self._has_time(current, now):
+            return self._run("Switch task", lambda: [self._update("stamps", current["id"], {"task_id": task_id})])
+        at = fmt(now.replace(second=0, microsecond=0))
 
         def change():
             return [

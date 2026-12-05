@@ -83,6 +83,50 @@ def test_switch_task(conn, store, clock):
     assert len(lines(conn)) == 1 and store.running()["task_id"] == 1
 
 
+def test_switch_task_before_the_line_has_time(conn, store, clock):
+    # Picking the right task in the check-in's minute leaves no 0:00 line.
+    store.add_task("Meeting", "#ff0000")
+    clock.set("2026-10-05T08:00:00")
+    store.punch(1)
+    clock.set("2026-10-05T08:00:40")
+    store.switch_task(2)
+    rows = lines(conn)
+    assert len(rows) == 1 and rows[0]["check_out"] is None and rows[0]["task_id"] == 2
+    assert store.undo() == "Switch task"
+    assert store.running()["task_id"] == 1
+    # Nor does it before a planned start.
+    store.punch()  # (cancels: the line has no time yet)
+    clock.set("2026-10-05T08:30")
+    store.punch_at("2026-10-05T09:00", 1)
+    store.switch_task(2)
+    rows = lines(conn)
+    assert len(rows) == 1 and rows[0]["check_in"] == "2026-10-05T09:00" and rows[0]["task_id"] == 2
+    # Once the line has time, a switch closes it as before.
+    clock.set("2026-10-05T09:01")
+    store.switch_task(1)
+    assert [(r["check_in"], r["check_out"]) for r in lines(conn)] == [
+        ("2026-10-05T09:00", "2026-10-05T09:01"), ("2026-10-05T09:01", None)]
+
+
+def test_check_out_before_the_line_has_time_cancels_the_check_in(conn, store, clock):
+    clock.set("2026-10-05T08:00:00")
+    store.punch(1)
+    clock.set("2026-10-05T08:00:30")  # past the double-tap guard, same minute
+    assert store.punch() is not None
+    assert lines(conn) == [] and store.running() is None
+    assert store.undo() == "Cancel check-in"
+    assert store.running()["check_in"] == "2026-10-05T08:00"
+    clock.set("2026-10-05T08:20")
+    store.punch()  # the restored line has time now: a normal check-out
+    assert [(r["check_in"], r["check_out"]) for r in lines(conn)] == [("2026-10-05T08:00", "2026-10-05T08:20")]
+    # A planned start: checking out before it withdraws it.
+    clock.set("2026-10-05T08:30")
+    store.punch_at("2026-10-05T09:00", 1)
+    store.punch()
+    assert store.running() is None
+    assert [r["check_in"] for r in lines(conn)] == ["2026-10-05T08:00"]
+
+
 def test_validation(store):
     with pytest.raises(ValueError):
         store.add_stamp({"check_in": "2026-10-05T10:00", "check_out": "2026-10-05T09:00"})

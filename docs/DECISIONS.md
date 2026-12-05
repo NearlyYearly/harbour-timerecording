@@ -631,6 +631,24 @@ Template:
   and the release are two builds of the same sources, as before. CI now holds a write token for
   releases, limited to tag pushes, which only the owner makes.
 
+### D-043 — A line without time yet is changed or withdrawn, not closed
+- **Date:** 2026-12-05 · **Status:** Accepted
+- **Context:** Switching the task closed the running line at "now" and started a new one;
+  checking out set the check-out to "now". When the line had no time yet, both were clamped to
+  the check-in and left a 0:00 line: picking the right task in the check-in's minute, or (the
+  owner's screenshots, Jolla Phone (2026), 5.2.0.22, 2026-12-05) switching or checking out
+  a line whose planned start from *Check in at…* lay ahead. The cover's preview
+  (D-038) only made the first case rarer.
+- **Decision:** A running line has time once the minute of the press is after its check-in
+  (`Store._has_time`). Without time, `switch_task` only sets the line's task (one step,
+  "Switch task"), and a check-out deletes the line (one step, "Cancel check-in", which *Undo*
+  names and reverses). The test is on the press time, not the rounded one: a check-out that
+  rounding moves back onto the check-in still keeps its 0:00 line, as time was worked.
+  `punch_at` is unchanged: a chosen check-out equal to the check-in is meant.
+- **Consequences:** No empty lines from quick task changes. A check-out in the check-in's
+  minute removes the line; that minute had no time anyway, and the double-tap guard still
+  keeps a second tap within `punch.debounce_sec` from doing it by accident.
+
 ## Open questions
 
 | # | Question | When |

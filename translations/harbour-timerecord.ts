@@ -1896,5 +1896,9 @@
         <source>Pull down for the previous year</source>
         <translation type="unfinished"></translation>
     </message>
+    <message id="timerecord-undo-cancel-check-in">
+        <source>Cancel check-in</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 </TS>

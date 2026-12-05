@@ -39,208 +39,213 @@
         <source>Check in</source>
         <translation>Einstempeln</translation>
     </message>
-    <message id="timerecord-undo-check-out">
+    <message id="timerecord-undo-cancel-check-in">
         <location filename="../qml/components/Backend.qml" line="44"/>
+        <source>Cancel check-in</source>
+        <translation>Einstempeln verwerfen</translation>
+    </message>
+    <message id="timerecord-undo-check-out">
+        <location filename="../qml/components/Backend.qml" line="46"/>
         <source>Check out</source>
         <translation>Ausstempeln</translation>
     </message>
     <message id="timerecord-undo-day-note">
-        <location filename="../qml/components/Backend.qml" line="46"/>
+        <location filename="../qml/components/Backend.qml" line="48"/>
         <source>Day note</source>
         <translation>Tagesnotiz</translation>
     </message>
     <message id="timerecord-undo-day-notes">
-        <location filename="../qml/components/Backend.qml" line="48"/>
+        <location filename="../qml/components/Backend.qml" line="50"/>
         <source>Day notes</source>
         <translation>Tagesnotizen</translation>
     </message>
     <message id="timerecord-undo-delete-line">
-        <location filename="../qml/components/Backend.qml" line="50"/>
+        <location filename="../qml/components/Backend.qml" line="52"/>
         <source>Delete line</source>
         <translation>Eintrag löschen</translation>
     </message>
     <message id="timerecord-undo-delete-lines">
-        <location filename="../qml/components/Backend.qml" line="52"/>
+        <location filename="../qml/components/Backend.qml" line="54"/>
         <source>Delete lines</source>
         <translation>Einträge löschen</translation>
     </message>
     <message id="timerecord-undo-delete-template">
-        <location filename="../qml/components/Backend.qml" line="54"/>
+        <location filename="../qml/components/Backend.qml" line="56"/>
         <source>Delete template</source>
         <translation>Vorlage löschen</translation>
     </message>
     <message id="timerecord-undo-delete-vacation">
-        <location filename="../qml/components/Backend.qml" line="56"/>
+        <location filename="../qml/components/Backend.qml" line="58"/>
         <source>Delete vacation %1</source>
         <translation>Urlaub %1 löschen</translation>
     </message>
     <message id="timerecord-undo-edit-day-type">
-        <location filename="../qml/components/Backend.qml" line="58"/>
+        <location filename="../qml/components/Backend.qml" line="60"/>
         <source>Edit day type</source>
         <translation>Tagesart bearbeiten</translation>
     </message>
     <message id="timerecord-undo-edit-line">
-        <location filename="../qml/components/Backend.qml" line="60"/>
+        <location filename="../qml/components/Backend.qml" line="62"/>
         <source>Edit line</source>
         <translation>Eintrag bearbeiten</translation>
     </message>
     <message id="timerecord-undo-edit-task">
-        <location filename="../qml/components/Backend.qml" line="62"/>
+        <location filename="../qml/components/Backend.qml" line="64"/>
         <source>Edit task</source>
         <translation>Aufgabe bearbeiten</translation>
     </message>
     <message id="timerecord-undo-import-android">
-        <location filename="../qml/components/Backend.qml" line="64"/>
+        <location filename="../qml/components/Backend.qml" line="66"/>
         <source>Import from Android</source>
         <translation>Import von Android</translation>
     </message>
     <message id="timerecord-undo-rename-template">
-        <location filename="../qml/components/Backend.qml" line="66"/>
+        <location filename="../qml/components/Backend.qml" line="68"/>
         <source>Rename template</source>
         <translation>Vorlage umbenennen</translation>
     </message>
     <message id="timerecord-undo-restore-task">
-        <location filename="../qml/components/Backend.qml" line="68"/>
+        <location filename="../qml/components/Backend.qml" line="70"/>
         <source>Restore task</source>
         <translation>Aufgabe wiederherstellen</translation>
     </message>
     <message id="timerecord-undo-save-template">
-        <location filename="../qml/components/Backend.qml" line="70"/>
+        <location filename="../qml/components/Backend.qml" line="72"/>
         <source>Save template</source>
         <translation>Vorlage speichern</translation>
     </message>
     <message id="timerecord-undo-switch-task">
-        <location filename="../qml/components/Backend.qml" line="72"/>
+        <location filename="../qml/components/Backend.qml" line="74"/>
         <source>Switch task</source>
         <translation>Aufgabe wechseln</translation>
     </message>
     <message id="timerecord-undo-vacation">
-        <location filename="../qml/components/Backend.qml" line="74"/>
+        <location filename="../qml/components/Backend.qml" line="76"/>
         <source>Vacation %1</source>
         <translation>Urlaub %1</translation>
     </message>
     <message id="timerecord-error-line-running">
-        <location filename="../qml/components/Backend.qml" line="83"/>
+        <location filename="../qml/components/Backend.qml" line="85"/>
         <source>Another line is already running.</source>
         <translation>Ein anderer Eintrag läuft bereits.</translation>
     </message>
     <message id="timerecord-error-backup-newer">
-        <location filename="../qml/components/Backend.qml" line="85"/>
+        <location filename="../qml/components/Backend.qml" line="87"/>
         <source>The backup was made by a newer version of the app.</source>
         <translation>Die Sicherung stammt von einer neueren Version der App.</translation>
     </message>
     <message id="timerecord-error-backup-damaged">
-        <location filename="../qml/components/Backend.qml" line="87"/>
+        <location filename="../qml/components/Backend.qml" line="89"/>
         <source>The backup is damaged or was edited; nothing was changed.</source>
         <translation>Die Sicherung ist beschädigt oder wurde bearbeitet; nichts wurde geändert.</translation>
     </message>
     <message id="timerecord-error-break-rule">
-        <location filename="../qml/components/Backend.qml" line="89"/>
+        <location filename="../qml/components/Backend.qml" line="91"/>
         <source>A break rule needs the hours worked and a break length.</source>
         <translation>Eine Pausenregel braucht die gearbeiteten Stunden und eine Pausenlänge.</translation>
     </message>
     <message id="timerecord-error-switch-delay">
-        <location filename="../qml/components/Backend.qml" line="91"/>
+        <location filename="../qml/components/Backend.qml" line="93"/>
         <source>The delay must be 1 to 60 seconds.</source>
         <translation>Die Verzögerung muss 1 bis 60 Sekunden betragen.</translation>
     </message>
     <message id="timerecord-error-break-rule-form">
-        <location filename="../qml/components/Backend.qml" line="93"/>
+        <location filename="../qml/components/Backend.qml" line="95"/>
         <source>A break rule is not in the expected form.</source>
         <translation>Eine Pausenregel hat nicht die erwartete Form.</translation>
     </message>
     <message id="timerecord-error-check-in-missing">
-        <location filename="../qml/components/Backend.qml" line="95"/>
+        <location filename="../qml/components/Backend.qml" line="97"/>
         <source>The check-in time is missing.</source>
         <translation>Die Einstempelzeit fehlt.</translation>
     </message>
     <message id="timerecord-error-check-out-before">
-        <location filename="../qml/components/Backend.qml" line="97"/>
+        <location filename="../qml/components/Backend.qml" line="99"/>
         <source>The check-out is before the check-in.</source>
         <translation>Die Ausstempelzeit liegt vor der Einstempelzeit.</translation>
     </message>
     <message id="timerecord-error-date-format">
-        <location filename="../qml/components/Backend.qml" line="99"/>
+        <location filename="../qml/components/Backend.qml" line="101"/>
         <source>The date must be YYYY-MM-DD.</source>
         <translation>Das Datum muss JJJJ-MM-TT sein.</translation>
     </message>
     <message id="timerecord-error-days-range">
-        <location filename="../qml/components/Backend.qml" line="101"/>
+        <location filename="../qml/components/Backend.qml" line="103"/>
         <source>The number of days is out of range.</source>
         <translation>Die Zahl der Tage liegt außerhalb des Bereichs.</translation>
     </message>
     <message id="timerecord-error-months-order">
-        <location filename="../qml/components/Backend.qml" line="103"/>
+        <location filename="../qml/components/Backend.qml" line="105"/>
         <source>The last month is before the first.</source>
         <translation>Der letzte Monat liegt vor dem ersten.</translation>
     </message>
     <message id="timerecord-error-name-empty">
-        <location filename="../qml/components/Backend.qml" line="105"/>
+        <location filename="../qml/components/Backend.qml" line="107"/>
         <source>The name is empty.</source>
         <translation>Der Name ist leer.</translation>
     </message>
     <message id="timerecord-error-no-days">
-        <location filename="../qml/components/Backend.qml" line="107"/>
+        <location filename="../qml/components/Backend.qml" line="109"/>
         <source>No days are selected.</source>
         <translation>Keine Tage ausgewählt.</translation>
     </message>
     <message id="timerecord-error-not-backup">
-        <location filename="../qml/components/Backend.qml" line="109"/>
+        <location filename="../qml/components/Backend.qml" line="111"/>
         <source>This is not a Time Recording backup.</source>
         <translation>Dies ist keine Sicherung von Zeiterfassung.</translation>
     </message>
     <message id="timerecord-error-not-android-backup">
-        <location filename="../qml/components/Backend.qml" line="111"/>
+        <location filename="../qml/components/Backend.qml" line="113"/>
         <source>This is not a backup of Time Recording - Timesheet App (DynamicG, Android).</source>
         <translation>Dies ist keine Sicherung von Time Recording - Timesheet App (DynamicG, Android).</translation>
     </message>
     <message id="timerecord-error-android-backup-unreadable">
-        <location filename="../qml/components/Backend.qml" line="113"/>
+        <location filename="../qml/components/Backend.qml" line="115"/>
         <source>The backup of Time Recording - Timesheet App could not be read; it may be damaged.</source>
         <translation>Die Sicherung von Time Recording - Timesheet App konnte nicht gelesen werden; sie ist vielleicht beschädigt.</translation>
     </message>
     <message id="timerecord-error-android-backup-too-large">
-        <location filename="../qml/components/Backend.qml" line="115"/>
+        <location filename="../qml/components/Backend.qml" line="117"/>
         <source>This backup is larger than 100 MB unpacked, far more than a real one; it was not read.</source>
         <translation>Diese Sicherung ist entpackt größer als 100 MB, weit mehr als eine echte; sie wurde nicht gelesen.</translation>
     </message>
     <message id="timerecord-error-task-name-empty">
-        <location filename="../qml/components/Backend.qml" line="117"/>
+        <location filename="../qml/components/Backend.qml" line="119"/>
         <source>The task name is empty.</source>
         <translation>Der Name der Aufgabe ist leer.</translation>
     </message>
     <message id="timerecord-error-template-name-empty">
-        <location filename="../qml/components/Backend.qml" line="119"/>
+        <location filename="../qml/components/Backend.qml" line="121"/>
         <source>The template name is empty.</source>
         <translation>Der Name der Vorlage ist leer.</translation>
     </message>
     <message id="timerecord-error-no-finished-lines">
-        <location filename="../qml/components/Backend.qml" line="121"/>
+        <location filename="../qml/components/Backend.qml" line="123"/>
         <source>The day has no finished lines.</source>
         <translation>Der Tag hat keine abgeschlossenen Einträge.</translation>
     </message>
     <message id="timerecord-error-future">
-        <location filename="../qml/components/Backend.qml" line="123"/>
+        <location filename="../qml/components/Backend.qml" line="125"/>
         <source>The time is in the future.</source>
         <translation>Die Zeit liegt in der Zukunft.</translation>
     </message>
     <message id="timerecord-error-time-format">
-        <location filename="../qml/components/Backend.qml" line="125"/>
+        <location filename="../qml/components/Backend.qml" line="127"/>
         <source>The time must be HH:MM.</source>
         <translation>Die Zeit muss HH:MM sein.</translation>
     </message>
     <message id="timerecord-error-type-empty">
-        <location filename="../qml/components/Backend.qml" line="127"/>
+        <location filename="../qml/components/Backend.qml" line="129"/>
         <source>The type must not be empty.</source>
         <translation>Der Typ darf nicht leer sein.</translation>
     </message>
     <message id="timerecord-error-line-kind">
-        <location filename="../qml/components/Backend.qml" line="129"/>
+        <location filename="../qml/components/Backend.qml" line="131"/>
         <source>Unknown kind of line.</source>
         <translation>Unbekannte Art von Eintrag.</translation>
     </message>
     <message id="timerecord-error-year-range">
-        <location filename="../qml/components/Backend.qml" line="131"/>
+        <location filename="../qml/components/Backend.qml" line="133"/>
         <source>The year is out of range.</source>
         <translation>Das Jahr liegt außerhalb des Bereichs.</translation>
     </message>
