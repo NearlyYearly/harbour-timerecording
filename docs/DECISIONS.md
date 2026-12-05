@@ -657,8 +657,9 @@ Template:
 - **Decision:** `files.FOLDER = "timerecord"`: backups and CSV exports go to
   `~/Documents/timerecord`; the backup list shows that folder. At start the app (not the
   background stand-in, which has no Documents) runs `files.tidy`: files directly in Documents
-  whose names are the app's own (`timerecord-{backup,auto,before-restore,before-import}-
-  YYYYMMDD-HHMMSS.json`, `timerecord-YYYY-MM[-YYYY-MM].csv`, `timerecord-YYYY-Www.csv`) move
+  whose names are the app's own (`timerecord-{backup,auto,before-restore,before-import}-*.json`,
+  so also a backup renamed by hand that the list showed, `timerecord-YYYY-MM[-YYYY-MM].csv`,
+  `timerecord-YYYY-Www.csv`) move
   into the folder, keeping their time; a name that already exists there is left alone. The
   Android import reads `timerec*.db[.gz]` from Documents and from the folder. The `Documents`
   permission whitelists the folder with what is below it, so the sandbox should need no change;

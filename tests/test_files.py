@@ -6,9 +6,10 @@ from timerecord import api, files
 
 OWN = ["timerecord-backup-20261201-120000.json", "timerecord-auto-20261204-080000.json",
        "timerecord-before-restore-20261205-150000.json", "timerecord-before-import-20261010-090000.json",
-       "timerecord-2026-11.csv", "timerecord-2026-09-2026-11.csv", "timerecord-2026-W48.csv"]
-OTHERS = ["notes.txt", "timerec.db.gz", "timerecord-notes.json", "timerecord-backup-old.json",
-          "timerecord-2026-11.csv.tmp", "invoice-2026-11.csv"]
+       "timerecord-2026-11.csv", "timerecord-2026-09-2026-11.csv", "timerecord-2026-W48.csv",
+       "timerecord-backup-20261017-085259-daytypes.json"]  # renamed by hand: the list showed it
+OTHERS = ["notes.txt", "timerec.db.gz", "timerecord-notes.json", "timerecord-backup.json.tmp",
+          "timerecord-2026-11.csv.tmp", "invoice-2026-11.csv", "timerecord-old-2026-11.csv"]
 
 
 def make(directory, names):

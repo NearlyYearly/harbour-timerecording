@@ -6,11 +6,12 @@ import re
 
 FOLDER = "timerecord"
 
-# Names the app writes: backups (manual, automatic, before a restore or an import) and CSV
-# exports (a month, several months, a week). Nothing else is ever moved.
+# Names the app writes: backups (manual, automatic, before a restore or an import), with any
+# tail the backup list accepted (a backup renamed by hand, "…-daytypes.json"), and CSV exports
+# (a month, several months, a week). Nothing else is ever moved.
 OWN_FILE = re.compile(
     r"^timerecord-(?:"
-    r"(?:backup|auto|before-restore|before-import)-\d{8}-\d{6}\.json"
+    r"(?:backup|auto|before-restore|before-import)-[^/]*\.json"
     r"|\d{4}-(?:\d{2}(?:-\d{4}-\d{2})?|W\d{2})\.csv"
     r")$")
 
