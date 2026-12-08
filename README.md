@@ -309,20 +309,21 @@ enter `https://github.com/NearlyYearly/harbour-timerecording`:
 
 [![Add to Harpoon](docs/images/add-to-harpoon.png)](https://github.com/JuhaniLehtimaeki/Harpoon)
 
-On a 64-bit phone (`aarch64`, e.g. the Jolla Phone or an Xperia 10 II or newer), change one
-setting before installing: Harpoon's default *Pick packages for this device* keeps only the
-`aarch64` add-on and drops the `noarch` app ([Harpoon issue #8](https://github.com/JuhaniLehtimaeki/Harpoon/issues/8)).
-In the app's page, pull down → *App settings* → *Show advanced settings*, under *Packages*:
+With Harpoon 0.8.3 or newer the defaults are right: on a 64-bit phone (`aarch64`, e.g. the
+Jolla Phone or an Xperia 10 II or newer) Harpoon installs and updates the app together with
+the optional add-on for reminders with the app closed; on a 32-bit phone it installs the app,
+as the add-on is not built for it. For the app without the add-on, set the app's *Package
+filter* to `^harbour-timerecord-[0-9]` (in the app's page, pull down → *App settings* → *Show
+advanced settings*, under *Packages*). Harpoon 0.8.2 and older drop the `noarch` app on a
+64-bit phone; update Harpoon first.
 
-- **The app only:** set *Package filter* to `^harbour-timerecord-[0-9]`.
-- **The app and the add-on:** turn off *Pick packages for this device*. Harpoon then installs
-  and updates both together, as they need to be the same version.
+To have Harpoon refuse any package this repository did not build, set *Check build
+provenance* to *Refuse unless verified*, *Signed only by the workflow* to `release.yml` and
+*Signed only from refs matching* to `refs/tags/.*`.
 
-On a 32-bit phone the defaults install the app; the add-on is not built for it. To have
-Harpoon refuse any package this repository did not build, set *Check build provenance* to
-*Refuse unless verified*, *Signed only by the workflow* to `release.yml` and *Signed only from
-refs matching* to `refs/tags/.*`. This was worked out from Harpoon's code (0.8.2), not tried
-on a phone.
+Worked out from Harpoon's code and its 0.8.3 release notes
+([PR #15](https://github.com/JuhaniLehtimaeki/Harpoon/pull/15), from this project); not yet
+tried on a phone.
 
 Data: `~/.local/share/org.timerecord/harbour-timerecord/timerecord.sqlite`.
 Backups (manual and automatic) and CSV exports: `~/Documents/timerecord/`.
