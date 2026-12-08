@@ -315,15 +315,16 @@ the optional add-on for reminders with the app closed; on a 32-bit phone it inst
 as the add-on is not built for it. For the app without the add-on, set the app's *Package
 filter* to `^harbour-timerecord-[0-9]` (in the app's page, pull down → *App settings* → *Show
 advanced settings*, under *Packages*). Harpoon 0.8.2 and older drop the `noarch` app on a
-64-bit phone; update Harpoon first.
+64-bit phone: update Harpoon first, then close and reopen it, as a Harpoon that updated itself
+keeps running the old version until it is restarted.
 
 To have Harpoon refuse any package this repository did not build, set *Check build
 provenance* to *Refuse unless verified*, *Signed only by the workflow* to `release.yml` and
 *Signed only from refs matching* to `refs/tags/.*`.
 
-Worked out from Harpoon's code and its 0.8.3 release notes
-([PR #15](https://github.com/JuhaniLehtimaeki/Harpoon/pull/15), from this project); not yet
-tried on a phone.
+On the phone: Harpoon 0.8.3 installed 0.11.0 on a Jolla Phone (2026), Sailfish OS 5.2.0.22,
+app and add-on together, with the checksums of the release (2026-12-08). The change behind it
+is [Harpoon PR #15](https://github.com/JuhaniLehtimaeki/Harpoon/pull/15), from this project.
 
 Data: `~/.local/share/org.timerecord/harbour-timerecord/timerecord.sqlite`.
 Backups (manual and automatic) and CSV exports: `~/Documents/timerecord/`.
