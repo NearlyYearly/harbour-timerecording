@@ -548,6 +548,11 @@ Template:
 - **Update 2026-12-05, Jolla Phone (2026), 5.2.0.22:** removing 0.10.0-0.test1 left no unit
   (not-found), no program, unit file or profile, no process and no "failed" unit. The
   0.11.0-0.test1 add-on then installed and started again.
+- **Update 2026-12-11, the exact pin stays:** the add-on requires the app of exactly its
+  version, so app and add-on install and update in one transaction (Harpoon does so; `pkcon`
+  with both files; `deploy.sh` adds the add-on when the phone has it). The File Browser cannot
+  update the app while the add-on is installed. The owner chose to keep the pin rather than
+  `>= %{version}` (which would let the app update alone, at the price of mismatched pairs).
 - **Consequences:** Two files per release (the `noarch` app and the `aarch64` add-on); a C++
   build in the SDK. The stand-in stays running, waiting, while the app is open. A windowless
   process reports itself as active (`windowless_app_state`), so it must not rely on
