@@ -38,3 +38,4 @@ singleton Notices 1.0 Notices.qml
 singleton Clipboard 1.0 Clipboard.qml
 TimePickerDialog 1.0 TimePickerDialog.qml
 Smoke 1.0 Smoke.qml
+HighlightImage 1.0 HighlightImage.qml

@@ -386,6 +386,11 @@ Template:
   scrolls with the list, like the rest of the day header. Long step names fade in the button.
 - **Update 2026-11-29:** *CSV export* is also a Settings row (this month), at the author's
   request, so it can be found in two places.
+- **Update 2026-12-11:** the owner found *Year* and *CSV export* hard to find in the month
+  pulley. A row below the totals now leads a level up (`LinkRow`: week page → its month, month
+  page → its year), and *CSV export* is in the week and year pulleys too, always the item
+  nearest the finger, set to the period shown (a week; a month; January up to this month, or
+  a whole other year). The month pulley keeps *Year*.
 
 ### D-033 — Normal releases; the README says the code is unreviewed
 - **Date:** 2026-11-26 · **Status:** Accepted

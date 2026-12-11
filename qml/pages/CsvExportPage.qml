@@ -5,7 +5,8 @@ import "../components"
 import "../components/Format.js" as Format
 
 // CSV export (datum;typ;von;bis) of one month or several, with a type per task (D-028).
-// Opened from the month page pulley (that month) and from Settings (this month).
+// Opened from the pulley of the week, month and year pages (that period) and from Settings
+// (this month).
 SettingsBase {
     id: page
 

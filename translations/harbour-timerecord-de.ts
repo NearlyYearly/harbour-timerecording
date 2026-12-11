@@ -954,7 +954,7 @@
         <translation>Zum Hinzufügen nach unten ziehen</translation>
     </message>
     <message id="timerecord-csv-export-saved-line-s-to" numerus="yes">
-        <location filename="../qml/pages/CsvExportPage.qml" line="73"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="74"/>
         <source>Saved %n line(s) to %1</source>
         <translation>
             <numerusform>%n Zeile gespeichert in %1</numerusform>
@@ -962,140 +962,140 @@
         </translation>
     </message>
     <message id="timerecord-csv-export-export-csv">
-        <location filename="../qml/pages/CsvExportPage.qml" line="91"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="92"/>
         <source>Export CSV</source>
         <translation>CSV exportieren</translation>
     </message>
     <message id="timerecord-csv-export-csv-export">
-        <location filename="../qml/pages/CsvExportPage.qml" line="101"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="102"/>
         <source>CSV export</source>
         <translation>CSV-Export</translation>
     </message>
     <message id="timerecord-csv-export-period">
-        <location filename="../qml/pages/CsvExportPage.qml" line="115"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="116"/>
         <source>Period</source>
         <translation>Zeitraum</translation>
     </message>
     <message id="timerecord-csv-export-one-month">
-        <location filename="../qml/pages/CsvExportPage.qml" line="120"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="121"/>
         <source>One month</source>
         <translation>Ein Monat</translation>
     </message>
     <message id="timerecord-csv-export-several-months">
-        <location filename="../qml/pages/CsvExportPage.qml" line="125"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="126"/>
         <source>Several months</source>
         <translation>Mehrere Monate</translation>
     </message>
     <message id="timerecord-csv-export-week">
-        <location filename="../qml/pages/CsvExportPage.qml" line="130"/>
-        <location filename="../qml/pages/CsvExportPage.qml" line="139"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="131"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="140"/>
         <source>Week</source>
         <translation>Woche</translation>
     </message>
     <message id="timerecord-csv-export-from-month">
-        <location filename="../qml/pages/CsvExportPage.qml" line="146"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="147"/>
         <source>From month</source>
         <translation>Ab Monat</translation>
     </message>
     <message id="timerecord-csv-export-month">
-        <location filename="../qml/pages/CsvExportPage.qml" line="146"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="147"/>
         <source>Month</source>
         <translation>Monat</translation>
     </message>
     <message id="timerecord-csv-export-through-month">
-        <location filename="../qml/pages/CsvExportPage.qml" line="157"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="158"/>
         <source>Through month</source>
         <translation>Bis Monat</translation>
     </message>
     <message id="timerecord-csv-export-one-line-per-interval-saved-in">
-        <location filename="../qml/pages/CsvExportPage.qml" line="172"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="173"/>
         <source>One line per interval, saved in Documents/timerecord. Work lines are cut around breaks; days still checked in are left out.</source>
         <translation>Eine Zeile je Zeitabschnitt, gespeichert in Dokumente/timerecord. Arbeitseinträge werden um Pausen herum geteilt; Tage, an denen du noch eingestempelt bist, fehlen.</translation>
     </message>
     <message id="timerecord-csv-export-csv-types">
-        <location filename="../qml/pages/CsvExportPage.qml" line="176"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="177"/>
         <source>CSV types</source>
         <translation>CSV-Typen</translation>
     </message>
     <message id="timerecord-csv-export-work">
-        <location filename="../qml/pages/CsvExportPage.qml" line="181"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="182"/>
         <source>Work</source>
         <translation>Arbeit</translation>
     </message>
     <message id="timerecord-csv-export-breaks">
-        <location filename="../qml/pages/CsvExportPage.qml" line="183"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="184"/>
         <source>Breaks</source>
         <translation>Pausen</translation>
     </message>
     <message id="timerecord-csv-export-task">
-        <location filename="../qml/pages/CsvExportPage.qml" line="198"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="199"/>
         <source>Task: %1</source>
         <translation>Aufgabe: %1</translation>
     </message>
     <message id="timerecord-csv-export-text">
-        <location filename="../qml/pages/CsvExportPage.qml" line="201"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="202"/>
         <source>%1: %2</source>
         <translation>%1: %2</translation>
     </message>
     <message id="timerecord-csv-export-business-trip">
-        <location filename="../qml/pages/CsvExportPage.qml" line="208"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="209"/>
         <source>Business trip</source>
         <translation>Dienstreise</translation>
     </message>
     <message id="timerecord-csv-export-day-type-or-note">
-        <location filename="../qml/pages/CsvExportPage.qml" line="213"/>
-        <location filename="../qml/pages/CsvExportPage.qml" line="254"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="214"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="255"/>
         <source>Day type or note</source>
         <translation>Tagesart oder Notiz</translation>
     </message>
     <message id="timerecord-csv-export-day-type-or-note-empty-off">
-        <location filename="../qml/pages/CsvExportPage.qml" line="215"/>
-        <location filename="../qml/pages/CsvExportPage.qml" line="256"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="216"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="257"/>
         <source>Day type or note (empty = off)</source>
         <translation>Tagesart oder Notiz (leer = aus)</translation>
     </message>
     <message id="timerecord-csv-export-work-from">
-        <location filename="../qml/pages/CsvExportPage.qml" line="223"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="224"/>
         <source>Work from</source>
         <translation>Arbeit ab</translation>
     </message>
     <message id="timerecord-csv-export-break-from">
-        <location filename="../qml/pages/CsvExportPage.qml" line="225"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="226"/>
         <source>Break from</source>
         <translation>Pause ab</translation>
     </message>
     <message id="timerecord-csv-export-break-until">
-        <location filename="../qml/pages/CsvExportPage.qml" line="227"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="228"/>
         <source>Break until</source>
         <translation>Pause bis</translation>
     </message>
     <message id="timerecord-csv-export-work-until">
-        <location filename="../qml/pages/CsvExportPage.qml" line="229"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="230"/>
         <source>Work until</source>
         <translation>Arbeit bis</translation>
     </message>
     <message id="timerecord-csv-export-replaces-the-day-s-work-and">
-        <location filename="../qml/pages/CsvExportPage.qml" line="245"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="246"/>
         <source>Replaces the day&apos;s work and breaks. Lines of a task with its own type stay.</source>
         <translation>Ersetzt Arbeit und Pausen des Tages. Einträge einer Aufgabe mit eigenem Typ bleiben.</translation>
     </message>
     <message id="timerecord-csv-export-on-call-standby">
-        <location filename="../qml/pages/CsvExportPage.qml" line="249"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="250"/>
         <source>On-call standby</source>
         <translation>Rufbereitschaft</translation>
     </message>
     <message id="timerecord-csv-export-csv-type">
-        <location filename="../qml/pages/CsvExportPage.qml" line="264"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="265"/>
         <source>CSV type</source>
         <translation>CSV-Typ</translation>
     </message>
     <message id="timerecord-csv-export-handover">
-        <location filename="../qml/pages/CsvExportPage.qml" line="273"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="274"/>
         <source>Handover</source>
         <translation>Übergabe</translation>
     </message>
     <message id="timerecord-csv-export-mon-fri-from-the-day-s">
-        <location filename="../qml/pages/CsvExportPage.qml" line="285"/>
+        <location filename="../qml/pages/CsvExportPage.qml" line="286"/>
         <source>Mon–Fri from the day&apos;s last work to the next day&apos;s first work, Sat and Sun from handover to handover. A day without work starts or ends at handover.</source>
         <translation>Mo–Fr von der letzten Arbeit des Tages bis zur ersten Arbeit des nächsten Tages, Sa und So von Übergabe zu Übergabe. Ein Tag ohne Arbeit beginnt oder endet bei der Übergabe.</translation>
     </message>
@@ -1556,52 +1556,57 @@
         <translation>Kopiere timerec.db.gz nach Dokumente und ziehe dann zum Aktualisieren nach unten</translation>
     </message>
     <message id="timerecord-month-flexitime-page">
-        <location filename="../qml/pages/MonthPage.qml" line="49"/>
+        <location filename="../qml/pages/MonthPage.qml" line="50"/>
         <source>Flexitime</source>
         <translation>Gleitzeit</translation>
     </message>
     <message id="timerecord-month-vacation-page">
-        <location filename="../qml/pages/MonthPage.qml" line="54"/>
+        <location filename="../qml/pages/MonthPage.qml" line="55"/>
         <source>Vacation</source>
         <translation>Urlaub</translation>
     </message>
     <message id="timerecord-month-year">
-        <location filename="../qml/pages/MonthPage.qml" line="59"/>
+        <location filename="../qml/pages/MonthPage.qml" line="60"/>
         <source>Year</source>
         <translation>Jahr</translation>
     </message>
     <message id="timerecord-month-csv-export">
-        <location filename="../qml/pages/MonthPage.qml" line="64"/>
+        <location filename="../qml/pages/MonthPage.qml" line="65"/>
         <source>CSV export</source>
         <translation>CSV-Export</translation>
     </message>
     <message id="timerecord-month-worked">
-        <location filename="../qml/pages/MonthPage.qml" line="155"/>
+        <location filename="../qml/pages/MonthPage.qml" line="156"/>
         <source>worked</source>
         <translation>gearbeitet</translation>
     </message>
     <message id="timerecord-month-target">
-        <location filename="../qml/pages/MonthPage.qml" line="163"/>
+        <location filename="../qml/pages/MonthPage.qml" line="164"/>
         <source>target %1</source>
         <translation>Soll %1</translation>
     </message>
     <message id="timerecord-month-flexitime">
-        <location filename="../qml/pages/MonthPage.qml" line="170"/>
+        <location filename="../qml/pages/MonthPage.qml" line="171"/>
         <source>flexitime</source>
         <translation>Gleitzeit</translation>
     </message>
+    <message id="timerecord-month-year-link">
+        <location filename="../qml/pages/MonthPage.qml" line="180"/>
+        <source>Year %1</source>
+        <translation>Jahr %1</translation>
+    </message>
     <message id="timerecord-month-vacation">
-        <location filename="../qml/pages/MonthPage.qml" line="177"/>
+        <location filename="../qml/pages/MonthPage.qml" line="185"/>
         <source>Vacation %1</source>
         <translation>Urlaub %1</translation>
     </message>
     <message id="timerecord-month-taken-planned">
-        <location filename="../qml/pages/MonthPage.qml" line="180"/>
+        <location filename="../qml/pages/MonthPage.qml" line="188"/>
         <source>Taken / planned</source>
         <translation>Genommen / geplant</translation>
     </message>
     <message id="timerecord-month-remaining">
-        <location filename="../qml/pages/MonthPage.qml" line="185"/>
+        <location filename="../qml/pages/MonthPage.qml" line="193"/>
         <source>Remaining</source>
         <translation>Übrig</translation>
     </message>
@@ -2296,28 +2301,33 @@
         <source>No vacation days recorded</source>
         <translation>Keine Urlaubstage erfasst</translation>
     </message>
+    <message id="timerecord-week-csv-export">
+        <location filename="../qml/pages/WeekPage.qml" line="50"/>
+        <source>CSV export</source>
+        <translation>CSV-Export</translation>
+    </message>
     <message id="timerecord-week-week">
-        <location filename="../qml/pages/WeekPage.qml" line="51"/>
+        <location filename="../qml/pages/WeekPage.qml" line="60"/>
         <source>Week %1</source>
         <translation>Woche %1</translation>
     </message>
     <message id="timerecord-week-worked">
-        <location filename="../qml/pages/WeekPage.qml" line="65"/>
+        <location filename="../qml/pages/WeekPage.qml" line="74"/>
         <source>worked</source>
         <translation>gearbeitet</translation>
     </message>
     <message id="timerecord-week-target">
-        <location filename="../qml/pages/WeekPage.qml" line="73"/>
+        <location filename="../qml/pages/WeekPage.qml" line="82"/>
         <source>target %1</source>
         <translation>Soll %1</translation>
     </message>
     <message id="timerecord-week-flexitime">
-        <location filename="../qml/pages/WeekPage.qml" line="80"/>
+        <location filename="../qml/pages/WeekPage.qml" line="89"/>
         <source>flexitime</source>
         <translation>Gleitzeit</translation>
     </message>
     <message id="timerecord-week-days">
-        <location filename="../qml/pages/WeekPage.qml" line="86"/>
+        <location filename="../qml/pages/WeekPage.qml" line="100"/>
         <source>Days</source>
         <translation>Tage</translation>
     </message>
@@ -2331,58 +2341,63 @@
         <source>Previous year</source>
         <translation>Vorheriges Jahr</translation>
     </message>
+    <message id="timerecord-year-csv-export">
+        <location filename="../qml/pages/YearPage.qml" line="47"/>
+        <source>CSV export</source>
+        <translation>CSV-Export</translation>
+    </message>
     <message id="timerecord-year-year-at-a-glance">
-        <location filename="../qml/pages/YearPage.qml" line="54"/>
+        <location filename="../qml/pages/YearPage.qml" line="65"/>
         <source>Year at a glance</source>
         <translation>Das Jahr im Überblick</translation>
     </message>
     <message id="timerecord-year-worked">
-        <location filename="../qml/pages/YearPage.qml" line="67"/>
+        <location filename="../qml/pages/YearPage.qml" line="78"/>
         <source>worked</source>
         <translation>gearbeitet</translation>
     </message>
     <message id="timerecord-year-target">
-        <location filename="../qml/pages/YearPage.qml" line="73"/>
+        <location filename="../qml/pages/YearPage.qml" line="84"/>
         <source>target</source>
         <translation>Soll</translation>
     </message>
     <message id="timerecord-year-delta">
-        <location filename="../qml/pages/YearPage.qml" line="82"/>
+        <location filename="../qml/pages/YearPage.qml" line="93"/>
         <source>±</source>
         <translation>±</translation>
     </message>
     <message id="timerecord-year-flexitime">
-        <location filename="../qml/pages/YearPage.qml" line="89"/>
+        <location filename="../qml/pages/YearPage.qml" line="100"/>
         <source>flexitime</source>
         <translation>Gleitzeit</translation>
     </message>
     <message id="timerecord-year-vacation">
-        <location filename="../qml/pages/YearPage.qml" line="106"/>
+        <location filename="../qml/pages/YearPage.qml" line="117"/>
         <source>Vacation: %1 taken · %2 planned · %3 left</source>
         <translation>Urlaub: %1 genommen · %2 geplant · %3 übrig</translation>
     </message>
     <message id="timerecord-year-months">
-        <location filename="../qml/pages/YearPage.qml" line="112"/>
+        <location filename="../qml/pages/YearPage.qml" line="123"/>
         <source>Months</source>
         <translation>Monate</translation>
     </message>
     <message id="timerecord-year-of">
-        <location filename="../qml/pages/YearPage.qml" line="137"/>
+        <location filename="../qml/pages/YearPage.qml" line="148"/>
         <source>%1 of %2</source>
         <translation>%1 von %2</translation>
     </message>
     <message id="timerecord-year-flexitime-balance">
-        <location filename="../qml/pages/YearPage.qml" line="158"/>
+        <location filename="../qml/pages/YearPage.qml" line="169"/>
         <source>flexitime %1</source>
         <translation>Gleitzeit %1</translation>
     </message>
     <message id="timerecord-year-not-started-yet">
-        <location filename="../qml/pages/YearPage.qml" line="177"/>
+        <location filename="../qml/pages/YearPage.qml" line="188"/>
         <source>Not started yet</source>
         <translation>Noch nicht begonnen</translation>
     </message>
     <message id="timerecord-year-pull-down-for-the-previous-year">
-        <location filename="../qml/pages/YearPage.qml" line="179"/>
+        <location filename="../qml/pages/YearPage.qml" line="190"/>
         <source>Pull down for the previous year</source>
         <translation>Für das Vorjahr nach unten ziehen</translation>
     </message>

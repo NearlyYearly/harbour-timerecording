@@ -233,6 +233,26 @@ Item {
                 })
             },
             function() {
+                // The rows a level up (D-032 update): the week's month row opens that month,
+                // the month's year row that year.
+                var w = pageStack.push(pages + "WeekPage.qml", { date: d() })
+                var monthName = Format.parseDate(d()).toLocaleDateString(Qt.locale(), "MMMM yyyy")
+                later(function() {
+                    find(w, function(o) { return o.text === monthName && o.clicked !== undefined && !o.__isMenuItem }).clicked()
+                    later(function() {
+                        var m = pageStack.currentPage
+                        console.log("SMOKE link week->month " + (m.anchor !== undefined && Format.isoDate(m.anchor) === d()))
+                        var yearText = "Year " + d().substr(0, 4)
+                        find(m, function(o) { return o.text === yearText && o.clicked !== undefined && !o.__isMenuItem }).clicked()
+                        later(function() {
+                            console.log("SMOKE link month->year " + (pageStack.currentPage.year === Number(d().substr(0, 4))))
+                            pageStack.pop(); pageStack.pop(); pageStack.pop()
+                            later(run, 300)
+                        })
+                    })
+                })
+            },
+            function() {
                 // Close pages while their data is still loading: late callbacks must not warn.
                 pageStack.push(pages + "MonthPage.qml", { date: d() })
                 pageStack.push(pages + "WeekPage.qml", { date: d() })
@@ -324,6 +344,11 @@ Item {
                 })
             },
             page("12i-year", "YearPage.qml", function() { return { year: Number(d().substr(0, 4)) } }),
+            page("12j-csv-export-year", "CsvExportPage.qml", function() {
+                // As the year page's pulley opens it: January up to this month.
+                return { date: d().substr(0, 4) + "-01-01", period: 1,
+                         firstMonth: d().substr(0, 4) + "-01", lastMonth: d().substr(0, 7) }
+            }),
             page("13-day-types", "NoteTypesPage.qml"),
             page("14-day-type", "NoteTypeDialog.qml"),
             page("15-backup", "BackupPage.qml"),

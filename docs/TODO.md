@@ -173,6 +173,8 @@ See [`PUBLISH.md`](PUBLISH.md).
 - [x] Per-task and yearly statistics: *Year* on the month page pulley (D-040)
 - [x] Week, month and year: worked counts every day, the ± from the flexitime start with
       *from <date>* below it (D-045)
+- [x] Easier to find: a row week → month → year below the totals, *CSV export* in the week,
+      month and year pulleys for the period shown (D-032 update 2026-12-11)
 - [ ] Harbour: `Exec=sailfish-qml harbour-timerecord` without the path, and a way around the
       `Notifications` permission, the D-Bus service file and the license path (`PLATFORM.md`, D-005)
 - [ ] SailfishOS:Chum build

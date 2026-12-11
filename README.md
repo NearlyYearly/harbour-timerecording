@@ -112,6 +112,12 @@ plus an opening balance), *Vacation*, *Year* and *CSV export*. *Year* shows a ye
 glance: worked, target, ± and flexitime, vacation, each month with its ± and the flexitime at
 its end, and the minutes per task; its pulley moves to the year before or after.
 
+Below the totals, a row leads a level up: the week page to its month, the month page to its
+year. *CSV export* sits in the same place on all three, nearest the finger in the pulley, set
+to the period shown (the week; the month; January up to this month), and in Settings. Worked
+time counts every recorded day; the ± counts from the flexitime start, and when there is data
+before it, the period of the start says *from <date>* under the ± (D-045).
+
 Vacation: one entry per year with its own days and carryover; add past years, see the days
 taken and planned per year. A year without an entry gets the days of the latest earlier year.
 Days come from day types and tasks that use vacation.

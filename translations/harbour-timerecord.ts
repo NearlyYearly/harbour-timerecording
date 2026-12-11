@@ -1903,5 +1903,17 @@
         <source>from %1</source>
         <translation type="unfinished"></translation>
     </message>
+    <message id="timerecord-month-year-link">
+        <source>Year %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-week-csv-export">
+        <source>CSV export</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="timerecord-year-csv-export">
+        <source>CSV export</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 </TS>

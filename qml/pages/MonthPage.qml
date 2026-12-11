@@ -4,7 +4,8 @@ import Sailfish.Silica 1.0
 import "../components"
 import "../components/Format.js" as Format
 
-// Month calendar with day totals, month sums, vacation and task totals. Swipe for months.
+// Month calendar with day totals, month sums, vacation and task totals. Swipe for months; the
+// Year row and the pulley lead on, CSV export sits nearest the finger, as on week and year.
 Page {
     id: page
 
@@ -171,6 +172,13 @@ Page {
                         value: view.month ? Format.signedDuration(view.month.balance_min) : ""
                         valueColor: Theme.secondaryHighlightColor
                     }
+                }
+
+                LinkRow {
+                    visible: !!view.month
+                    //% "Year %1"
+                    text: qsTrId("timerecord-month-year-link").arg(view.first.getFullYear())
+                    onClicked: pageStack.push(Qt.resolvedUrl("YearPage.qml"), { year: view.first.getFullYear() })
                 }
 
                 //% "Vacation %1"

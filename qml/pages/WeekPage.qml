@@ -4,7 +4,7 @@ import Sailfish.Silica 1.0
 import "../components"
 import "../components/Format.js" as Format
 
-// Week overview; swipe for other weeks, tap a day to open it.
+// Week overview; swipe for other weeks, tap a day to open it, the Month row for its month.
 Page {
     id: page
 
@@ -44,6 +44,15 @@ Page {
 
             model: week ? week.days : []
 
+            PullDownMenu {
+                MenuItem {
+                    //% "CSV export"
+                    text: qsTrId("timerecord-week-csv-export")
+                    onClicked: pageStack.push(Qt.resolvedUrl("CsvExportPage.qml"),
+                                              { period: 2, weekDay: view.week ? view.week.start : view.anyDay })
+                }
+            }
+
             header: Column {
                 width: view.width
                 PageHeader {
@@ -81,6 +90,11 @@ Page {
                         value: view.week ? Format.signedDuration(view.week.balance_min) : ""
                         valueColor: Theme.secondaryHighlightColor
                     }
+                }
+                LinkRow {
+                    visible: !!view.week
+                    text: Format.parseDate(view.anyDay).toLocaleDateString(Qt.locale(), "MMMM yyyy")
+                    onClicked: pageStack.push(Qt.resolvedUrl("MonthPage.qml"), { date: view.anyDay, dayPage: page.dayPage })
                 }
                 //% "Days"
                 SectionHeader { text: qsTrId("timerecord-week-days") }

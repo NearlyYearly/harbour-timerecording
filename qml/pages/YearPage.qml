@@ -42,6 +42,17 @@ Page {
                 text: qsTrId("timerecord-year-previous-year")
                 onClicked: page.year -= 1
             }
+            MenuItem {
+                //% "CSV export"
+                text: qsTrId("timerecord-year-csv-export")
+                // January up to this month, or the whole of another year.
+                onClicked: {
+                    var now = new Date()
+                    var last = page.year === now.getFullYear() ? Format.isoDate(now).substr(0, 7) : page.year + "-12"
+                    pageStack.push(Qt.resolvedUrl("CsvExportPage.qml"),
+                                   { date: page.year + "-01-01", period: 1, firstMonth: page.year + "-01", lastMonth: last })
+                }
+            }
         }
 
         Column {
