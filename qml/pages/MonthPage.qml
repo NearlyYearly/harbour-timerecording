@@ -155,8 +155,10 @@ Page {
                         label: qsTrId("timerecord-month-worked")
                         value: view.month ? Format.duration(view.month.totals.net_min) : ""
                     }
-                    SummaryCell {
+                    DeltaCell {
                         width: parent.cell
+                        countedFrom: view.month ? view.month.counted_from : ""
+                        periodEnd: view.month ? view.month.end : ""
                         //% "target %1"
                         label: qsTrId("timerecord-month-target").arg(view.month ? Format.duration(view.month.plan_target_min) : "")
                         value: view.month ? Format.signedDuration(view.month.totals.delta_min) : ""

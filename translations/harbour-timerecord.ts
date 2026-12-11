@@ -1899,5 +1899,9 @@
         <source>Cancel check-in</source>
         <translation type="unfinished"></translation>
     </message>
+    <message id="timerecord-delta-cell-from">
+        <source>from %1</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 </TS>

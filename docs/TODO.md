@@ -171,6 +171,8 @@ See [`PUBLISH.md`](PUBLISH.md).
 - [x] Weekly timesheet export: Period *Week* on the CSV export page (this week by default,
       Monday to Sunday), `timerecord-<YYYY>-W<ww>.csv`
 - [x] Per-task and yearly statistics: *Year* on the month page pulley (D-040)
+- [x] Week, month and year: worked counts every day, the ± from the flexitime start with
+      *from <date>* below it (D-045)
 - [ ] Harbour: `Exec=sailfish-qml harbour-timerecord` without the path, and a way around the
       `Notifications` permission, the D-Bus service file and the license path (`PLATFORM.md`, D-005)
 - [ ] SailfishOS:Chum build

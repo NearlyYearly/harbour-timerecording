@@ -1581,27 +1581,27 @@
         <translation>gearbeitet</translation>
     </message>
     <message id="timerecord-month-target">
-        <location filename="../qml/pages/MonthPage.qml" line="161"/>
+        <location filename="../qml/pages/MonthPage.qml" line="163"/>
         <source>target %1</source>
         <translation>Soll %1</translation>
     </message>
     <message id="timerecord-month-flexitime">
-        <location filename="../qml/pages/MonthPage.qml" line="168"/>
+        <location filename="../qml/pages/MonthPage.qml" line="170"/>
         <source>flexitime</source>
         <translation>Gleitzeit</translation>
     </message>
     <message id="timerecord-month-vacation">
-        <location filename="../qml/pages/MonthPage.qml" line="175"/>
+        <location filename="../qml/pages/MonthPage.qml" line="177"/>
         <source>Vacation %1</source>
         <translation>Urlaub %1</translation>
     </message>
     <message id="timerecord-month-taken-planned">
-        <location filename="../qml/pages/MonthPage.qml" line="178"/>
+        <location filename="../qml/pages/MonthPage.qml" line="180"/>
         <source>Taken / planned</source>
         <translation>Genommen / geplant</translation>
     </message>
     <message id="timerecord-month-remaining">
-        <location filename="../qml/pages/MonthPage.qml" line="183"/>
+        <location filename="../qml/pages/MonthPage.qml" line="185"/>
         <source>Remaining</source>
         <translation>Übrig</translation>
     </message>
@@ -2307,17 +2307,17 @@
         <translation>gearbeitet</translation>
     </message>
     <message id="timerecord-week-target">
-        <location filename="../qml/pages/WeekPage.qml" line="71"/>
+        <location filename="../qml/pages/WeekPage.qml" line="73"/>
         <source>target %1</source>
         <translation>Soll %1</translation>
     </message>
     <message id="timerecord-week-flexitime">
-        <location filename="../qml/pages/WeekPage.qml" line="78"/>
+        <location filename="../qml/pages/WeekPage.qml" line="80"/>
         <source>flexitime</source>
         <translation>Gleitzeit</translation>
     </message>
     <message id="timerecord-week-days">
-        <location filename="../qml/pages/WeekPage.qml" line="84"/>
+        <location filename="../qml/pages/WeekPage.qml" line="86"/>
         <source>Days</source>
         <translation>Tage</translation>
     </message>
@@ -2347,44 +2347,49 @@
         <translation>Soll</translation>
     </message>
     <message id="timerecord-year-delta">
-        <location filename="../qml/pages/YearPage.qml" line="80"/>
+        <location filename="../qml/pages/YearPage.qml" line="82"/>
         <source>±</source>
         <translation>±</translation>
     </message>
     <message id="timerecord-year-flexitime">
-        <location filename="../qml/pages/YearPage.qml" line="87"/>
+        <location filename="../qml/pages/YearPage.qml" line="89"/>
         <source>flexitime</source>
         <translation>Gleitzeit</translation>
     </message>
     <message id="timerecord-year-vacation">
-        <location filename="../qml/pages/YearPage.qml" line="104"/>
+        <location filename="../qml/pages/YearPage.qml" line="106"/>
         <source>Vacation: %1 taken · %2 planned · %3 left</source>
         <translation>Urlaub: %1 genommen · %2 geplant · %3 übrig</translation>
     </message>
     <message id="timerecord-year-months">
-        <location filename="../qml/pages/YearPage.qml" line="110"/>
+        <location filename="../qml/pages/YearPage.qml" line="112"/>
         <source>Months</source>
         <translation>Monate</translation>
     </message>
     <message id="timerecord-year-of">
-        <location filename="../qml/pages/YearPage.qml" line="135"/>
+        <location filename="../qml/pages/YearPage.qml" line="137"/>
         <source>%1 of %2</source>
         <translation>%1 von %2</translation>
     </message>
     <message id="timerecord-year-flexitime-balance">
-        <location filename="../qml/pages/YearPage.qml" line="156"/>
+        <location filename="../qml/pages/YearPage.qml" line="158"/>
         <source>flexitime %1</source>
         <translation>Gleitzeit %1</translation>
     </message>
     <message id="timerecord-year-not-started-yet">
-        <location filename="../qml/pages/YearPage.qml" line="175"/>
+        <location filename="../qml/pages/YearPage.qml" line="177"/>
         <source>Not started yet</source>
         <translation>Noch nicht begonnen</translation>
     </message>
     <message id="timerecord-year-pull-down-for-the-previous-year">
-        <location filename="../qml/pages/YearPage.qml" line="177"/>
+        <location filename="../qml/pages/YearPage.qml" line="179"/>
         <source>Pull down for the previous year</source>
         <translation>Für das Vorjahr nach unten ziehen</translation>
+    </message>
+    <message id="timerecord-delta-cell-from">
+        <location filename="../qml/components/DeltaCell.qml" line="20"/>
+        <source>from %1</source>
+        <translation>ab %1</translation>
     </message>
 </context>
 </TS>

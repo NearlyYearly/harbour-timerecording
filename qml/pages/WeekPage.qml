@@ -65,8 +65,10 @@ Page {
                         label: qsTrId("timerecord-week-worked")
                         value: view.week ? Format.duration(view.week.totals.net_min) : ""
                     }
-                    SummaryCell {
+                    DeltaCell {
                         width: parent.cell
+                        countedFrom: view.week ? view.week.counted_from : ""
+                        periodEnd: view.week ? view.week.end : ""
                         //% "target %1"
                         label: qsTrId("timerecord-week-target").arg(view.week ? Format.duration(view.week.plan_target_min) : "")
                         value: view.week ? Format.signedDuration(view.week.totals.delta_min) : ""

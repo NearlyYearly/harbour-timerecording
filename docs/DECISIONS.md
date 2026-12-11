@@ -142,6 +142,8 @@ Template:
 - **Decision:** Default start = first day with any line or note; a fixed date and an opening
   balance are settings. Week/month totals use the same start; days after today never count.
 - **Consequences:** Importing older data moves the start back automatically.
+- **Update 2026-12-08 (D-045):** the week, month and year totals now count worked time on
+  every day; only their ± starts there.
 
 ### D-014 — Reminders while the app runs
 - **Date:** 2026-10-09 · **Status:** Accepted
@@ -670,6 +672,26 @@ Template:
 - **Consequences:** Anything that picked up a CSV export or backup from `~/Documents` by name
   needs the new path. Going back to an older version finds no backups in its list until they
   are moved back by hand.
+
+### D-045 — Worked time counts every day, the ± from the flexitime start
+- **Date:** 2026-12-08 · **Status:** Accepted
+- **Context:** The week, month and year totals only counted days from the flexitime start
+  (`balance.start`, else the first recorded day, D-013) up to today, while the calendar, the
+  task minutes and the *target* label counted every day. In the month of the start the page
+  showed *worked 78:00* next to 121:00 of work in the task list; a month before the start
+  showed *worked 0:00* under a calendar full of hours. The owner chose between counting every
+  day, counting from the start everywhere, or only explaining.
+- **Decision:** `calc._totals`: worked time, breaks, work days, target and credits cover every
+  day of the period up to today from the first recorded day on (or from the flexitime start,
+  if that is earlier); the ± covers only the days from the flexitime start on, so it still
+  adds up to the flexitime balance. When days before the flexitime start hold data, the
+  summaries of periods that begin before it carry `counted_from`; `DeltaCell` then shows
+  *from <date>* under the ± (with the year when it is another one). The month and week *target %1* label stays the
+  period's whole plan.
+- **Consequences:** Worked equals the calendar and the work tasks in every period. In the
+  period of the start, worked minus target is not the ±; the line under it says why. Months
+  before the first recorded day keep a target of 0:00, so a year begun in December does not
+  show eleven months of target.
 
 ## Open questions
 

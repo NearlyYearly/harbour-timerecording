@@ -289,12 +289,43 @@ def test_migration_from_v1(tmp_path):
     assert conn.execute("SELECT archived FROM note_types LIMIT 1").fetchone()[0] == 0
 
 
-def test_month_totals_start_at_first_recorded_day(conn, store, clock):
+def test_month_delta_starts_at_first_recorded_day(conn, store, clock):
     store.add_stamp({"check_in": "2026-10-08T08:00", "check_out": "2026-10-08T12:00"})
     clock.set("2026-10-08T20:00")
     month = calc.month_summary(conn, 2026, 10, clock())
+    # Nothing recorded before Oct 8: worked, target and ± all start there (D-045).
     assert month["totals"]["target_min"] == 480 and month["totals"]["delta_min"] == -240
-    assert month["balance_min"] == -240
+    assert month["balance_min"] == -240 and month["counted_from"] == ""   # nothing to explain
+
+
+def test_worked_counts_every_day_the_delta_from_the_start(conn, store, clock):
+    # D-045: flexitime counted from Wed 2026-10-07; worked on Mon 5 (before) and Thu 8 (after).
+    settings.set(conn, "balance.start", "2026-10-07")
+    for day in ("2026-09-28", "2026-10-05", "2026-10-08"):
+        store.add_stamp({"check_in": day + "T08:00", "check_out": day + "T16:30", "task_id": 1})
+    clock.set("2026-10-08T20:00")
+    month = calc.month_summary(conn, 2026, 10, clock())
+    t = month["totals"]
+    assert t["net_min"] == 2 * 480 == month["tasks"][0]["minutes"]   # worked = the tasks
+    assert t["work_days"] == 2 and t["target_min"] == 6 * 480       # up to today, Oct 1 on
+    assert t["delta_min"] == -480 == month["balance_min"]            # Oct 7 (-8:00) and Oct 8
+    assert month["counted_from"] == "2026-10-07"
+    week = calc.week_summary(conn, "2026-10-05", clock())
+    assert week["totals"]["net_min"] == 2 * 480 and week["totals"]["target_min"] == 4 * 480
+    assert week["totals"]["delta_min"] == -480 and week["counted_from"] == "2026-10-07"
+    # A period before the start: its hours show, its ± stays 0.
+    september = calc.month_summary(conn, 2026, 9, clock())
+    assert september["totals"]["net_min"] == 480 and september["totals"]["delta_min"] == 0
+    assert september["counted_from"] == "2026-10-07"
+    year = calc.year_summary(conn, 2026, clock())
+    assert year["totals"]["net_min"] == 3 * 480 and year["totals"]["delta_min"] == -480
+    assert year["months"][8]["net_min"] == 480 and year["months"][8]["delta_min"] == 0
+    assert year["counted_from"] == "2026-10-07"
+    # Before the first recorded day (Sep 28) there is no target either.
+    assert year["months"][7]["target_min"] == 0 and year["months"][8]["target_min"] == 3 * 480
+    # From the period of the start on nothing more to say.
+    assert calc.month_summary(conn, 2026, 11, clock())["counted_from"] == ""
+    assert calc.year_summary(conn, 2027, clock())["counted_from"] == ""
 
 
 def test_planned_break_shown_from_check_in(conn, store, clock):

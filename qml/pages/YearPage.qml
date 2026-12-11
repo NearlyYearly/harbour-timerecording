@@ -74,8 +74,10 @@ Page {
                     value: page.totals ? Format.duration(page.totals.target_min) : ""
                     valueColor: Theme.secondaryHighlightColor
                 }
-                SummaryCell {
+                DeltaCell {
                     width: parent.cell
+                    countedFrom: page.summary ? page.summary.counted_from : ""
+                    periodEnd: page.year + "-12-31"
                     //% "±"
                     label: qsTrId("timerecord-year-delta")
                     value: page.totals ? Format.signedDuration(page.totals.delta_min) : ""

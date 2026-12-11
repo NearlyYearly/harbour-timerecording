@@ -167,22 +167,46 @@ def tracking_start(conn, values):
     return _date(values["balance.start"]) if values["balance.start"] else first_day(conn)
 
 
-def _counted(conn, values, day_list, now):
-    # Totals only cover days from the tracking start up to today.
-    start = tracking_start(conn, values)
-    return [d for d in day_list
-            if start is not None and start <= _date(d["date"]) <= now.date()]
+def _shown(day_list, now):
+    # Days after today never count: their targets are plans, not hours owed.
+    return [d for d in day_list if _date(d["date"]) <= now.date()]
 
 
-def _totals(day_list):
+def _starts(conn, values):
+    """(known, counting): the first day the totals look at, the first recorded day or the
+    flexitime start if that is earlier, and the first day of the ± (D-045)."""
+    counting = tracking_start(conn, values)
+    first = first_day(conn)
+    known = min(first, counting) if first is not None and counting is not None else counting
+    return known, counting
+
+
+def _from(start, day_list):
+    return [d for d in day_list if start is not None and start <= _date(d["date"])]
+
+
+def _totals(day_list, starts):
+    """Worked time, breaks, target and credits over every day given (up to today) since the
+    data begins; the ± only over the days from the flexitime start on (D-045), so it adds up
+    to the flexitime balance."""
+    known, counting = starts
+    shown = _from(known, day_list)
     return {
-        "net_min": sum(d["net_min"] for d in day_list),
-        "target_min": sum(d["target_min"] for d in day_list),
-        "credit_min": sum(d["credit_min"] for d in day_list),
-        "delta_min": sum(d["delta_min"] for d in day_list),
-        "break_min": sum(d["manual_break_min"] + d["gap_min"] + d["auto_break_min"] for d in day_list),
-        "work_days": sum(1 for d in day_list if d["net_min"] > 0),
+        "net_min": sum(d["net_min"] for d in shown),
+        "target_min": sum(d["target_min"] for d in shown),
+        "credit_min": sum(d["credit_min"] for d in shown),
+        "delta_min": sum(d["delta_min"] for d in _from(counting, day_list)),
+        "break_min": sum(d["manual_break_min"] + d["gap_min"] + d["auto_break_min"] for d in shown),
+        "work_days": sum(1 for d in shown if d["net_min"] > 0),
     }
+
+
+def _counted_from(starts, period_start):
+    # The flexitime start when days before it hold data and it lies after the period's first
+    # day ("" otherwise): only then do worked time and target cover days the ± leaves out, and
+    # the page says from when the ± counts.
+    known, counting = starts
+    return counting.isoformat() if counting is not None and known < counting and counting > period_start else ""
 
 
 def _compact(day):
@@ -219,18 +243,19 @@ def year_summary(conn, year, now, values=None):
     start = dt.date(year, 1, 1)
     end = min(dt.date(year, 12, 31), now.date())
     day_list = days(conn, start, end, now, values) if end >= start else []
-    counted = _counted(conn, values, day_list, now)
+    starts = _starts(conn, values)
     months = []
     for m in range(1, end.month + 1 if end >= start else 1):
         month_end = (dt.date(year, m, 28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1)
-        row = _totals([d for d in counted if _date(d["date"]).month == m])
+        row = _totals([d for d in day_list if _date(d["date"]).month == m], starts)
         row["month"] = m
         row["balance_min"] = balance(conn, min(month_end, end), now, values)
         months.append(row)
     return {
         "year": year,
         "months": months,
-        "totals": _totals(counted),
+        "totals": _totals(day_list, starts),
+        "counted_from": _counted_from(starts, start),
         "balance_min": balance(conn, end, now, values) if end >= start else balance(conn, start, now, values),
         "tasks": task_totals(day_list),
         "vacation": vacation(conn, year, now, values),
@@ -243,12 +268,14 @@ def week_summary(conn, any_day, now, values=None):
     start = day - dt.timedelta(days=day.weekday())
     end = start + dt.timedelta(days=6)
     day_list = days(conn, start, end, now, values)
+    starts = _starts(conn, values)
     return {
         "start": start.isoformat(),
         "end": end.isoformat(),
         "week": start.isocalendar()[1],
         "days": [_compact(d) for d in day_list],
-        "totals": _totals(_counted(conn, values, day_list, now)),
+        "totals": _totals(_shown(day_list, now), starts),
+        "counted_from": _counted_from(starts, start),
         "plan_target_min": sum(d["target_min"] for d in day_list),
         "tasks": task_totals(day_list),
         "balance_min": balance(conn, end, now, values),
@@ -260,13 +287,15 @@ def month_summary(conn, year, month, now, values=None):
     start = dt.date(year, month, 1)
     end = (start.replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1)
     day_list = days(conn, start, end, now, values)
+    starts = _starts(conn, values)
     return {
         "year": year,
         "month": month,
         "start": start.isoformat(),
         "end": end.isoformat(),
         "days": [_compact(d) for d in day_list],
-        "totals": _totals(_counted(conn, values, day_list, now)),
+        "totals": _totals(_shown(day_list, now), starts),
+        "counted_from": _counted_from(starts, start),
         "plan_target_min": sum(d["target_min"] for d in day_list),
         "tasks": task_totals(day_list),
         "balance_min": balance(conn, end, now, values),
