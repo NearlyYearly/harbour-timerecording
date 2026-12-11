@@ -645,6 +645,10 @@ Template:
   `gh attestation verify <file> -R NearlyYearly/harbour-timerecording`). The tested test build
   and the release are two builds of the same sources, as before. CI now holds a write token for
   releases, limited to tag pushes, which only the owner makes.
+- **Update 2026-12-11:** the owner wants the published notes short, only the changes. The
+  file keeps its `Tested:` line and known quirks as the record, and `release.sh` still refuses
+  without them, but `--notes` (and so the release) publishes only its last section,
+  `## Changes`, between the packages table and the statement on unreviewed code.
 
 ### D-043 — A line without time yet is changed or withdrawn, not closed
 - **Date:** 2026-12-05 · **Status:** Accepted

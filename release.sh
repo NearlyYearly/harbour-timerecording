@@ -25,8 +25,9 @@ repo=$(sed -n 's|^URL:[[:space:]]*https://github.com/||p' rpm/$NAME-background.s
 
 fail() { echo "release: $*" >&2; exit 1; }
 
-# The packages table and how to check them, then the author's notes (Tested: line, known
-# quirks), then the statement from the README. GitHub's generated list of changes follows.
+# The packages table and how to check them, then the notes' "## Changes" section, then the
+# statement from the README. GitHub's generated list of changes follows. The Tested: line and
+# the known quirks stay in the file as the record; they are not published (D-042 update).
 release_notes() {
     echo "## Packages"
     echo
@@ -37,7 +38,7 @@ release_notes() {
     echo
     echo "Built by GitHub Actions from this tag. Check a file with \`sha256sum -c SHA256SUMS\` or \`gh attestation verify <file> -R $repo\`."
     echo
-    cat "$notes"
+    sed -n '/^## Changes/,$p' "$notes"
     echo
     echo "An LLM-assisted app: an LLM wrote the code and no human has reviewed it (see the README)."
 }
@@ -45,6 +46,7 @@ release_notes() {
 [ -f "$notes" ] || fail "$notes is missing: who tested on what, and the known quirks (docs/PUBLISH.md)"
 grep -q '^Tested: ' "$notes" || fail "$notes needs a line starting with 'Tested: '"
 grep -q '^## Known quirks' "$notes" || fail "$notes needs a '## Known quirks' section"
+grep -q '^## Changes' "$notes" || fail "$notes needs a '## Changes' section, the published part (last)"
 if [ "${1:-}" = --notes ]; then
     release_notes
     exit 0

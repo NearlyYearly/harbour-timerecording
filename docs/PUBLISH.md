@@ -16,10 +16,11 @@ version.
 ## Release notes
 
 Each release has `docs/releases/<version>.md`, committed before the release: a line saying who
-tested on what, and the known quirks with the trade-off behind each. `release.sh` and the
-release workflow refuse to run without it; it goes into the GitHub release between a packages
-table (with how to check the files) and the README's statement on unreviewed code; GitHub's
-generated list of changes follows.
+tested on what, the known quirks with the trade-off behind each, and last a short `## Changes`
+section. `release.sh` and the release workflow refuse to run without all three. Only the
+`## Changes` section is published, between a packages table (with how to check the files) and
+the README's statement on unreviewed code; GitHub's generated list of changes follows. The
+`Tested:` line and the quirks stay in the repository as the record (D-042 update 2026-12-11).
 `./release.sh --notes` shows the result. Releases are normal releases, not pre-releases
 (D-033). Example:
 
@@ -34,7 +35,7 @@ Tested: by the author on a Jolla Phone (2026), Sailfish OS <release>, in daily u
   reminders use, nor the D-Bus file that lets a notification start the app (D-005).
 
 ## Changes
-- <what changed for the user, one line each>
+- <what changed for the user, short, one line each>
 ```
 
 ## Build
