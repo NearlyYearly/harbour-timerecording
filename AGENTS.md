@@ -134,7 +134,7 @@ docker compose run --rm build     # -> RPMS/harbour-timerecord-<ver>-1.noarch.rp
 Install on the phone (hand these to the phone's owner; do not run against a device yourself):
 
 ```sh
-./deploy.sh [--build] [ip]  # copy + install the spec's version (default IP: USB)
+./deploy.sh [--build] [ip]  # copy + install the spec's version (+ the add-on if installed)
 scp RPMS/harbour-timerecord-<ver>-1.noarch.rpm defaultuser@192.168.2.15:
 ssh defaultuser@192.168.2.15 devel-su pkcon install-local -y harbour-timerecord-<ver>-1.noarch.rpm
 ```

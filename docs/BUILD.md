@@ -102,8 +102,9 @@ docker compose run --rm -e RELEASE=0.test2 build
 
 ### The background add-on (D-037)
 
-Install it after the app (`pkcon install-local` both files, or the add-on alone once the app
-is there). Its `%post` starts the stand-in; it also starts with every session. It runs under
+It requires the app of exactly its own version: install and update both files in one
+`pkcon install-local` (the add-on alone only when the app of that version is already there).
+An update of either alone is refused while the other is installed. Its `%post` starts the stand-in; it also starts with every session. It runs under
 its own hidden desktop file, `harbour-timerecord-background.desktop`. What sailjail would run
 (prints only):
 
@@ -139,7 +140,8 @@ The user is `defaultuser` on Sailfish OS 5.x.
 ### Copy, install
 
 ```sh
-./deploy.sh                  # copies RPMS/<this version>.rpm and installs it over USB
+./deploy.sh                  # copies RPMS/<this version>.rpm (and the add-on, if the phone
+                             # has it) and installs them over USB
 ./deploy.sh 192.168.1.40     # another IP (WLAN); user@host works too
 ./deploy.sh --build [ip]     # build the RPM first
 ```

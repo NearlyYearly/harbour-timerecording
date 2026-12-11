@@ -293,7 +293,10 @@ swipe right to go back (in a dialog: cancel; swipe left accepts), or the button 
 
 Without developer mode: allow Settings → Untrusted software, copy the RPM to the phone
 (e.g. `~/Downloads`), open it in the File Browser and tap Install. Dependencies come from
-the Jolla repositories automatically; installing a newer RPM keeps the data.
+the Jolla repositories automatically; installing a newer RPM keeps the data. With the add-on
+installed, the File Browser cannot update the app: the add-on requires the app of exactly its
+own version, and the File Browser installs one file at a time. Update with Harpoon or `pkcon`
+(both files at once, below), or remove the add-on first and install it again afterwards.
 
 With developer mode (Settings → Developer tools, set a password), from the host:
 
@@ -301,11 +304,17 @@ With developer mode (Settings → Developer tools, set a password), from the hos
     scp RPMS/harbour-timerecord-0.11.1-1.noarch.rpm defaultuser@<phone-ip>:
     ssh defaultuser@<phone-ip> devel-su pkcon install-local -y harbour-timerecord-0.11.1-1.noarch.rpm
 
-The optional add-on for reminders with the app closed installs the same way, after the app
-(it needs the app of the same version):
+The optional add-on for reminders with the app closed needs the app of exactly its own
+version, so app and add-on go in one transaction, both for the first install and for every
+update (`deploy.sh` adds the add-on by itself when the phone has it):
 
-    scp RPMS/harbour-timerecord-background-0.11.1-1.aarch64.rpm defaultuser@<phone-ip>:
-    ssh defaultuser@<phone-ip> devel-su pkcon install-local -y harbour-timerecord-background-0.11.1-1.aarch64.rpm
+    scp RPMS/harbour-timerecord-0.11.1-1.noarch.rpm RPMS/harbour-timerecord-background-0.11.1-1.aarch64.rpm defaultuser@<phone-ip>:
+    ssh defaultuser@<phone-ip> devel-su pkcon install-local -y harbour-timerecord-0.11.1-1.noarch.rpm harbour-timerecord-background-0.11.1-1.aarch64.rpm
+
+Updating one of them alone is refused ("requires 'harbour-timerecord = 0.11.0', but this
+requirement cannot be provided"). Jolla Phone (2026), 5.2.0.22, 2026-12-11: both files in one
+`pkcon install-local` updated 0.11.0-1 to 0.11.1-0.test1. Harpoon installs all files of a
+release in one transaction, so it is not affected.
 
 ### With Harpoon
 
