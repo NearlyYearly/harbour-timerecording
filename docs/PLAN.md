@@ -75,6 +75,11 @@ Sailfish OS. They need to:
 - Backups and CSV exports in `Documents/timerecord` (D-044); a line without time yet is changed
   or withdrawn instead of closed (D-043).
 
+### v0.11.1 — Clearer totals, easier to find — test build pending
+
+- Worked time counts every recorded day, the ± from the flexitime start (D-045); a row leads
+  week → month → year, CSV export in every overview's pulley (D-032 update).
+
 ### Backlog (not now)
 
 - `Nemo.Alarms` / `timed` for closed-app reminders without the add-on (D-014).

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 Name:       harbour-timerecord-background
 Summary:    Reminders of Time Recording with the app closed (optional add-on)
-Version:    0.11.0
+Version:    0.11.1
 Release:    1
 License:    GPL-3.0-or-later
 URL:        https://github.com/NearlyYearly/harbour-timerecording
@@ -67,6 +67,9 @@ systemctl-user daemon-reload >/dev/null 2>&1 || :
 %{_prefix}/lib/systemd/user/post-user-session.target.wants/harbour-timerecord-background.service
 
 %changelog
+* Fri Dec 11 2026 NearlyYearly - 0.11.1-1
+- Goes with the app 0.11.1
+
 * Sat Dec 05 2026 NearlyYearly - 0.11.0-1
 - Goes with the app 0.11.0
 

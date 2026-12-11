@@ -1,6 +1,6 @@
 Name:       harbour-timerecord
 Summary:    Time recording with tasks, day notes and automatic breaks
-Version:    0.11.0
+Version:    0.11.1
 Release:    1
 License:    GPL-3.0-or-later
 BuildArch:  noarch
@@ -59,6 +59,12 @@ fi
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Fri Dec 11 2026 NearlyYearly - 0.11.1-1
+- Week, month and year: worked time counts every recorded day; the plus or
+  minus counts from the flexitime start and says from when
+- A row below the totals leads from the week to its month and from the month
+  to its year; CSV export in the week and year menus too, set to that period
+
 * Sat Dec 05 2026 NearlyYearly - 0.11.0-1
 - Backups and CSV exports in their own folder, Documents/timerecord; the
   files of earlier versions move there at the first start
